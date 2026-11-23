@@ -43,7 +43,7 @@ Reuse the inspected diff and context throughout planning. Reread source or histo
 Commit messages are a user-facing deliverable. Include them in the final assistant response, not only in analysis, tool output, an approval prompt, or a commentary/progress message that the app may collapse.
 
 - In subjects-only mode, put all suggested messages in the final response.
-- When waiting for approval, include the complete ordered plan in the final response, even if it was already shown before calling `request_user_input_async`. Keep the repository, exact messages, assigned paths, and any shared-file hunk descriptions together. Present the plan directly, without a sentence announcing that approval is pending or that the native dialog is open. The native dialog handles the confirmation request; a status such as "plan published" does not replace the plan.
+- If the turn ends before a decision, include the complete ordered plan in the final response. Keep the repository, exact messages, assigned paths, and any shared-file hunk descriptions together.
 - After creating commits, include each created commit's hash and full message in the final report. If execution stops partway through, distinguish created commits from remaining planned commits and retain the exact messages for both.
 - Put each full message in its own fenced `text` block, preserving its subject, body, footers, and real line breaks. Keep numbering, repository names, paths, hashes, and status explanations outside the message block so the message can be copied directly.
 
@@ -57,11 +57,17 @@ Publish the complete ordered plan in a visible chat message before opening the a
 
 ### Request approval for the displayed plan
 
-In Codex, call `request_user_input_async` once after showing the complete plan and before the final response. Use the native prompt with approve and cancel choices. Ask only whether to approve the entire displayed plan. Use conversation for confirmation if the native prompt is unavailable.
+After showing the complete plan, call `request_user_input_async` once when the tool is available. Supply one question with two explicit options:
+
+```json
+{"questions":[{"title":"Approve the displayed commit plan?","options":["Approve","Stop"]}]}
+```
+
+In interactive Codex CLI, use an available user-input wait mechanism to keep the turn open for the answer. Finishing the turn can close the pending menu. If the tool is unavailable or the menu cannot stay open, leave the plan unexecuted and explain the limitation. On CLI versions that support the feature, `codex --enable send_message_to_user_async` enables async questions for a new session. Use text confirmation only if the user explicitly asks for it.
 
 One explicit approval authorizes every commit in that plan in the displayed order. Create and verify each commit, then proceed directly to the next. Do not ask for confirmation between commits while the approved plan still matches.
 
-A tool response such as `accepted: true` acknowledges that the prompt was opened. Wait for an explicit affirmative user response to the current plan before staging. If no answer arrives, leave the plan pending with the index and history unchanged. If the user cancels, dismisses the prompt, or says to stop, close the current attempt and invalidate its approval. A request to change messages, order, or scope, including choosing only some commits, calls for a revised visible plan and fresh approval.
+A tool response such as `accepted: true` acknowledges the request. Wait for the user's `Approve` selection or an explicit approval through the requested text fallback before staging. If no answer arrives, leave the plan pending with the index and history unchanged. Treat `Stop`, dismissal, or a request to stop as cancellation of the current attempt. A request to change messages, order, or scope, including choosing only some commits, calls for a revised visible plan and fresh approval.
 
 ### Verify before staging and committing
 
