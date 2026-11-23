@@ -1,14 +1,20 @@
-# amdgpu monitor system freeze
+# AMDGPU freezes on Arch
 
-## recover gpu from freeze state
+These notes record recovery and kernel parameter experiments on an Arch setup using `mkinitcpio`.
+
+## Attempt recovery without rebooting
+
+Check that `dri/1` refers to the affected GPU on your system.
 
 ```bash
 sudo cat /sys/kernel/debug/dri/1/amdgpu_gpu_recover
 ```
 
-## attempt 1: dcdebugmask
+## Kernel parameter experiments
 
-> not working after toggle power saver
+### dcdebugmask
+
+This attempt did not resolve the freeze after toggling power saver.
 
 open config
 
@@ -30,7 +36,9 @@ sudo mkinitcpio -P
 
 reboot
 
-## attempt 2: ppfeaturemask (arch btw)
+### ppfeaturemask
+
+The outcome of this attempt was not recorded.
 
 open config
 
@@ -52,7 +60,9 @@ sudo mkinitcpio -P
 
 reboot
 
-checkout new param:
+## Verify the active kernel parameters
+
+After rebooting, check that the intended parameter is present.
 
 ```bash
 cat /proc/cmdline

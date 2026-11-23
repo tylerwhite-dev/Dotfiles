@@ -1,29 +1,9 @@
-# packages
+# Fedora
 
-## full upgrade
+## Initial setup
 
-```bash
-sudo dnf upgrade -y && brew upgrade -y && flatpak update -y
-```
+### WSL fast setup
 
-## upgrade to a new Fedora release
-
-```bash
-sudo dnf --refresh upgrade
-sudo reboot
-sudo dnf system-upgrade download --releasever=NN # Replace `NN` with Fedora release
-sudo dnf system-upgrade reboot
-```
-
-Run the last command only after the download succeeds. Check that enabled third-party repositories support the target release.
-
-## cleanup system
-
-```bash
-sudo dnf autoremove -y && sudo dnf clean all && brew autoremove && brew cleanup --prune=all && flatpak uninstall --unused -y
-```
-
-## WSL fast setup
 ```bash
 sudo passwd $USER &&
 sudo dnf config-manager setopt fedora-cisco-openh264.enabled=0 &&
@@ -34,59 +14,65 @@ chmod +x ~/Dotfiles/dotfiles-deploy.sh &&
 bash ~/Dotfiles/dotfiles-deploy.sh --wsl
 ```
 
-## disable dnf repo
+## Packages
 
-show all repos:
+### DNF
+
+#### Base tools
+
+```text
+git git-lfs curl ssh zsh wl-clipboard wmctrl
+```
+
+#### Desktop applications and utilities
+
+```text
+flatpak firefox alacritty gparted timeshift
+```
+
+### Other package managers
+
+See [Homebrew](brew.md) for installation and the formula list. See [Flatpak](flatpak.md) for remote management and maintenance.
+
+## Repositories
+
+### List and disable DNF repositories
+
+List the enabled repositories.
 
 ```bash
 sudo dnf repolist
 ```
 
-disable repo with ID (fedora-cisco-openh264 for example)
+To disable a repository, substitute its ID for `fedora-cisco-openh264`.
 
 ```bash
 sudo dnf config-manager setopt fedora-cisco-openh264.enabled=0
 ```
 
-## disable fedora flatpak repo
+### Remove the Fedora Flatpak remote
 
-```bash
-flatpak remotes
-```
+See [how to list Flatpak remotes](flatpak.md#remotes) before removing this one.
 
 ```bash
 flatpak remote-delete fedora
 ```
 
-## dnf
-
-basic
-
-```
-git git-lfs curl ssh zsh wl-clipboard wmctrl
-```
-
-common
-
-```
-flatpak firefox alacritty gparted timeshift
-```
-
-### docker
-
-add repo
+### Terra
 
 ```bash
-sudo dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo
+sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
+sudo dnf --refresh upgrade
+sudo dnf install terra-release
 ```
 
-install docker
+## Application setup
 
-```bash
-sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-```
+### Docker
 
-### copr
+See [Docker installation on Fedora and service setup](../docker.md).
+
+### Ghostty through COPR
 
 ```bash
 sudo dnf copr enable scottames/ghostty
@@ -96,7 +82,7 @@ sudo dnf copr enable scottames/ghostty
 sudo dnf install ghostty
 ```
 
-### rpm fusion
+### VirtualBox through RPM Fusion
 
 ```bash
 sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
@@ -106,10 +92,57 @@ sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-releas
 sudo dnf install virtualbox akmod-VirtualBox
 ```
 
-### terra
+For USB device access, add your user to `vboxusers`, then sign out and back in.
 
 ```bash
-sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
-sudo dnf --refresh upgrade
-sudo dnf install terra-release
+sudo usermod -aG vboxusers "$USER"
 ```
+
+## System setup
+
+### Memory and swap
+
+See [zram setup](system/zram.md).
+
+### Shared setup
+
+- [Set Zsh as the default shell](system/shell.md)
+- [Troubleshoot Timeshift scheduled snapshots](system/backups.md#timeshift-scheduled-snapshots)
+- [Configure GNOME](gui/gnome.md)
+
+## Maintenance
+
+### Update system packages
+
+```bash
+sudo dnf upgrade -y
+```
+
+### Upgrade to a new Fedora release
+
+Check that enabled third-party repositories support the target release. Update Fedora and reboot before downloading the new release.
+
+```bash
+sudo dnf --refresh upgrade
+sudo reboot
+```
+
+After rebooting, replace `NN` with the target release and download the upgrade.
+
+```bash
+sudo dnf system-upgrade download --releasever=NN
+```
+
+After the download succeeds, start the upgrade.
+
+```bash
+sudo dnf system-upgrade reboot
+```
+
+### Clean up system packages
+
+```bash
+sudo dnf autoremove -y && sudo dnf clean all
+```
+
+If you use [Homebrew](brew.md#maintenance) or [Flatpak](flatpak.md#maintenance), update and clean them separately.

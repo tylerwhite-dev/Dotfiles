@@ -1,32 +1,19 @@
-# packages
+# Debian
 
-## full upgrade
-```bash
-sudo nala upgrade -y && brew upgrade -y && flatpak update -y
-```
+## Initial setup
 
-## upgrade to a new Debian release
+### Sudo access
 
-```bash
-sudo apt update
-sudo apt full-upgrade
-```
-
-Check the [release notes](https://www.debian.org/releases/stable/release-notes/) for the target release. Update the Debian repository entries in `/etc/apt/sources.list` and any files under `/etc/apt/sources.list.d/` to use the target release's codename. Review third-party repositories separately and disable those that do not support the target release. Then run:
+If your user does not already have sudo access, run this command as root.
 
 ```bash
-sudo apt update
-sudo apt upgrade --without-new-pkgs
-sudo apt full-upgrade
-sudo reboot
+usermod -aG sudo USER_NAME
 ```
 
-## cleanup system
-```bash
-sudo nala autoremove -y && sudo nala clean && brew autoremove && brew cleanup --prune=all && flatpak uninstall --unused -y
-```
+### WSL fast setup
 
-## WSL fast setup
+Run these commands in an existing Debian WSL instance as a user with sudo access.
+
 ```bash
 sudo apt update && sudo apt upgrade -y &&
 sudo apt install git -y &&
@@ -35,44 +22,76 @@ chmod +x ~/Dotfiles/dotfiles-deploy.sh &&
 bash ~/Dotfiles/dotfiles-deploy.sh --wsl
 ```
 
-### apt
+## Packages
 
-basic
-```
+### APT
+
+#### Base tools
+
+```text
 nala git git-lfs curl ssh zsh build-essential wl-clipboard wmctrl
-``` 
-
-common
-```
-flatpak firefox-esr alacritty timeshift gparted 
 ```
 
-dev
+#### Desktop applications and utilities
+
+```text
+flatpak firefox-esr alacritty timeshift gparted
 ```
+
+#### Development
+
+```text
 qt6-base-dev qtcreator qt6-declarative-dev qml6-module-qtquick qml6-module-qtquick-controls
 ```
 
-### brew
+### Other package managers
 
-some could be installed as brew:
-[installation and formulae](brew.md)
+See [Homebrew](brew.md) for installation and the formula list. See [Flatpak](flatpak.md) for remote management and maintenance.
 
-# configurations
+## System setup
 
-most configurations contained in [`configurations file`](configurations.md)
-
-## sudo
-
-run as root:
+### SSH
 
 ```bash
-sudo usermod -aG sudo USER_NAME
+sudo systemctl enable --now ssh
 ```
 
-## ssh
+### Shared setup
+
+- [Set Zsh as the default shell](system/shell.md)
+- [Troubleshoot Timeshift scheduled snapshots](system/backups.md#timeshift-scheduled-snapshots)
+- [Configure GNOME](gui/gnome.md)
+
+## Maintenance
+
+### Update system packages
+
+The routine update and cleanup examples use `nala`. The release upgrade uses APT.
+
 ```bash
-systemctl enable --now ssh
+sudo nala upgrade -y
 ```
 
-## gui configurations
-gnome settings contained in [`gnome.md`](gui/gnome.md)
+### Upgrade to a new Debian release
+
+```bash
+sudo apt update
+sudo apt full-upgrade
+```
+
+Upgrade one release at a time. Check the [release notes](https://www.debian.org/releases/stable/release-notes/) for the target release. Update the Debian repository entries in `/etc/apt/sources.list` and any files under `/etc/apt/sources.list.d/` to use the target release's codename. Review third-party repositories separately and disable those that do not support the target release. Then run:
+
+```bash
+sudo apt update
+sudo apt upgrade --without-new-pkgs
+sudo apt full-upgrade
+sudo reboot
+```
+
+### Clean up system packages
+
+```bash
+sudo nala autoremove -y && sudo nala clean
+```
+
+If you use [Homebrew](brew.md#maintenance) or [Flatpak](flatpak.md#maintenance), update and clean them separately.

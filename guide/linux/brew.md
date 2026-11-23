@@ -1,61 +1,90 @@
-# installation
+# Homebrew on Linux
 
-[website](https://brew.sh)
+## Installation and setup
+
+### Install Homebrew
+
+See the [Homebrew website](https://brew.sh).
+
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-reboot and check (make sure you have brew in your path)
-```
-which brew
-```
+### Add Homebrew to PATH
 
-# user access
-To access homebrew packages, add its bin directory to PATH:
+For the Linux installation shown here, add the Homebrew binary directory to your shell's PATH.
+
 ```bash
 export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
 ```
 
-# formulae
+### Verify the installation
+
+```bash
+which brew
+```
+
+## Packages
+
+### Formulae
 
 The deploy script offers these formulae for selection. When zsh is selected,
 it preselects `starship`, `zsh-autosuggestions`, `zsh-syntax-highlighting`,
 `pfetch-rs`, `zoxide`, `herdr`, and `stow`.
 
-## shell
-```
+#### Shell and terminal
+
+```text
 starship zoxide fzf eza zsh-autosuggestions zsh-syntax-highlighting pfetch-rs fastfetch taproom herdr tmux zellij
 ```
 
-## utils
-```
+#### Utilities
+
+```text
 lazygit lazyjournal lazydocker mailsy tio yazi superfile zip stow nvtop btop macmon typtea typioca
 ```
 
-## dev tools
-```
+#### Development
+
+```text
 fresh-editor neovim mise nvm rustup uv sdkman-cli go qt zig bun cmake ninja
 ```
 
-## media
-```
+#### Media
+
+```text
 yt-dlp ffmpeg ffmpeg-full imagemagick imagemagick-full
 ```
 
-## CLI harness
-```
+#### AI tools
+
+```text
 opencode hermes-agent codex claude-code antigravity-cli openclaw
 ```
 
-## tap
-```
-sdkman/tap
-```
+### Fonts installed as casks
 
-The deploy script adds and trusts this tap when `sdkman-cli` is selected.
-
-## fonts
-These are installed as casks:
-```
+```text
 font-jetbrains-mono-nerd-font font-hack-nerd-font font-zed-mono-nerd-font font-meslo-lg-nerd-font font-adwaita-mono-nerd-font font-commit-mono-nerd-font font-fira-code-nerd-font
+```
+
+## Additional repositories
+
+### SDKMAN tap
+
+The deploy script adds and trusts `sdkman/tap` when `sdkman-cli` is selected.
+
+## Maintenance
+
+### Update formulae and casks
+
+```bash
+brew upgrade
+```
+
+### Remove unused dependencies and clean the cache
+
+```bash
+brew autoremove
+brew cleanup --prune=all
 ```

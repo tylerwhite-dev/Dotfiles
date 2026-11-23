@@ -1,18 +1,8 @@
-# I use arch btw
+# Arch Linux
 
-# packages
+## Initial setup
 
-## full upgrade
-```bash
-yay -Syyu && brew upgrade -y && flatpak update -y
-```
-
-## cleanup system
-```bash
-yay -Yc && yay -Scc && brew autoremove && brew cleanup --prune=all && flatpak uninstall --unused -y
-```
-
-## WSL fast setup
+### WSL fast setup
 
 Install the official Arch Linux WSL image from PowerShell:
 
@@ -46,54 +36,53 @@ chmod +x ~/Dotfiles/dotfiles-deploy.sh
 bash ~/Dotfiles/dotfiles-deploy.sh --wsl
 ```
 
-### pacman
+## Packages
 
-common
-```
+### Pacman
+
+#### Desktop applications and utilities
+
+```text
 flatpak firefox alacritty ghostty gparted veracrypt virtualbox virtualbox-host-dkms linux-headers timeshift zed
 ```
 
-gnome
-```
+#### GNOME
+
+```text
 gnome-console gnome-keyring gnome-browser-connector gnome-tweaks gcolor3
 ```
 
-dev
-```
+#### Development
+
+```text
 qtcreator docker
 ```
 
-system
-```
-dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g 
+#### Filesystem tools
+
+```text
+dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g
 ```
 
-dependencies
-```
+#### XCB libraries
+
+```text
 xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-cursor
 ```
 
-### brew
+### Other package managers
 
-some could be installed as brew:
-[installation and formulae](brew.md)
+See [Homebrew](brew.md) for installation and the formula list. See [Flatpak](flatpak.md) for remote management and maintenance.
 
-# configurations
+## System and application setup
 
-most configurations contained in [`configurations file`](configurations.md)
+### SSH
 
-## ssh
 ```bash
 sudo systemctl enable --now sshd.service
 ```
 
-## amnezia
-
-- get [from github](https://github.com/amnezia-vpn/amnezia-client/releases) (recommended)
-
-amnezia has connection bug on Arch, checkout [troubleshoot](troubleshoot/amnezia.md)
-
-## printers
+### Printing
 
 ```bash
 sudo pacman -S cups cups-pdf
@@ -107,5 +96,32 @@ sudo systemctl enable --now cups.service
 sudo gpasswd -a $USER lp
 ```
 
-## gui configurations
-gnome settings contained in [`gnome.md`](gui/gnome.md)
+### Applications and troubleshooting
+
+- [Set up the Docker service and user access](../docker.md#enable-docker-and-set-user-access)
+- [Amnezia installation and connection troubleshooting](network/amnezia.md)
+- [AMDGPU freeze notes](troubleshoot/amdgpu.md)
+
+### Shared setup
+
+- [Set Zsh as the default shell](system/shell.md)
+- [Troubleshoot Timeshift scheduled snapshots](system/backups.md#timeshift-scheduled-snapshots)
+- [Configure GNOME](gui/gnome.md)
+
+## Maintenance
+
+### Update system packages
+
+These commands use `yay`, which must already be installed.
+
+```bash
+yay -Syyu
+```
+
+### Clean up system packages
+
+```bash
+yay -Yc && yay -Scc
+```
+
+If you use [Homebrew](brew.md#maintenance) or [Flatpak](flatpak.md#maintenance), update and clean them separately.

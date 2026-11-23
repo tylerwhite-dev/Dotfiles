@@ -1,34 +1,32 @@
-install and enable zram-generator
+# Zram
 
-fedora
+## Install the generator on Fedora
 
 ```bash
 sudo dnf install zram-generator-defaults
 ```
 
-open config
+## Configure zram
 
 ```bash
 sudo nano /etc/systemd/zram-generator.conf
 ```
 
-add properties
-
-```
+```ini
 [zram0]
 zram-size = ram / 2
 compression-algorithm = zstd
 swap-priority = 100
 ```
 
-restart and enable
+## Apply the configuration
 
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl restart systemd-zram-setup@zram0.service
 ```
 
-check
+## Verify
 
 ```bash
 zramctl
