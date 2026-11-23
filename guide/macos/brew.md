@@ -32,7 +32,7 @@ brew install lazygit lazyjournal lazydocker mailsy tio yazi superfile zip stow n
 ## developer
 
 ```bash
-brew install fresh-editor neovim mise nvm rustup uv sdkman-cli go qt zig bun cmake ninja
+brew install fresh-editor neovim mise nvm rustup uv sdkman-cli go qt bun cmake ninja
 ```
 
 The deploy script adds and trusts `sdkman/tap` when `sdkman-cli` is selected.
