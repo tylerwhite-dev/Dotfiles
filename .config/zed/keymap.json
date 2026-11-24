@@ -19,6 +19,12 @@
     }
   },
   {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-p": ["terminal::SendKeystroke", "ctrl-p"]
+    }
+  },
+  {
     "context": "os == macos > Editor",
     "bindings": {
       "ctrl-left": "editor::MoveToPreviousWordStart",
