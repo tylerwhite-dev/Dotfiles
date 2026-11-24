@@ -59,7 +59,7 @@ yt-dlp ffmpeg ffmpeg-full imagemagick imagemagick-full
 #### AI tools
 
 ```text
-opencode hermes-agent codex claude-code antigravity-cli openclaw
+opencode hermes-agent pi-coding-agent codex claude-code antigravity-cli openclaw
 ```
 
 ### Fonts installed as casks
