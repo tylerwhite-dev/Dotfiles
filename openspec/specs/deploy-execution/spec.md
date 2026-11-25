@@ -111,6 +111,27 @@ The dotfiles procedure SHALL require `.stow-local-ignore` and an available GNU S
 - **WHEN** setup runs the confirmed dotfiles procedure on macOS
 - **THEN** it applies the root package, `zsh_common`, `wallpaper` and `zsh_mac` to the user's home directory in that order
 
+### Requirement: Post-install Git LFS configuration
+
+The post-install procedure SHALL run Git LFS installation in global scope for the current user without modifying repository hooks. In the default queue it SHALL run after dotfiles when both are selected. It SHALL report failure if Git LFS cannot be found or its command fails.
+
+#### Scenario: Configure Git LFS after dotfiles
+
+- **GIVEN** dotfiles and post-install are selected and Git LFS is available
+- **WHEN** setup executes the default queue
+- **THEN** it applies dotfiles before running `git-lfs install --global --skip-repo` without sudo
+
+#### Scenario: Git LFS is unavailable
+
+- **GIVEN** post-install is selected and Git LFS is unavailable in PATH and the configured Homebrew bin directory
+- **WHEN** setup runs post-install
+- **THEN** it reports the missing command and stops the procedure
+
+#### Scenario: Existing repository objects
+
+- **WHEN** post-install configures Git LFS
+- **THEN** it does not fetch or check out LFS objects in the existing repository
+
 ### Requirement: Linux login shell configuration
 
 The default Zsh shell procedure SHALL change the resolved user's login shell to `/bin/zsh` only after validating the account, checking for `chsh` and verifying that `/bin/zsh` is executable.

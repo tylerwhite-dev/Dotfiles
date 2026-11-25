@@ -16,6 +16,15 @@ The standard questionnaire SHALL offer enabled procedures supported by the detec
 - **WHEN** the user declines Homebrew
 - **THEN** the questionnaire skips Homebrew fonts and extended packages while independently offering Flatpak applications and dotfiles
 
+### Requirement: Post-install selection
+
+The standard questionnaire SHALL offer the post-install procedure on supported Linux distributions and macOS. It SHALL not be included in the macOS preset or optional-package mode.
+
+#### Scenario: Offer post-install on macOS
+
+- **WHEN** the user runs standard setup on macOS with the default queue
+- **THEN** setup offers post-install as a separate yes/no choice
+
 ### Requirement: Named preset selection
 
 Named presets SHALL filter the enabled, platform-supported queue to the procedures for the requested mode. The script SHALL automatically select ordinary procedures in the preset and present package checklists for its selectable procedures.
@@ -28,9 +37,9 @@ Named presets SHALL filter the enabled, platform-supported queue to the procedur
 
 | Preset | Automatically selected | Package checklists in default queue order |
 | --- | --- | --- |
-| `--server` | Native packages, default Zsh shell, Homebrew, dotfiles | Extended Homebrew packages |
-| `--desktop` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles | Native desktop packages, Homebrew fonts, extended Homebrew packages, Flatpak apps |
-| `--wsl` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles | Extended Homebrew packages |
+| `--server` | Native packages, default Zsh shell, Homebrew, dotfiles, post-install | Extended Homebrew packages |
+| `--desktop` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles, post-install | Native desktop packages, Homebrew fonts, extended Homebrew packages, Flatpak apps |
+| `--wsl` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles, post-install | Extended Homebrew packages |
 | `--mac` | Command Line Tools, Finder, Spaces, Homebrew, dotfiles | Homebrew fonts, extended Homebrew packages, Homebrew casks |
 
 #### Scenario: Run the WSL preset on Arch

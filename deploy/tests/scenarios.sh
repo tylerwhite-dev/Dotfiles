@@ -48,9 +48,9 @@ for SETUP_MODE in server desktop wsl mac; do
     questionnaire_collect "$platform" "$platform"
     workflow_selected selected "$platform"
     case "$SETUP_MODE" in
-      server) expected='native_packages zsh_default homebrew dotfiles'; count=1 ;;
-      desktop) expected='native_packages zsh_default homebrew dotfiles'; count=3 ;;
-      wsl) expected='native_packages zsh_default homebrew dotfiles'; count=1 ;;
+      server) expected='native_packages zsh_default homebrew dotfiles post_install'; count=1 ;;
+      desktop) expected='native_packages zsh_default homebrew dotfiles post_install'; count=3 ;;
+      wsl) expected='native_packages zsh_default homebrew dotfiles post_install'; count=1 ;;
       mac) expected='macos_command_line_tools macos_finder macos_spaces homebrew dotfiles'; count=3 ;;
     esac
     if [[ "$platform" == arch && "$SETUP_MODE" != server ]]; then
@@ -87,7 +87,7 @@ ui_multiselect_grouped() {
 }
 questionnaire_collect fedora Fedora
 workflow_selected selected fedora
-[[ "${selected[*]}" == 'native_packages native_desktop zsh_default homebrew homebrew_fonts homebrew_extended flatpak_apps dotfiles' ]]
+[[ "${selected[*]}" == 'native_packages native_desktop zsh_default homebrew homebrew_fonts homebrew_extended flatpak_apps dotfiles post_install' ]]
 for procedure in native_desktop homebrew_fonts homebrew_extended flatpak_apps; do
   workflow_selected_packages packages "$procedure"
   [[ "${#packages[@]}" == 1 ]]

@@ -24,6 +24,10 @@ interactive. Review and dependency confirmations still follow.
 Restarting the questionnaire resets package choices and restores mandatory
 procedure selections. Run without a preset flag to choose procedures individually.
 
+The Linux presets also select `post_install` after `dotfiles`. It runs
+`git-lfs install --global --skip-repo` as the current user. The base package
+procedure installs Git LFS. Existing clones are not fetched or checked out.
+
 ## Fedora
 
 The `native_desktop` menu is available without a flag, with `--desktop`, and
@@ -36,13 +40,13 @@ shared native executor; an empty selection skips the action.
 
 ```text
 Start
-├─ No flag → separate yes/no questions for native_packages, zsh_default, homebrew, dotfiles.
+├─ No flag → separate yes/no questions for native_packages, zsh_default, homebrew, dotfiles, post_install.
 │  Package menus open in queue order. Declining Homebrew hides
 │  dependent Homebrew menus but does not affect dotfiles or Flatpak.
-├─ --server (outside WSL) → native_packages, zsh_default, homebrew, dotfiles; formulae.
-├─ --desktop (outside WSL) → native_packages, zsh_default, homebrew, dotfiles;
+├─ --server (outside WSL) → native_packages, zsh_default, homebrew, dotfiles, post_install; formulae.
+├─ --desktop (outside WSL) → native_packages, zsh_default, homebrew, dotfiles, post_install;
 │  select native desktop packages, fonts, formulae, and Flatpak apps.
-├─ --wsl (WSL only) → native_packages, zsh_default, homebrew, dotfiles; formulae.
+├─ --wsl (WSL only) → native_packages, zsh_default, homebrew, dotfiles, post_install; formulae.
 ├─ -a / --add-optionals → native desktop, font, formula, and Flatpak app menus.
 │  No new packages → exit. Otherwise, review → dependencies → if needed,
 │  ask to install missing Homebrew: No → restart the questionnaire;
@@ -73,8 +77,9 @@ Start
    │  a user remote; Linux outside WSL uses a system remote. An unexpected Flathub URL
    │  or a configured filter → error; enable a disabled remote or add a missing one.
    │  On Fedora outside WSL, remove the system fedora remote if present. Install the selected apps with terminal input.
-   └─ dotfiles → check .stow-local-ignore and find stow in PATH or Homebrew;
-      apply the repository root, zsh_common, wallpaper, and zsh_linux to HOME.
+   ├─ dotfiles → check .stow-local-ignore and find stow in PATH or Homebrew;
+   │  apply the repository root, zsh_common, wallpaper, and zsh_linux to HOME.
+   └─ post_install → configure Git LFS globally for the current user.
 ```
 
 NATIVE_BUILD_TOOLS = development-tools; required by sdkman-cli.
@@ -114,13 +119,13 @@ the action.
 
 ```text
 Start
-├─ No flag → separate yes/no questions for native_packages, zsh_default, homebrew, dotfiles.
+├─ No flag → separate yes/no questions for native_packages, zsh_default, homebrew, dotfiles, post_install.
 │  Package menus open in queue order. Declining Homebrew hides
 │  dependent Homebrew menus but does not affect dotfiles or Flatpak.
-├─ --server (outside WSL) → native_packages, zsh_default, homebrew, dotfiles; formulae.
-├─ --desktop (outside WSL) → native_packages, zsh_default, homebrew, dotfiles;
+├─ --server (outside WSL) → native_packages, zsh_default, homebrew, dotfiles, post_install; formulae.
+├─ --desktop (outside WSL) → native_packages, zsh_default, homebrew, dotfiles, post_install;
 │  select native desktop packages, fonts, formulae, and Flatpak apps.
-├─ --wsl (WSL only) → native_packages, zsh_default, homebrew, dotfiles; formulae.
+├─ --wsl (WSL only) → native_packages, zsh_default, homebrew, dotfiles, post_install; formulae.
 ├─ -a / --add-optionals → native desktop, font, formula, and Flatpak app menus.
 │  No new packages → exit. Otherwise, review → dependencies → if needed,
 │  ask to install missing Homebrew: No → restart the questionnaire;
@@ -151,8 +156,9 @@ Start
    │  a user remote; Linux outside WSL uses a system remote. An unexpected Flathub URL
    │  or a configured filter → error; enable a disabled remote or add a missing one.
    │   Install the selected apps with terminal input.
-   └─ dotfiles → check .stow-local-ignore and find stow in PATH or Homebrew;
-      apply the repository root, zsh_common, wallpaper, and zsh_linux to HOME.
+   ├─ dotfiles → check .stow-local-ignore and find stow in PATH or Homebrew;
+   │  apply the repository root, zsh_common, wallpaper, and zsh_linux to HOME.
+   └─ post_install → configure Git LFS globally for the current user.
 ```
 
 NATIVE_BUILD_TOOLS = build-essential; required by sdkman-cli.
@@ -201,14 +207,14 @@ dependencies. The three virtualization entries remain independent choices.
 
 ```text
 Start
-├─ No flag → separate yes/no questions for native_packages, yay, zsh_default, homebrew, dotfiles;
+├─ No flag → separate yes/no questions for native_packages, yay, zsh_default, homebrew, dotfiles, post_install;
 │  also select native desktop packages.
 │  Package menus open in queue order. Declining Homebrew hides
 │  dependent Homebrew menus but does not affect dotfiles or Flatpak.
-├─ --server (outside WSL) → native_packages, zsh_default, homebrew, dotfiles; formulae.
-├─ --desktop (outside WSL) → native_packages, yay, zsh_default, homebrew, dotfiles;
+├─ --server (outside WSL) → native_packages, zsh_default, homebrew, dotfiles, post_install; formulae.
+├─ --desktop (outside WSL) → native_packages, yay, zsh_default, homebrew, dotfiles, post_install;
 │  select native desktop packages, fonts, formulae, and Flatpak apps.
-├─ --wsl (WSL only) → native_packages, yay, zsh_default, homebrew, dotfiles; formulae.
+├─ --wsl (WSL only) → native_packages, yay, zsh_default, homebrew, dotfiles, post_install; formulae.
 ├─ -a / --add-optionals → native desktop, font, formula, and Flatpak app menus.
 │  No new packages → exit. Otherwise, review → dependencies → if needed,
 │  ask to install missing Homebrew: No → restart the questionnaire;
@@ -240,8 +246,9 @@ Start
    │  a user remote; Linux outside WSL uses a system remote. An unexpected Flathub URL
    │  or a configured filter → error; enable a disabled remote or add a missing one.
    │   Install the selected apps with terminal input.
-   └─ dotfiles → check .stow-local-ignore and find stow in PATH or Homebrew;
-      apply the repository root, zsh_common, wallpaper, and zsh_linux to HOME.
+   ├─ dotfiles → check .stow-local-ignore and find stow in PATH or Homebrew;
+   │  apply the repository root, zsh_common, wallpaper, and zsh_linux to HOME.
+   └─ post_install → configure Git LFS globally for the current user.
 ```
 
 NATIVE_BUILD_TOOLS = base-devel; required by sdkman-cli and yay.
@@ -272,9 +279,13 @@ flatpak / system: com.belmoussaoui.Authenticator it.mijorus.gearlever com.mattja
 
 ## macOS
 
+`post_install` is available without a preset and requires Git LFS to be
+installed separately. It is not selected by `--mac`. A missing Git LFS command
+stops the procedure.
+
 ```text
 Start
-├─ No flag → separate yes/no questions for macos_command_line_tools, macos_finder, macos_spaces, homebrew, dotfiles.
+├─ No flag → separate yes/no questions for macos_command_line_tools, macos_finder, macos_spaces, homebrew, dotfiles, post_install.
 │  Package menus open in queue order. Declining Homebrew hides
 │  dependent Homebrew menus but does not affect dotfiles. Flatpak is unavailable on macOS.
 ├─ --mac → automatically select CLT, Finder, Spaces, Homebrew, and dotfiles; select fonts, formulae, and casks interactively.
@@ -304,8 +315,9 @@ Start
    ├─ homebrew_extended → sdkman-cli selected → tap and trust sdkman/tap;
    │  install the selected formulae without upgrading installed packages.
    ├─ homebrew_casks → verify brew and install the selected apps with direct terminal input.
-   └─ dotfiles → check .stow-local-ignore and find stow in PATH or Homebrew;
-      apply the repository root, zsh_common, wallpaper, and zsh_mac to HOME.
+   ├─ dotfiles → check .stow-local-ignore and find stow in PATH or Homebrew;
+   │  apply the repository root, zsh_common, wallpaper, and zsh_mac to HOME.
+   └─ post_install → configure Git LFS globally for the current user.
 ```
 
 No native dependency is declared for sdkman-cli on macOS.

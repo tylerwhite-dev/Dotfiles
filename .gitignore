@@ -1,13 +1,11 @@
-# system files
+# System files
 .DS_Store
 
-# auto-generated files
+# Auto-generated files
 *-lock.json
+
+# Local OpenSpec change archives
+/openspec/changes/archive/
 
 # Device-specific monitor settings
 /.config/niri/monitors.kdl
-
-# Ignore content in zed, except configuration files
-.config/zed/*
-!.config/zed/settings.json
-!.config/zed/keymap.json

@@ -18,6 +18,7 @@ setup_procedure_order=(
   flatpak_apps
   homebrew_casks
   dotfiles
+  post_install
 )
 procedure_order "${setup_procedure_order[@]}"
 unset setup_procedure_order

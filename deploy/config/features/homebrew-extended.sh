@@ -40,8 +40,9 @@ package_group brew media_tools \
   yt-dlp ffmpeg ffmpeg-full imagemagick imagemagick-full
 
 package_group brew cli_harness \
-  opencode hermes-agent pi-coding-agent openclaw \
-  codex claude-code kimi-code antigravity-cli
+  opencode hermes-agent pi-coding-agent \
+  codex claude-code kimi-code antigravity-cli \
+  openclaw cline
 
 package_category brew shell "Shell" shell_tools
 package_category brew utils "Utils" util_tools
