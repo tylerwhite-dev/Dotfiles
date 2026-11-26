@@ -5,7 +5,7 @@ action_post_install() {
   local git_lfs_command
 
   executor_resolve_command git_lfs_command git-lfs || return
-  executor_run "$git_lfs_command" install --global --skip-repo
+  executor_run "$git_lfs_command" install
 }
 
 procedure_define post_install

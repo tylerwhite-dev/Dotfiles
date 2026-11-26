@@ -25,7 +25,7 @@ Restarting the questionnaire resets package choices and restores mandatory
 procedure selections. Run without a preset flag to choose procedures individually.
 
 The Linux presets also select `post_install` after `dotfiles`. It runs
-`git-lfs install --global --skip-repo` as the current user. The base package
+`git-lfs install` as the current user. The base package
 procedure installs Git LFS. Existing clones are not fetched or checked out.
 
 ## Fedora

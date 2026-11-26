@@ -119,7 +119,7 @@ The post-install procedure SHALL run Git LFS installation in global scope for th
 
 - **GIVEN** dotfiles and post-install are selected and Git LFS is available
 - **WHEN** setup executes the default queue
-- **THEN** it applies dotfiles before running `git-lfs install --global --skip-repo` without sudo
+- **THEN** it applies dotfiles before running `git-lfs install` without sudo
 
 #### Scenario: Git LFS is unavailable
 
