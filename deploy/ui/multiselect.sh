@@ -193,7 +193,7 @@ _ui_ms_cell() {
   if ((__ui_cell_value < 0)); then
     __ui_cell_index=$((-__ui_cell_value-1))
     __ui_cell_label="↳ ${__ui_cell_rows_ref[__ui_cell_index]}"
-    __ui_cell_prefix='          '
+    __ui_cell_prefix='      '
     __ui_cell_color="$ui_color_group"
   else
     __ui_cell_index="$__ui_cell_value"
@@ -210,11 +210,11 @@ _ui_ms_cell() {
       if [[ "${__ui_cell_marked_ref[$__ui_cell_index]:-0}" == 1 ]]; then __ui_cell_mark='[x]'; else __ui_cell_mark='[ ]'; fi
       __ui_cell_color="$ui_color_reset"
     fi
-    if ((__ui_cell_index == __ui_cell_cursor)); then __ui_cell_prefix="    › $__ui_cell_mark "; __ui_cell_color="$ui_color_selected"
-    else __ui_cell_prefix="      $__ui_cell_mark "; fi
+    if ((__ui_cell_index == __ui_cell_cursor)); then __ui_cell_prefix="› $__ui_cell_mark "; __ui_cell_color="$ui_color_selected"
+    else __ui_cell_prefix="  $__ui_cell_mark "; fi
   fi
   printf '%s%s' "$__ui_cell_prefix" "$__ui_cell_color"
-  _ui_ms_fit "$__ui_cell_label" "$((__ui_cell_width-10))"
+  _ui_ms_fit "$__ui_cell_label" "$((__ui_cell_width-6))"
   printf '%s' "$ui_color_reset"
 }
 
@@ -327,7 +327,7 @@ _ui_ms_measure() {
     [[ "${__ui_measure_kinds_ref[__ui_measure_index]}" == g ]] && ((__ui_measure_candidate+=2))
     ((__ui_measure_candidate > __ui_measure_max_label)) && __ui_measure_max_label="$__ui_measure_candidate"
   done
-  __ui_measure_cell_width=$((__ui_measure_max_label+10))
+  __ui_measure_cell_width=$((__ui_measure_max_label+6))
   ((__ui_measure_cell_width > __ui_measure_width-1)) && __ui_measure_cell_width=$((__ui_measure_width-1))
   __ui_measure_visible=$(((__ui_measure_width-1+__ui_measure_gap)/(__ui_measure_cell_width+__ui_measure_gap)))
   ((__ui_measure_visible < 1)) && __ui_measure_visible=1

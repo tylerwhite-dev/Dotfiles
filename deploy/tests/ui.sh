@@ -530,14 +530,14 @@ grep -Fq $'\033[?1049l' "$menu_output"
 
 # Grouped menus use one separator cell, flat checkbox menus retain two.
 gap_rows=(one two); gap_kinds=(i i)
-_ui_ms_measure gap_rows gap_kinds 28 2 gap_width gap_visible
-[[ "$gap_width" == 13 && "$gap_visible" == 2 ]]
+_ui_ms_measure gap_rows gap_kinds 20 2 gap_width gap_visible
+[[ "$gap_width" == 9 && "$gap_visible" == 2 ]]
 declare -A gap_cells=([0,0]=0 [1,0]=1) gap_marked=()
-gap_output="$(_ui_ms_draw_row gap_rows gap_kinds gap_marked gap_cells -1 0 2 13 0)"
-[[ "$gap_output" == *'one       [ ] two'* ]]
+gap_output="$(_ui_ms_draw_row gap_rows gap_kinds gap_marked gap_cells -1 0 2 9 0)"
+[[ "$gap_output" == *'  [ ] one   [ ] two'* ]]
 gap_rows=(All one two); gap_kinds=(a i i)
-_ui_ms_measure gap_rows gap_kinds 28 2 gap_width gap_visible
-[[ "$gap_width" == 13 && "$gap_visible" == 1 ]]
+_ui_ms_measure gap_rows gap_kinds 20 2 gap_width gap_visible
+[[ "$gap_width" == 9 && "$gap_visible" == 1 ]]
 
 # Single-choice navigation redraws only old/new rows, including wraparound.
 (
