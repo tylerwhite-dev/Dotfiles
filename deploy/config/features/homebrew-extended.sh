@@ -3,7 +3,8 @@
 package_group brew shell_tools \
   starship zoxide fzf eza \
   zsh-autosuggestions zsh-syntax-highlighting pfetch-rs fastfetch \
-  taproom herdr tmux zellij
+  taproom hf \
+  herdr tmux zellij
 
 # Supplies defaults when the earlier Zsh procedure was selected.
 homebrew_extended_package_defaults() {
@@ -19,6 +20,7 @@ homebrew_extended_package_defaults() {
   fi
 }
 
+package_alias brew hf "hugging face"
 package_alias brew zsh-autosuggestions "zsh suggestions"
 package_alias brew zsh-syntax-highlighting "zsh syntax"
 
