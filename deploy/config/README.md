@@ -60,7 +60,7 @@ checkbox categories, messages, handler functions and declarations. Add or
 extend a function by editing its feature file. To enable a new procedure,
 add its ID to `procedure-order.sh`. No changes to `logic/` or `ui/` are needed.
 
-`settings.sh` contains shared settings; `messages.sh` contains shared messages. `requirements.sh` maps named requirements to native packages or groups per distribution.
+`settings.sh` contains shared settings; `messages.sh` contains shared messages. `requirements.sh` maps named requirements to native packages or groups per distribution. `package-requirements.sh` assigns requirements to packages, and `package-post-install.sh` assigns post-install commands. Both are loaded after the feature package declarations.
 
 `procedure_ready_probe <id> <function>` optionally registers a read-only,
 argument-free check. Return success when the procedure's target is already
@@ -276,6 +276,7 @@ checkbox list starts with those packages marked:
 | Entity | What it is |
 | --- | --- |
 | `procedure_installed_probe <id> <function>` | Registers the probe of a procedure. |
+| `package_post_install <source> <package_id> <command> [argument ...]` | Registers a command called after a successful extended Homebrew installation. |
 
 The probe is a function in the same feature file:
 

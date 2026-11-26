@@ -129,6 +129,34 @@ workflow_select_packages homebrew_fonts
 action_install_homebrew_fonts macos '' >/dev/null
 [[ "$(tail -n 1 "$BREW_FIXTURE_CALLS")" == 'install --cask font-hack-nerd-font' ]]
 
+# Package actions run only after a successful installation batch.
+(
+  calls=''
+  executor_brew() { calls+="brew:$*|"; return "${brew_status:-0}"; }
+  executor_resolve_command() { printf -v "$1" '%s' opencode; return "${resolve_status:-0}"; }
+  executor_run() { calls+="run:$*|"; return "${action_status:-0}"; }
+  workflow_select_packages homebrew_extended tmux opencode
+  action_install_homebrew_extended macos ''
+  [[ "$calls" == 'brew:install tmux opencode|run:opencode service set disabled true|' ]]
+  calls=''; brew_status=1
+  if action_install_homebrew_extended macos ''; then exit 1; fi
+  [[ "$calls" == 'brew:install tmux opencode|' ]]
+  calls=''; brew_status=0; resolve_status=1
+  if action_install_homebrew_extended macos ''; then exit 1; fi
+  [[ "$calls" == 'brew:install tmux opencode|' ]]
+  calls=''; resolve_status=0; action_status=1
+  if action_install_homebrew_extended macos ''; then exit 1; fi
+  [[ "$calls" == 'brew:install tmux opencode|run:opencode service set disabled true|' ]]
+  calls=''; action_status=0
+  workflow_select_packages homebrew_extended tmux
+  action_install_homebrew_extended macos ''
+  [[ "$calls" == 'brew:install tmux|' ]]
+  calls=''
+  workflow_select_packages homebrew_extended
+  action_install_homebrew_extended macos ''
+  [[ -z "$calls" ]]
+)
+
 # Homebrew preparation never installs formulae; the menu owns all formula choices.
 : > "$BREW_FIXTURE_CALLS"
 action_install_homebrew macos '' >/dev/null

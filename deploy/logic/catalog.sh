@@ -18,6 +18,9 @@ declare -Ag _CATALOG_PACKAGE_CATEGORY_REFS=()
 declare -Ag _CATALOG_PACKAGE_ALIASES=()
 declare -Ag _CATALOG_NATIVE_REQUIREMENTS=()
 declare -Ag _CATALOG_PACKAGE_NEEDS=()
+declare -Ag _CATALOG_PACKAGE_POST_INSTALL=()
+declare -Ag _CATALOG_PACKAGE_POST_INSTALL_ARGS=()
+declare -g _CATALOG_PACKAGE_POST_INSTALL_INVALID=no
 declare -Ag _CATALOG_PROCEDURE_NEEDS=()
 declare -Ag _CATALOG_PROCEDURE_READY_PROBE=()
 
@@ -30,6 +33,38 @@ package_requires() {
   local key="$1:$2"
   shift 2
   _CATALOG_PACKAGE_NEEDS["$key"]="$*"
+}
+
+# Registers one command and its arguments to run after a package is installed.
+package_post_install() {
+  if (($# < 3)) || [[ ! "$1" =~ ^[a-z][a-z0-9_]*$ || ! "$2" =~ ^[a-zA-Z0-9][a-zA-Z0-9._+@/-]*$ || ! "$3" =~ ^[a-zA-Z0-9][a-zA-Z0-9._+-]*$ ]]; then
+    printf 'Invalid package post-install declaration.\n' >&2
+    _CATALOG_PACKAGE_POST_INSTALL_INVALID=yes
+    return 1
+  fi
+  local key="$1:$2"
+  if [[ -v "_CATALOG_PACKAGE_POST_INSTALL[$key]" ]]; then
+    printf 'Duplicate package post-install action: %s\n' "$key" >&2
+    _CATALOG_PACKAGE_POST_INSTALL_INVALID=yes
+    return 1
+  fi
+  shift 2
+  local index=0 argument
+  for argument in "$@"; do
+    _CATALOG_PACKAGE_POST_INSTALL_ARGS["$key:$index"]="$argument"
+    ((index += 1))
+  done
+  _CATALOG_PACKAGE_POST_INSTALL["$key"]="$index"
+}
+
+# Returns an argument array, or an empty array when no action is declared.
+catalog_package_post_install() {
+  local -n __catalog_post_result="$1"
+  local __catalog_post_key="$2:$3" __catalog_post_index
+  __catalog_post_result=()
+  for ((__catalog_post_index = 0; __catalog_post_index < ${_CATALOG_PACKAGE_POST_INSTALL[$__catalog_post_key]:-0}; __catalog_post_index++)); do
+    __catalog_post_result+=("${_CATALOG_PACKAGE_POST_INSTALL_ARGS[$__catalog_post_key:$__catalog_post_index]}")
+  done
 }
 
 procedure_needs() {
@@ -610,6 +645,11 @@ catalog_validate() {
   local platform
   local key source package name kind target group packages needs
 
+  if [[ "$_CATALOG_PACKAGE_POST_INSTALL_INVALID" == yes ]]; then
+    printf 'Invalid package post-install declarations.\n' >&2
+    return 1
+  fi
+
   if ((${#_CATALOG_PROCEDURE_IDS[@]} == 0)); then
     printf 'No setup procedures were declared.\n' >&2
     return 1
@@ -665,6 +705,18 @@ catalog_validate() {
     if [[ ! "$key" =~ ^[A-Z][A-Z0-9_]*:(arch|debian|fedora)$ ||
       ! "$kind" =~ ^(package|group)$ || ! "$target" =~ ^[a-zA-Z0-9][a-zA-Z0-9._+-]*$ ]]; then
       printf 'Invalid native requirement: %s\n' "$key" >&2
+      return 1
+    fi
+  done
+  for key in "${!_CATALOG_PACKAGE_POST_INSTALL[@]}"; do
+    source="${key%%:*}"; package="${key#*:}"; group=no
+    for id in "${!_CATALOG_PACKAGE_GROUPS[@]}"; do
+      [[ "${id%%:*}" == "$source" ]] || continue
+      packages=" ${_CATALOG_PACKAGE_GROUPS[$id]} "
+      [[ "$packages" == *" $package "* ]] && group=yes
+    done
+    if [[ "$group" != yes ]]; then
+      printf 'Unknown package post-install action: %s\n' "$key" >&2
       return 1
     fi
   done

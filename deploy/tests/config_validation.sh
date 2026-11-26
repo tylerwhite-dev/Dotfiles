@@ -11,6 +11,29 @@ trap 'rm -f -- "$validation_error"' EXIT
 
 catalog_validate
 
+# Package post-install actions are source-scoped and validated.
+catalog_package_post_install post_command brew opencode
+[[ "${post_command[*]}" == 'opencode service set disabled true' ]]
+catalog_package_post_install post_command brew tmux
+[[ ${#post_command[@]} == 0 ]]
+(
+  package_post_install brew tmux command 'argument with spaces' ''
+  catalog_package_post_install post_command brew tmux
+  [[ ${#post_command[@]} == 3 && "${post_command[1]}" == 'argument with spaces' && -z "${post_command[2]}" ]]
+)
+(
+  package_post_install brew nonexistent command
+  if catalog_validate 2>"$validation_error"; then exit 1; fi
+)
+(
+  if package_post_install brew opencode opencode 2>"$validation_error"; then exit 1; fi
+  if catalog_validate 2>"$validation_error"; then exit 1; fi
+)
+(
+  if package_post_install brew tmux 'invalid command' 2>"$validation_error"; then exit 1; fi
+  if catalog_validate 2>"$validation_error"; then exit 1; fi
+)
+
 # Native needs are read through the catalog and scoped to resolved sources.
 catalog_procedure_needs needs homebrew
 [[ "${#needs[@]}" == 0 ]]

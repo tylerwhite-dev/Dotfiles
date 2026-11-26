@@ -85,6 +85,34 @@ The extended package installer SHALL suppress upgrades of installed packages. It
 - **WHEN** the extended Homebrew package procedure runs
 - **THEN** it taps and trusts `sdkman/tap` before installing the selected packages with upgrades suppressed
 
+### Requirement: Extended Homebrew package post-install actions
+
+After a successful extended Homebrew batch installation, setup SHALL run registered post-install actions for packages in that installation selection, in selection order. This applies in every mode that runs the extended Homebrew installer. It SHALL NOT run actions for packages already detected as installed or for unselected packages.
+
+#### Scenario: Install OpenCode in optional-package mode
+
+- **GIVEN** OpenCode was not detected as installed and the user selects it in `--add-optionals`
+- **WHEN** the extended Homebrew batch installation succeeds
+- **THEN** setup runs `opencode service set disabled true` as the current user
+
+#### Scenario: OpenCode was already installed
+
+- **GIVEN** OpenCode was detected as installed during the questionnaire
+- **WHEN** the extended Homebrew installer runs for other packages
+- **THEN** setup does not run the OpenCode post-install action
+
+#### Scenario: Batch installation fails
+
+- **GIVEN** the installation selection contains packages with post-install actions
+- **WHEN** the batch installation fails, including after a partial installation
+- **THEN** setup runs no package post-install actions and stops with an error
+
+#### Scenario: An action fails
+
+- **GIVEN** the batch installation succeeds and a package action fails
+- **WHEN** setup processes the action result
+- **THEN** it reports failure and stops without running subsequent actions or procedures or rolling back completed work
+
 ### Requirement: Flatpak installation scope
 
 For selected Flatpak apps, setup SHALL install the Flatpak CLI through the native package manager if missing. It SHALL manage Flathub and install apps in user scope on WSL and in system scope on other supported Linux hosts. It SHALL add a missing Flathub remote or enable a valid disabled one. It SHALL stop when the existing Flathub remote has an unexpected URL or a configured filter. In Fedora system scope it SHALL remove the `fedora` remote when present after preparing Flathub.

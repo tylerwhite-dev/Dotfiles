@@ -24,6 +24,14 @@ interactive. Review and dependency confirmations still follow.
 Restarting the questionnaire resets package choices and restores mandatory
 procedure selections. Run without a preset flag to choose procedures individually.
 
+Extended Homebrew package installation runs registered package actions after the
+whole selected batch succeeds, including in `--mac` and `--add-optionals`.
+For newly selected OpenCode, it runs `opencode service set disabled true` as
+the current user. Already detected packages receive no action. If installation
+or an action fails, setup stops; an action missed after a partial installation
+or failure must be run manually because an installed package is excluded on a
+later run.
+
 The Linux presets also select `post_install` after `dotfiles`. It runs
 `git-lfs install` as the current user. The base package
 procedure installs Git LFS. Existing clones are not fetched or checked out.

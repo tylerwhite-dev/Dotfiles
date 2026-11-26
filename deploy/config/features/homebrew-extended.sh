@@ -36,8 +36,6 @@ package_group brew dev_tooling \
   cmake ninja \
   openspec mise hyperfine
 
-package_requires brew sdkman-cli NATIVE_BUILD_TOOLS
-
 package_group brew media_tools \
   yt-dlp ffmpeg ffmpeg-full imagemagick imagemagick-full
 
@@ -60,7 +58,8 @@ homebrew_extended_installed_packages() {
 # Installs the user-selected extended Homebrew packages.
 action_install_homebrew_extended() {
   local platform="$1"
-  local -a selected=()
+  local package command_path
+  local -a selected=() post_command=()
 
   workflow_selected_packages selected homebrew_extended || return
   if ((${#selected[@]} == 0)); then
@@ -73,7 +72,13 @@ action_install_homebrew_extended() {
   fi
 
   HOMEBREW_NO_INSTALL_UPGRADE=1 \
-    executor_brew install "${selected[@]}"
+    executor_brew install "${selected[@]}" || return
+  for package in "${selected[@]}"; do
+    catalog_package_post_install post_command brew "$package"
+    ((${#post_command[@]})) || continue
+    executor_resolve_command command_path "${post_command[0]}" || return
+    executor_run "$command_path" "${post_command[@]:1}" || return
+  done
 }
 
 procedure_define homebrew_extended

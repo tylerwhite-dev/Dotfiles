@@ -48,6 +48,8 @@ The application flow is:
 | `config/settings.sh` | Retry counts, retry delay, and the Homebrew path. |
 | `config/scenarios.sh` | Procedure membership for named presets. |
 | `config/requirements.sh` | Native targets for named package and procedure requirements. |
+| `config/package-requirements.sh` | Native requirements assigned to packages. |
+| `config/package-post-install.sh` | Commands assigned to packages after installation. |
 | `config/messages.sh` | Shared message templates, labels, and stage text. |
 | `config/procedure-order.sh` | Enabled procedure IDs in questionnaire and execution order. |
 | `config/features/*.sh` | One file per procedure: packages, categories, texts, handlers, and declarations. |
@@ -159,7 +161,25 @@ collects requirements only from selected consumers and de-duplicates by name.
 `questionnaire_confirm_requirements` collects approvals;
 `runner_install_native_requirements` consumes them before procedure execution.
 See the [scenario map](specification/scenarios.md) for consumers, platform
-targets, and refusal behavior.
+targets, and refusal behavior. Package associations are declared in
+`config/package-requirements.sh`.
+
+### Package post-install action
+
+`package_post_install <source> <package_id> <command> [argument ...]` registers
+one command for a package in `config/package-post-install.sh`, for example:
+
+```bash
+package_post_install brew opencode opencode service set disabled true
+```
+
+The package must exist for that source; duplicate or invalid declarations fail
+catalog validation. `catalog_package_post_install <array> <source> <package_id>`
+returns the command and arguments as an array, or an empty array. Arguments retain
+their boundaries; shell syntax is not evaluated. After a successful batch, the
+extended Homebrew installer resolves each command through PATH or Homebrew and
+executes it without sudo in selection order. Failure stops the procedure. Already
+detected packages are excluded from the installation selection.
 
 ### Package alias
 
@@ -253,7 +273,9 @@ successful process ends with `●`; a failure ends with `×`.
   duplicates and prerequisites queued after dependants are rejected.
   An empty queue is valid. All loaded feature definitions remain validated.
 - Shared `config/settings.sh` and `config/messages.sh` declare only common
-  settings and messages. `config/requirements.sh` declares shared native requirements. A category label belongs next to its package category
+  settings and messages. `config/requirements.sh` declares shared native requirements;
+  `config/package-requirements.sh` and `config/package-post-install.sh` declare
+  package requirements and post-install commands. A category label belongs next to its package category
   in the owning feature file.
 - `ui/` renders values passed by callers. It must not know procedure IDs,
   package groups, workflow state, executors, or message keys.

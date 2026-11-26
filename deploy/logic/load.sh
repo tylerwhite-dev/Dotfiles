@@ -78,6 +78,12 @@ if ((setup_feature_status != 0)); then
 fi
 unset setup_feature_status
 
+# Package declarations are loaded after the feature package groups.
+# shellcheck source=../config/package-requirements.sh
+source "${SETUP_SCRIPT_ROOT}/config/package-requirements.sh" || return
+# shellcheck source=../config/package-post-install.sh
+source "${SETUP_SCRIPT_ROOT}/config/package-post-install.sh" || return
+
 # Feature IDs are known before the execution queue is declared.
 # shellcheck source=../config/procedure-order.sh
 source "${SETUP_SCRIPT_ROOT}/config/procedure-order.sh"
