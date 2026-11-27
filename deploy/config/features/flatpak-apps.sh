@@ -147,7 +147,7 @@ action_install_flatpak_apps() {
   ((${#selected[@]} > 0)) || return 0
   scope="$(_flatpak_installation_scope)" || return
   for package in "${selected[@]}"; do
-    executor_run flatpak install "$scope" flathub "$package" || return
+    executor_run flatpak install -y "$scope" flathub "$package" || return
   done
 }
 

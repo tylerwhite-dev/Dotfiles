@@ -92,7 +92,7 @@ Start
    ├─ flatpak_apps → install the CLI through dnf if missing; WSL uses
    │  a user remote; Linux outside WSL uses a system remote. An unexpected Flathub URL
    │  or a configured filter → error; enable a disabled remote or add a missing one.
-   │  On Fedora outside WSL, remove the system fedora remote if present. Install the selected apps with terminal input.
+   │  On Fedora outside WSL, remove the system fedora remote if present. Install the selected apps with automatic confirmation.
    ├─ dotfiles → check .stow-local-ignore and find stow in PATH or Homebrew;
    │  apply the repository root, zsh_common, wallpaper, and zsh_linux to HOME.
    └─ post_install → configure Git LFS globally for the current user.
@@ -171,7 +171,7 @@ Start
    ├─ flatpak_apps → install the CLI through apt if missing; WSL uses
    │  a user remote; Linux outside WSL uses a system remote. An unexpected Flathub URL
    │  or a configured filter → error; enable a disabled remote or add a missing one.
-   │   Install the selected apps with terminal input.
+   │  Install the selected apps with automatic confirmation.
    ├─ dotfiles → check .stow-local-ignore and find stow in PATH or Homebrew;
    │  apply the repository root, zsh_common, wallpaper, and zsh_linux to HOME.
    └─ post_install → configure Git LFS globally for the current user.
@@ -261,7 +261,7 @@ Start
    ├─ flatpak_apps → install the CLI through pacman if missing; WSL uses
    │  a user remote; Linux outside WSL uses a system remote. An unexpected Flathub URL
    │  or a configured filter → error; enable a disabled remote or add a missing one.
-   │   Install the selected apps with terminal input.
+   │  Install the selected apps with automatic confirmation.
    ├─ dotfiles → check .stow-local-ignore and find stow in PATH or Homebrew;
    │  apply the repository root, zsh_common, wallpaper, and zsh_linux to HOME.
    └─ post_install → configure Git LFS globally for the current user.

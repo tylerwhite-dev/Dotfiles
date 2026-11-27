@@ -124,11 +124,11 @@ action_prepare_flatpak fedora '' || actual=$?
 [[ "$actual" == 7 && "${#events[@]}" == 1 ]]
 failure=''
 
-# Installation preserves terminal prompts for each selected ID and stops on error.
+# Installation confirms prompts for each selected ID and stops on error.
 events=()
 action_install_flatpak_apps fedora ''
-[[ "${events[*]}" == 'flatpak install --system flathub org.telegram.desktop flatpak install --system flathub md.obsidian.Obsidian' ]]
-failure='flatpak install --system flathub org.telegram.desktop' events=() actual=0
+[[ "${events[*]}" == 'flatpak install -y --system flathub org.telegram.desktop flatpak install -y --system flathub md.obsidian.Obsidian' ]]
+failure='flatpak install -y --system flathub org.telegram.desktop' events=() actual=0
 action_install_flatpak_apps fedora '' || actual=$?
 [[ "$actual" == 7 && "${#events[@]}" == 1 ]]
 test_scope=--user
@@ -138,7 +138,7 @@ action_prepare_flatpak debian ''
 [[ "${events[*]}" == 'flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo' ]]
 events=()
 action_install_flatpak_apps debian ''
-[[ "${events[*]}" == 'flatpak install --user flathub org.telegram.desktop flatpak install --user flathub md.obsidian.Obsidian' ]]
+[[ "${events[*]}" == 'flatpak install -y --user flathub org.telegram.desktop flatpak install -y --user flathub md.obsidian.Obsidian' ]]
 remote_rows=$'flathub\thttps://dl.flathub.org/repo/\t\tdisabled\nfedora\thttps://example.org/fedora\t\tsystem'
 events=()
 action_prepare_flatpak fedora ''
@@ -165,7 +165,7 @@ catalog_finish_handler finish_handler flatpak_apps
   [[ "${chosen[*]}" == 'org.telegram.desktop org.qbittorrent.qBittorrent com.mattermost.Desktop org.mozilla.firefox com.discordapp.Discord com.google.Chrome' ]]
   events=() failure=''
   action_install_flatpak_apps fedora ''
-  [[ "${events[*]}" == 'flatpak install --system flathub org.telegram.desktop flatpak install --system flathub org.qbittorrent.qBittorrent flatpak install --system flathub com.mattermost.Desktop flatpak install --system flathub org.mozilla.firefox flatpak install --system flathub com.discordapp.Discord flatpak install --system flathub com.google.Chrome' ]]
+  [[ "${events[*]}" == 'flatpak install -y --system flathub org.telegram.desktop flatpak install -y --system flathub org.qbittorrent.qBittorrent flatpak install -y --system flathub com.mattermost.Desktop flatpak install -y --system flathub org.mozilla.firefox flatpak install -y --system flathub com.discordapp.Discord flatpak install -y --system flathub com.google.Chrome' ]]
 )
 
 printf 'Flatpak procedure validation passed.\n'
