@@ -17,6 +17,15 @@ git lfs fetch
 git lfs checkout
 ```
 
+Before applying dotfiles, preserve any uncommitted changes in the checkout.
+The script uses Stow's `--adopt` for the root, common Zsh, wallpaper, and
+platform Zsh packages. Conflicting regular files in the home directory replace
+the corresponding files in the checkout and become symlinks. This can overwrite
+uncommitted checkout content; the script creates no backup and does not restore
+files automatically. Afterward, inspect `git status` and `git diff`, preserve any
+adopted content you want, and selectively run `git restore -- <path>` for tracked
+files you want to restore from the Git index.
+
 Run from the repository root. Without flags, the script asks which procedures
 and packages to install:
 

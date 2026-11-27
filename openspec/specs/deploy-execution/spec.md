@@ -131,13 +131,20 @@ For selected Flatpak apps, setup SHALL install the Flatpak CLI through the nativ
 
 ### Requirement: Dotfiles deployment
 
-The dotfiles procedure SHALL require `.stow-local-ignore` and an available GNU Stow executable. It SHALL apply the repository root first, then `zsh_common`, `wallpaper` and the platform-specific Zsh package to the current user's home directory.
+The dotfiles procedure SHALL require `.stow-local-ignore` and an available GNU Stow executable. It SHALL apply the repository root first, then `zsh_common`, `wallpaper` and the platform-specific Zsh package to the current user's home directory. Each Stow invocation SHALL use `--adopt` to handle conflicting regular files. Setup SHALL NOT automatically restore adopted repository files.
 
 #### Scenario: Apply dotfiles on macOS
 
 - **GIVEN** a valid repository and an available GNU Stow executable
 - **WHEN** setup runs the confirmed dotfiles procedure on macOS
 - **THEN** it applies the root package, `zsh_common`, `wallpaper` and `zsh_mac` to the user's home directory in that order
+
+#### Scenario: Adopt an existing Niri configuration
+
+- **GIVEN** an existing regular Niri configuration conflicts with the root package
+- **WHEN** setup applies dotfiles
+- **THEN** Stow adopts the existing file into the package and creates a link to it in the home directory
+- **AND** setup leaves the adopted content in the repository for the user to review or restore manually
 
 ### Requirement: Post-install Git LFS configuration
 

@@ -8,6 +8,14 @@ antigravity-cli, and openclaw installed as casks. Matching packages start checke
 and are excluded from the installation selection. A failure to read either list
 stops the questionnaire without using partial results.
 
+The dotfiles procedure uses Stow `--adopt` for the repository root, `zsh_common`,
+`wallpaper`, and the platform-specific Zsh package. Conflicting regular files are
+moved into the corresponding package, replacing its files, and links are created
+in the home directory. Preserve uncommitted checkout content before running it;
+no backup or automatic Git restoration is performed. Afterward, inspect
+`git status` and `git diff` and selectively restore tracked files with
+`git restore -- <path>` if desired. Other Stow conflicts can still stop execution.
+
 ## Errors before the questionnaire
 
 - Bash versions below 5, a non-interactive terminal, an invalid catalog, or an unsupported system cause startup to fail.

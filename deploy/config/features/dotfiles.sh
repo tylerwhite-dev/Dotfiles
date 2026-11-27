@@ -27,10 +27,10 @@ action_apply_dotfiles() {
 
   (
     cd -- "$repository_dir" || return
-    executor_run "$stow_command" --no-folding --override='.*' \
+    executor_run "$stow_command" --no-folding --override='.*' --adopt \
       --dir=. --target="$HOME" . || return
     for package in "${packages[@]}"; do
-      executor_run "$stow_command" --no-folding --override='.*' --target="$HOME" "$package" || return
+      executor_run "$stow_command" --no-folding --override='.*' --adopt --target="$HOME" "$package" || return
     done
   )
 }
