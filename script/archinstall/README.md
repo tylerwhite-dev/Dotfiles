@@ -9,13 +9,6 @@ Install Git:
 pacman -Sy git
 ```
 
-Create a directory for the repository:
-
-```bash
-mkdir -p ~/repo
-cd ~/repo
-```
-
 Clone the dotfiles repository:
 
 ```bash
