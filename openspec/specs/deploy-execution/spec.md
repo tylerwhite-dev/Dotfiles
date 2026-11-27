@@ -129,6 +129,17 @@ For selected Flatpak apps, setup SHALL install the Flatpak CLI through the nativ
 - **WHEN** setup prepares Flatpak
 - **THEN** it reports a remote configuration error and skips app installation
 
+### Requirement: Flatpak app installation confirmation
+
+After setup approval and successful Flatpak preparation, setup SHALL install each selected Flatpak app with automatic confirmation of Flatpak's installation prompts. Authentication requests from the system MAY still require interaction.
+
+#### Scenario: Install a selected app and its runtime
+
+- **GIVEN** setup has been approved and Flatpak preparation succeeded
+- **WHEN** a selected app requires a runtime from Flathub
+- **THEN** setup invokes Flatpak installation with automatic confirmation for the app and its runtime
+- **AND** it does not require the user to confirm Flatpak's installation prompts
+
 ### Requirement: Dotfiles deployment
 
 The dotfiles procedure SHALL require `.stow-local-ignore` and an available GNU Stow executable. It SHALL apply the repository root first, then `zsh_common`, `wallpaper` and the platform-specific Zsh package to the current user's home directory. Each Stow invocation SHALL use `--adopt` to handle conflicting regular files. Setup SHALL NOT automatically restore adopted repository files.

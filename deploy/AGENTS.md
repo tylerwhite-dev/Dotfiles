@@ -1,10 +1,12 @@
 # Script setup guide
 
 This directory contains the interactive Linux and macOS setup program for the
-Dotfiles repository. See the [scenario map](specification/scenarios.md) for
-platform-specific flows, preset contents, package choices, confirmation and
-cancellation behavior, and installation effects. Keep those descriptions in the
-scenario map when behavior changes; this file documents implementation contracts.
+Dotfiles repository. The [scenario map](specification/scenarios.md) provides
+platform and workflow navigation. The [OpenSpec specifications](../openspec/specs/)
+define behavioral requirements; feature files and configuration declare the
+current packages, procedures and ordering. Keep the relevant specification and
+navigation links current when behavior changes. This file documents implementation
+contracts.
 
 The script requires bash 5 or newer. macOS ships bash 3.2 in `/bin/bash`, so run
 it on macOS with a Homebrew bash, for example
@@ -73,7 +75,7 @@ The application flow is:
 | `ui/timeline.sh` | Active, finished, and captured-output timeline rows. |
 | `ui/ui.sh` | UI entry point that sources the UI modules. |
 | `tests/*.sh` | Shell checks for declarations, workflow rules, UI output, and layer rules. |
-| `specification/scenarios.md` | Platform-specific scenario map and package lists. |
+| `specification/scenarios.md` | Platform and workflow map linking specifications and declarations. |
 
 ## Domain entities
 
@@ -160,9 +162,9 @@ platform mapping means no native installation on that platform. The workflow
 collects requirements only from selected consumers and de-duplicates by name.
 `questionnaire_confirm_requirements` collects approvals;
 `runner_install_native_requirements` consumes them before procedure execution.
-See the [scenario map](specification/scenarios.md) for consumers, platform
-targets, and refusal behavior. Package associations are declared in
-`config/package-requirements.sh`.
+See `config/requirements.sh` and `config/package-requirements.sh` for platform
+targets and consumers, and the [confirmation specification](../openspec/specs/deploy-confirmation/spec.md)
+for refusal behavior.
 
 ### Package post-install action
 
@@ -242,8 +244,8 @@ list, so they start checked. It excludes detected packages from the installation
 selection and review count. A preset
 package that is not part of the list is ignored. A procedure without an
 installed-package probe starts with an empty selection.
-Feature-specific defaults, package-manager preparation, installation scopes,
-and system changes are described in the [scenario map](specification/scenarios.md).
+Feature-specific declarations live in `config/features/`; the [scenario map](specification/scenarios.md)
+links to the selection and execution specifications.
 
 ### Command execution
 

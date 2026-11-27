@@ -14,9 +14,8 @@ instruction otherwise.
 The executable entry point lives at the repository root and loads this
 `deploy/` directory for its logic, configuration, and UI.
 
-See the [scenario map](specification/scenarios.md) for supported platforms,
-mode compatibility, preset contents, package lists, selection defaults,
-confirmation and cancellation behavior, and installation effects.
+See the [scenario map](specification/scenarios.md) for a platform and workflow
+overview and links to behavioral specifications and current source declarations.
 
 ## Flags
 
@@ -33,7 +32,8 @@ bash dotfiles-deploy.sh --help          # short form: -h
 
 Preset membership is configured in `config/scenarios.sh`; procedure availability
 and order come from `config/procedure-order.sh` and the feature declarations.
-See the [scenario map](specification/scenarios.md) for each mode's behavior.
+The [selection specification](../openspec/specs/deploy-selection/spec.md)
+describes each mode's selection behavior.
 
 On a clean Mac, prepare Command Line Tools, Homebrew, and Bash first. The setup
 requires Bash 5 before any procedure can run, so its CLT procedure cannot
