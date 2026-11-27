@@ -39,7 +39,7 @@
         "type": "nm"
     },
     "ntp": true,
-    "packages": [],
+    "packages": ["git"],
     "pacman_config": {
         "color": true,
         "parallel_downloads": 7
