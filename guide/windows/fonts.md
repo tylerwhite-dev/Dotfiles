@@ -15,3 +15,47 @@
 2. Right-click the desired `.ttf` or `.otf` files and select **Install** .
 3. Restart the application if the font does not appear.
 
+
+## Get fonts
+
+### **JetBrains Mono Nerd Font**
+
+```
+curl.exe -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+```
+
+### **Hack Nerd Font**
+
+```
+curl.exe -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Hack.zip
+```
+
+### **Zed Mono Nerd Font**
+
+```
+curl.exe -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/ZedMono.zip
+```
+
+### **Meslo LG Nerd Font**
+
+```
+curl.exe -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Meslo.zip
+```
+
+### **Adwaita Mono Nerd Font**
+
+```
+curl.exe -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/AdwaitaMono.zip
+```
+
+### **Commit Mono Nerd Font**
+
+```
+curl.exe -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/CommitMono.zip
+```
+
+### **Fira Code Nerd Font**
+
+```
+curl.exe -fLO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/FiraCode.zip
+```
