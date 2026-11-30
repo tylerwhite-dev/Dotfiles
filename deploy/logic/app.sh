@@ -114,6 +114,16 @@ _app_run() {
 setup_run() {
   local distribution_family distribution_name text
 
+  if [[ "${SETUP_MODE:-standard}" == stow ]]; then
+    case "${OSTYPE:-}" in
+      darwin*) distribution_family=macos ;;
+      linux*) distribution_family=linux ;;
+      *) error_report error.distribution_unsupported; return 1 ;;
+    esac
+    action_apply_dotfiles "$distribution_family" "$SETUP_REPOSITORY_ROOT" direct
+    return $?
+  fi
+
   if ! ui_is_interactive; then
     error_report error.interactive_required
     return 1

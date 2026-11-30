@@ -26,9 +26,13 @@ bash dotfiles-deploy.sh --server
 bash dotfiles-deploy.sh --desktop
 bash dotfiles-deploy.sh --wsl
 bash dotfiles-deploy.sh --mac
+bash dotfiles-deploy.sh --stow
 bash dotfiles-deploy.sh --add-optionals  # short form: -a
 bash dotfiles-deploy.sh --help          # short form: -h
 ```
+
+`--stow` immediately applies dotfiles without a questionnaire or checking whether
+Stow is installed. It uses `--adopt`, which can replace files in the checkout.
 
 Preset membership is configured in `config/scenarios.sh`; procedure availability
 and order come from `config/procedure-order.sh` and the feature declarations.

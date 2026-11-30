@@ -77,6 +77,9 @@ does not uninstall a package or cancel its installation through a mandatory step
 
 ### Other flags
 
+- `--stow` immediately applies the root, common Zsh, wallpaper and platform Zsh
+  packages without questions or other procedures. It invokes `stow` from PATH
+  without checking its availability and uses `--adopt` as described above.
 - `-a`, `--add-optionals` selects optional packages, including native desktop
   packages on Linux, without installing core CLI
   tools. If selected packages need missing Homebrew, the script asks to install

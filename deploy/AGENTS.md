@@ -29,8 +29,9 @@ The application flow is:
 
 1. `flags_parse` records the requested mode in `SETUP_MODE`.
    Preset membership is declared in `config/scenarios.sh`.
-2. `setup_run` checks terminal interactivity, validates the catalog, detects the
-   platform, checks mode compatibility, and dispatches to the application flow.
+2. In `--stow` mode, `setup_run` directly applies dotfiles. Other modes check
+   terminal interactivity, validate the catalog, detect the platform, check mode
+   compatibility, and dispatch to the application flow.
 3. `questionnaire_collect` and `questionnaire_collect_optionals` populate workflow
    state. Installed-package probes may read system state; collection must not
    change the system. `questionnaire_confirm` and
@@ -58,7 +59,7 @@ The application flow is:
 | `logic/load.sh` | Loads interfaces, implementations, declarations, actions, and the application in dependency order. |
 | `logic/catalog.sh` | Stores and validates procedure and package declarations. |
 | `logic/messages.sh` | Message-template registry and formatter. |
-| `logic/flags.sh` | CLI parsing for scenario flags, `-a`/`--add-optionals`, and `-h`/`--help`. |
+| `logic/flags.sh` | CLI parsing for scenario flags, `--stow`, `-a`/`--add-optionals`, and `-h`/`--help`. |
 | `logic/environment.sh` | Linux and macOS system detection. |
 | `logic/workflow.sh` | In-memory yes/no selections and dependency filtering. |
 | `logic/questionnaire.sh` | Business flow for questions, summary, and final action choice. |

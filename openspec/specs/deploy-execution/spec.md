@@ -8,7 +8,7 @@ Define the order and effects of confirmed deployment work, including privilege c
 
 ### Requirement: Root and privilege checks
 
-Setup SHALL reject execution as root. Optional-package mode SHALL reject root before collecting answers. Standard and preset modes SHALL reject root before installation. For a selected procedure that needs elevated privileges, setup SHALL prepare sudo before running the procedure.
+Interactive setup SHALL reject execution as root. Direct `--stow` mode SHALL run as the invoking user without a root check. Optional-package mode SHALL reject root before collecting answers. Standard and preset modes SHALL reject root before installation. For a selected procedure that needs elevated privileges, setup SHALL prepare sudo before running the procedure.
 
 #### Scenario: Start a preset as root
 
@@ -142,13 +142,21 @@ After setup approval and successful Flatpak preparation, setup SHALL install eac
 
 ### Requirement: Dotfiles deployment
 
-The dotfiles procedure SHALL require `.stow-local-ignore` and an available GNU Stow executable. It SHALL apply the repository root first, then `zsh_common`, `wallpaper` and the platform-specific Zsh package to the current user's home directory. Each Stow invocation SHALL use `--adopt` to handle conflicting regular files. Setup SHALL NOT automatically restore adopted repository files.
+The dotfiles action SHALL require `.stow-local-ignore`. In interactive setup, it SHALL resolve GNU Stow from PATH or the configured Homebrew directory before execution. In `--stow` mode, it SHALL invoke `stow` through PATH without checking availability first. Both modes SHALL apply the repository root first, then `zsh_common`, `wallpaper` and the platform-specific Zsh package to the current user's home directory. Each Stow invocation SHALL use `--adopt` to handle conflicting regular files. Setup SHALL NOT automatically restore adopted repository files.
 
 #### Scenario: Apply dotfiles on macOS
 
 - **GIVEN** a valid repository and an available GNU Stow executable
 - **WHEN** setup runs the confirmed dotfiles procedure on macOS
 - **THEN** it applies the root package, `zsh_common`, `wallpaper` and `zsh_mac` to the user's home directory in that order
+
+#### Scenario: Apply dotfiles directly on Linux
+
+- **GIVEN** the repository marker exists and `stow` is available in PATH
+- **WHEN** the user invokes setup with `--stow` on Linux
+- **THEN** setup applies the root package, `zsh_common`, `wallpaper` and `zsh_linux` to the user's home directory in that order
+- **AND** it uses `--no-folding`, `--override` and `--adopt` for each invocation
+- **AND** a failed invocation stops the remaining Stow commands and returns its status
 
 #### Scenario: Adopt an existing Niri configuration
 

@@ -23,7 +23,11 @@ action_apply_dotfiles() {
     return 1
   fi
 
-  executor_resolve_command stow_command stow || return
+  if [[ "${3:-}" == direct ]]; then
+    stow_command=stow
+  else
+    executor_resolve_command stow_command stow || return
+  fi
 
   (
     cd -- "$repository_dir" || return

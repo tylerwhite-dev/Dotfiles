@@ -12,13 +12,17 @@ defines required behavior; feature files define the current package catalog.
 | macOS | `--mac` | Homebrew fonts, formulae and casks |
 
 Without a flag, setup asks for procedures individually. `--add-optionals` (`-a`)
-selects optional packages independently. See [CLI and compatibility](../../openspec/specs/deploy-cli/spec.md),
+selects optional packages independently. `--stow` immediately applies dotfiles
+without a questionnaire or a Stow availability check. See [CLI and compatibility](../../openspec/specs/deploy-cli/spec.md),
 [procedure and package selection](../../openspec/specs/deploy-selection/spec.md),
 and [preset membership](../config/scenarios.sh). Availability and execution
 order are defined by [procedure order](../config/procedure-order.sh) and the
 feature declarations.
 
 ## Workflow
+
+The following workflow applies to interactive modes. `--stow` bypasses it and
+runs the dotfiles action directly.
 
 1. Startup checks the shell, terminal, catalog, host and mode: [CLI specification](../../openspec/specs/deploy-cli/spec.md).
 2. The questionnaire offers procedures and packages, accounting for installed

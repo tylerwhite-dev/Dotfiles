@@ -8,7 +8,7 @@ Define how `dotfiles-deploy.sh` accepts arguments, identifies the host and rejec
 
 ### Requirement: Entry point and arguments
 
-The script SHALL run with Bash 5 or newer and locate its deployment files relative to the script. It SHALL accept zero arguments or one supported flag. With no flag it SHALL use the standard questionnaire. Supported flags are `--server`, `--desktop`, `--wsl`, `--mac`, `--add-optionals` (alias `-a`) and `--help` (alias `-h`).
+The script SHALL run with Bash 5 or newer and locate its deployment files relative to the script. It SHALL accept zero arguments or one supported flag. With no flag it SHALL use the standard questionnaire. Supported flags are `--server`, `--desktop`, `--wsl`, `--mac`, `--stow`, `--add-optionals` (alias `-a`) and `--help` (alias `-h`).
 
 #### Scenario: Run from a different working directory
 
@@ -32,9 +32,25 @@ The script SHALL run with Bash 5 or newer and locate its deployment files relati
 - **WHEN** the script runs under Bash older than 5
 - **THEN** it reports the version requirement and exits with status 1 before processing flags
 
+### Requirement: Direct Stow mode
+
+With `--stow`, the script SHALL immediately apply repository dotfiles and platform-specific packages on Linux or macOS, without a questionnaire, terminal or catalog validation, distribution detection, or a Stow availability check. It SHALL propagate a failed Stow command's status. The dotfiles action's repository marker check and `--adopt` behavior still apply. Other operating systems SHALL be rejected with status 1.
+
+#### Scenario: Apply dotfiles without interactive setup
+
+- **GIVEN** Bash 5 or newer on Linux or macOS and the repository marker exists
+- **WHEN** the user invokes setup with `--stow`, including with redirected input or output
+- **THEN** setup applies the dotfiles without questions, confirmation, dependency installation or other procedures
+- **AND** it does so regardless of whether the dotfiles procedure is enabled in the procedure queue
+
+#### Scenario: Run without Stow available
+
+- **WHEN** `--stow` is invoked and Stow cannot be found in PATH
+- **THEN** the script attempts the Stow command and exits with its failure status
+
 ### Requirement: Startup checks
 
-Before opening the questionnaire, the script SHALL require terminal input and output, validate the procedure catalog and identify macOS or an Arch, Debian, Ubuntu or Fedora family Linux system. On Linux it SHALL detect the family using the identifiers in `/etc/os-release`. Unsupported systems and failed startup checks SHALL terminate with status 1.
+Except in `--stow` mode, before opening the questionnaire, the script SHALL require terminal input and output, validate the procedure catalog and identify macOS or an Arch, Debian, Ubuntu or Fedora family Linux system. On Linux it SHALL detect the family using the identifiers in `/etc/os-release`. Unsupported systems and failed startup checks SHALL terminate with status 1.
 
 #### Scenario: Redirected output
 

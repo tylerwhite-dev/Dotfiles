@@ -14,6 +14,7 @@ flags_parse() {
     --desktop) SETUP_MODE=desktop ;;
     --wsl) SETUP_MODE=wsl ;;
     --mac) SETUP_MODE=mac ;;
+    --stow) SETUP_MODE=stow ;;
     --add-optionals | -a) SETUP_MODE=optionals ;;
     --help | -h)
       local help_text

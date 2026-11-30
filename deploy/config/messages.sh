@@ -26,7 +26,7 @@ message_define error.native_packages_unsupported \
 message_define error.brew_not_installed \
   "Homebrew is required for the selected packages but was not installed."
 message_define error.too_many_flags \
-  "Only one flag is allowed per run. Use --server, --desktop, --wsl, --mac, --add-optionals, or --help separately."
+  "Only one flag is allowed per run. Use --server, --desktop, --wsl, --mac, --stow, --add-optionals, or --help separately."
 message_define error.macos_clt_missing \
   "Apple developer tools are not ready. Complete the Command Line Tools installation or select a working Xcode, then run setup again."
 message_define status.distribution_detected \
@@ -83,4 +83,4 @@ message_define prompt.brew_install "Selected packages require Homebrew. Install 
 message_define prompt.native_requirement "%s requires %s. Install it?"
 message_define prompt.native_requirement_declined \
   "%s cannot be installed without %s. No changes have been applied. Choose an action:"
-message_define flags.help $'Usage: %s [flag]\n\nFlags:\n  --server              Select the server scenario.\n  --desktop             Select the desktop scenario.\n  --wsl                 Select the WSL scenario.\n  --mac                 Select the Mac scenario.\n  -a, --add-optionals    Select optional native desktop, Homebrew, Flatpak, or macOS cask packages.\n  -h, --help             Show this help message.\n\nScenario flags require a matching environment. Mandatory steps cannot be disabled.\nOptional package lists and final confirmation remain interactive.\nAt most one flag is allowed per run, including --help.'
+message_define flags.help $'Usage: %s [flag]\n\nFlags:\n  --server              Select the server scenario.\n  --desktop             Select the desktop scenario.\n  --wsl                 Select the WSL scenario.\n  --mac                 Select the Mac scenario.\n  --stow                Apply dotfiles immediately with Stow.\n  -a, --add-optionals    Select optional native desktop, Homebrew, Flatpak, or macOS cask packages.\n  -h, --help             Show this help message.\n\nScenario flags require a matching environment. Mandatory steps cannot be disabled.\nOptional package lists and final confirmation remain interactive.\nAt most one flag is allowed per run, including --help.'
