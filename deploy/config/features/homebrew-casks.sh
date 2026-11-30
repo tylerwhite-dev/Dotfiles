@@ -27,7 +27,7 @@ package_group brew_cask games \
 
 package_category brew_cask internet_apps "Internet" internet
 package_category brew_cask work_apps "Work & Media" work_media
-package_category brew_cask create_apps "create" create
+package_category brew_cask create_apps "Create" create
 package_category brew_cask developer_apps "Dev tools" development
 package_category brew_cask system_apps "System" system
 package_category brew_cask gaming "Games" games
