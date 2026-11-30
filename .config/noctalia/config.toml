@@ -28,14 +28,14 @@ settings_expand_all_groups = false   # expand every group on Settings pages by d
 # settings_window_translucent = false  # translucent settings window background
 show_location         = true         # hide weather location text in shell UI when false
 # app_icon_color      = "on_surface" # shared ColorSpec tint; enable colorize_icons per component
-clipboard_enabled     = true         # false disables clipboard panel, history, and compositor clipboard hooks
+clipboard_enabled     = false         # false disables clipboard panel, history, and compositor clipboard hooks
 clipboard_history_max_entries = 100 # unpinned history cap (10–10000); pinned entries are extra
 # A Wayland selection is served by the app that owns it, so it dies when that app exits.
 # With this on, the shell claims it back so the item stays pasteable. Caveat: a password
 # manager that clears the clipboard by exiting looks identical to any other app closing,
 # so its secret can be kept alive too. Apps advertising x-kde-passwordManagerHint are
 # already excluded; set this to false if you rely on one that does not.
-clipboard_keep_from_closed_apps = true # keep the last copied item pasteable after the app you copied it from closes
+clipboard_keep_from_closed_apps = false # keep the last copied item pasteable after the app you copied it from closes
 clipboard_auto_paste  = "auto"       # off | auto | ctrl_v | ctrl_shift_v | shift_insert
 clipboard_image_action_command = ""  # image preview action: gimp {path}, or satty -f - via stdin
 # IPC example:
@@ -87,24 +87,24 @@ open_near_click_session        = false # for attached/floating placement, follow
 
 [shell.launcher]
 colorize_icons = false              # tint application icons with shell.app_icon_color
-layout = "full"                          # full | simple; simple is search, optional category chips, and results at 560x500
+layout = "simple"                        # full | simple; simple is search, optional category chips, and results at 560x500
 width = 760                              # full layout: panel width in pixels (560–1200)
 search_position = "top"                  # full layout: top | bottom; whole launcher toolbar position
 default_view   = "recent"                # full layout: recent | pinned | all | categories
-categories = true                        # simple layout: show the category chip row under the search field
+categories = false                       # simple layout: show the category chip row under the search field
 category_icons_only = false             # hide category labels; keep names in hover tooltips
 show_navigation_labels = true           # full layout: show Recent, Pinned, All, Categories, and Providers labels
 show_settings_button = true              # show the Settings shortcut beside search
 show_session_button = true               # show the session-actions shortcut beside search
 show_icons    = true                    # show application icons in launcher results
-show_app_origin_indicator = true        # show package origin indicators on application results
-compact       = false                   # use smaller icons and tighter result rows
+show_app_origin_indicator = false       # show package origin indicators on application results
+compact       = true                    # use smaller icons and tighter result rows
 app_grid      = false                   # show grid-capable providers and the provider overview as icon grids
 track_usage   = true                    # record launcher history for Recent and usage-based sorting
 sort_by_usage = true                    # boost frequently used results
 ignore_mouse  = false                   # ignore mouse hover and clicks inside the launcher
 pinned        = []                      # ordered apps in the Pinned view, e.g. ["firefox", "code", "kitty"]
-fetch_exchange_rates = true             # refresh currency rates from third-party sources
+fetch_exchange_rates = false             # refresh currency rates from third-party sources
 provider_prefix = "/"                     # common prefix character for provider trigger words (e.g. "/" or ".")
 auto_paste = "auto"                       # off | auto | ctrl_v | ctrl_shift_v | shift_insert (copy activations)
 
@@ -231,6 +231,7 @@ offset_y           = 8              # absolute vertical margin from the screen e
 # ── OSD ───────────────────────────────────────────────────────────────────────
 
 [osd]
+enabled = false
 position = "top_right"              # top_right | top_left | top_center | bottom_right | bottom_left | bottom_center | center_right | center_left | center
 position_vertical = "top_center"    # same options; used when orientation = "vertical"
 orientation = "horizontal"          # horizontal | vertical (volume/brightness sliders only; text popups stay horizontal)
@@ -278,7 +279,7 @@ tint_color              = "surface"   # tint color: theme color role (e.g. "prim
 # ── System Monitor ────────────────────────────────────────────────────────────
 
 [system.monitor]
-enabled = true                      # sample CPU, memory, network, load, temperature, GPU VRAM, and disk statistics
+enabled = false                     # sample CPU, memory, network, load, temperature, GPU VRAM, and disk statistics
 cpu_poll_seconds = 2.0              # CPU usage, CPU temperature, and load average
 cpu_freq_activity_threshold = 2.5   # GHz; value tint starts when CPU clock crosses this
 cpu_freq_critical_threshold = 4.5   # GHz; full highlight at/above this
@@ -420,7 +421,7 @@ background_opacity = 1.0
 compositor_blur    = true          # false stops compositor blur for this bar
 radius             = 12
 margin_ends        = 0
-margin_edge        = 10
+margin_edge        = 0
 padding            = 14
 widget_spacing     = 6
 scale              = 1.0
@@ -439,7 +440,7 @@ capsule            = false
 # capsule_border   = "outline_variant"      # uncomment for a border on all widgets
 # capsule_border_width = 1.0        # outline thickness in pixels (0-8); needs capsule_border
 
-start  = ["launcher", "wallpaper", "workspaces"]
+start  = ["wallpaper", "workspaces"]
 center = ["clock"]
 end    = ["tray", "network", "volume", "control-center"]
 
@@ -653,8 +654,8 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 # scroll_up_command   = ""
 # scroll_down_command = ""
 #
-# [widget.clock]
-# format = "{:%H:%M}\n{:%d/%m}"
+[widget.clock]
+format = "{:%H:%M}  {:%d.%m.%Y}"
 # vertical_format = "{:%H\n%M}"
 # tooltip_format = "{:%A, %B %d, %Y}"
 # scale = 1.0                         # multiplies the bar scale for this widget only
