@@ -65,7 +65,7 @@ direction = "down"                  # center, up, down, left, right, up_left, up
 alpha     = 0.55                    # multiplied by each component's background opacity
 
 [shell.panel]
-control_center_position = "top_right"
+control_center_position = "auto"
 floating_offset = 8
 transparency_mode     = "solid"     # solid | soft | glass; controls floating-panel opacity and card translucency
 borders               = true        # panel shell outline and in-panel section cards
@@ -79,7 +79,7 @@ wallpaper_placement      = "attached" # attached | floating
 session_placement        = "attached" # attached | floating
 launcher_position        = "center"   # auto | center | top_left | … (floating only)
 clipboard_position       = "center"   # auto | center | top_left | … (floating only)
-open_near_click_control_center = false # for attached/floating placement, follow the bar click instead of bar-center
+open_near_click_control_center = true  # for attached/floating placement, follow the bar click instead of bar-center
 open_near_click_launcher       = false # for attached/floating placement, follow the bar click instead of bar-center
 open_near_click_clipboard      = false # for attached/floating placement, follow the bar click instead of bar-center
 open_near_click_wallpaper      = false # for attached/floating placement, follow the bar click instead of bar-center
@@ -313,7 +313,7 @@ show_avatar_border          = true          # disable to hide the accent ring ar
 
 [control_center.calendar]
 show_events_card            = true
-show_week_numbers           = false         # ISO 8601 week numbers in the month grid
+show_week_numbers           = true          # ISO 8601 week numbers in the month grid
 
 # ── Weather ───────────────────────────────────────────────────────────────────
 
@@ -440,9 +440,9 @@ capsule            = false
 # capsule_border   = "outline_variant"      # uncomment for a border on all widgets
 # capsule_border_width = 1.0        # outline thickness in pixels (0-8); needs capsule_border
 
-start  = ["wallpaper", "workspaces"]
+start  = ["workspaces"]
 center = ["clock"]
-end    = ["tray", "network", "volume", "control-center"]
+end    = ["tray", "volume", "control-center"]
 
 # Commands for the bar margin outside widget sections (dead zone):
 # [bar.main.dead_zone.actions]
@@ -612,7 +612,8 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 # [widget.notifications]
 # hide_when_no_unread = true
 
-# [widget.tray]
+[widget.tray]
+hidden = ["nm-applet"]
 # drawer = true
 # glyph_position = "before"           # before | after
 
@@ -655,7 +656,7 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 # scroll_down_command = ""
 #
 [widget.clock]
-format = "{:%H:%M}  {:%d.%m.%Y}"
+format = "{:%a %b %d %H:%M}"
 # vertical_format = "{:%H\n%M}"
 # tooltip_format = "{:%A, %B %d, %Y}"
 # scale = 1.0                         # multiplies the bar scale for this widget only
