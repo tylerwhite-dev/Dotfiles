@@ -2,17 +2,19 @@
 
 package_group flatpak internet \
   org.telegram.desktop org.qbittorrent.qBittorrent com.mattermost.Desktop \
-  org.mozilla.firefox com.discordapp.Discord com.google.Chrome
+  org.mozilla.firefox com.discordapp.Discord com.google.Chrome org.gnome.Weather
 package_group flatpak work_media \
   md.obsidian.Obsidian com.bitwarden.desktop org.videolan.VLC \
   io.bassi.Amberol org.gnome.Snapshot com.github.johnfactotum.Foliate \
   app.drey.EarTag org.inkscape.Inkscape org.gnome.Decibels org.gnome.Loupe \
-  org.libreoffice.LibreOffice com.obsproject.Studio com.spotify.Client
+  org.libreoffice.LibreOffice com.obsproject.Studio com.spotify.Client \
+  org.blender.Blender org.gnome.TextEditor
 package_group flatpak development \
   dev.zed.Zed com.visualstudio.code ai.lmstudio.lm-studio com.jgraph.drawio.desktop me.iepure.devtoolbox
 package_group flatpak system \
-  com.belmoussaoui.Authenticator it.mijorus.gearlever \
-  com.mattjakeman.ExtensionManager com.github.tchx84.Flatseal
+  com.belmoussaoui.Authenticator it.mijorus.gearlever org.localsend.localsend_app \
+  com.mattjakeman.ExtensionManager com.github.tchx84.Flatseal \
+  me.kozec.syncthingtk org.gnome.baobab
 
 package_alias flatpak org.telegram.desktop "Telegram"
 package_alias flatpak org.qbittorrent.qBittorrent "qBittorrent"
@@ -20,6 +22,7 @@ package_alias flatpak com.mattermost.Desktop "Mattermost"
 package_alias flatpak org.mozilla.firefox "Firefox"
 package_alias flatpak com.discordapp.Discord "Discord"
 package_alias flatpak com.google.Chrome "Chrome"
+package_alias flatpak org.gnome.Weather "Weather"
 package_alias flatpak md.obsidian.Obsidian "Obsidian"
 package_alias flatpak com.bitwarden.desktop "Bitwarden"
 package_alias flatpak org.videolan.VLC "VLC"
@@ -33,6 +36,8 @@ package_alias flatpak org.gnome.Loupe "Loupe"
 package_alias flatpak org.libreoffice.LibreOffice "LibreOffice"
 package_alias flatpak com.obsproject.Studio "OBS Studio"
 package_alias flatpak com.spotify.Client "Spotify"
+package_alias flatpak org.blender.Blender "Blender"
+package_alias flatpak org.gnome.TextEditor "Text Editor"
 package_alias flatpak dev.zed.Zed "Zed"
 package_alias flatpak com.visualstudio.code "VS Code"
 package_alias flatpak ai.lmstudio.lm-studio "LM Studio"
@@ -40,8 +45,11 @@ package_alias flatpak com.jgraph.drawio.desktop "draw.io"
 package_alias flatpak me.iepure.devtoolbox "Dev Toolbox"
 package_alias flatpak com.belmoussaoui.Authenticator "Authenticator"
 package_alias flatpak it.mijorus.gearlever "Gear Lever"
+package_alias flatpak org.localsend.localsend_app "LocalSend"
 package_alias flatpak com.mattjakeman.ExtensionManager "Extension Manager"
 package_alias flatpak com.github.tchx84.Flatseal "Flatseal"
+package_alias flatpak me.kozec.syncthingtk "Syncthing GTK"
+package_alias flatpak org.gnome.baobab "Disk Usage Analyzer"
 
 package_category flatpak internet_apps "Internet" internet
 package_category flatpak work_apps "Work & Media" work_media
