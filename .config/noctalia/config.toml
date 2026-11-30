@@ -605,7 +605,8 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 # custom_image = "/path/to/image.png"
 # custom_image_colorize = false
 
-# [widget.control-center]
+[widget.control-center]
+glyph = "settings"
 # custom_image = "/path/to/image.png"
 # custom_image_colorize = false
 
@@ -631,6 +632,9 @@ hidden = ["nm-applet"]
 # vpn_status     = "replace"         # replace | both | hidden
 # show_label     = true
 # show_vpn_label = false             # replace: replaces network label; both: adds VPN label
+
+[widget.volume]
+show_label = false
 
 # [widget.volume.effects_profile_glyphs]
 # eq_desktop = "device-speaker"
