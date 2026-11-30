@@ -183,6 +183,10 @@ builtin_ids                = []     # opt-in; list ids with: noctalia theme --li
 enable_community_templates = true
 community_ids              = []     # fetched from api.noctalia.dev/templates, cached locally
 
+[theme.templates.user.niri_focus]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/niri-focus.kdl"
+output_path = "$XDG_CONFIG_HOME/niri/noctalia-focus.kdl"
+
 # User-defined templates are declared directly in config.
 # [theme.templates.user.my_app]
 # input_path  = "templates/my-app.css"
