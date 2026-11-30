@@ -107,7 +107,7 @@ done
 flatpak_packages=()
 catalog_packages flatpak_packages flatpak_apps fedora flatpak
 mapfile -t catalog_flatpaks < <(printf '%s\n' "${flatpak_packages[@]}" | sort -u)
-[[ "${#flatpak_packages[@]}" == 26 ]]
+[[ "${#flatpak_packages[@]}" == 27 ]]
 [[ "${#catalog_flatpaks[@]}" == "${#flatpak_packages[@]}" ]]
 
 # Display aliases preserve IDs, source scoping, headings and fallback labels.

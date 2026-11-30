@@ -9,7 +9,7 @@ package_group flatpak work_media \
   app.drey.EarTag org.inkscape.Inkscape org.gnome.Decibels org.gnome.Loupe \
   org.libreoffice.LibreOffice com.obsproject.Studio com.spotify.Client
 package_group flatpak development \
-  dev.zed.Zed ai.lmstudio.lm-studio com.jgraph.drawio.desktop me.iepure.devtoolbox
+  dev.zed.Zed com.visualstudio.code ai.lmstudio.lm-studio com.jgraph.drawio.desktop me.iepure.devtoolbox
 package_group flatpak system \
   com.belmoussaoui.Authenticator it.mijorus.gearlever \
   com.mattjakeman.ExtensionManager com.github.tchx84.Flatseal
@@ -34,6 +34,7 @@ package_alias flatpak org.libreoffice.LibreOffice "LibreOffice"
 package_alias flatpak com.obsproject.Studio "OBS Studio"
 package_alias flatpak com.spotify.Client "Spotify"
 package_alias flatpak dev.zed.Zed "Zed"
+package_alias flatpak com.visualstudio.code "VS Code"
 package_alias flatpak ai.lmstudio.lm-studio "LM Studio"
 package_alias flatpak com.jgraph.drawio.desktop "draw.io"
 package_alias flatpak me.iepure.devtoolbox "Dev Toolbox"
