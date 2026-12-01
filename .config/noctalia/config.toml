@@ -446,7 +446,16 @@ capsule            = false
 
 start  = ["workspaces"]
 center = ["clock"]
-end    = ["notifications", "tray", "keyboard_layout", "network", "volume", "battery", "control-center"]
+end    = [
+    "tray",
+    "notifications",
+    "media",
+    "volume",
+    "keyboard_layout",
+    "network",
+    "battery",
+    "control-center",
+]
 
 # Commands for the bar margin outside widget sections (dead zone):
 # [bar.main.dead_zone.actions]
@@ -610,12 +619,16 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 # custom_image_colorize = false
 
 [widget.control-center]
-glyph = "adjustments-horizontal"
+glyph = "plant-2"
 # custom_image = "/path/to/image.png"
 # custom_image_colorize = false
 
 [widget.notifications]
 hide_when_no_unread = true
+
+[widget.media]
+album_art_only = true
+hide_when_no_media = true
 
 [widget.tray]
 hidden = ["nm-applet"]
@@ -643,6 +656,7 @@ show_label = false
 [widget.battery]
 display_mode = "graphic"
 show_label = false
+scale = 0.8
 
 # [widget.volume.effects_profile_glyphs]
 # eq_desktop = "device-speaker"
