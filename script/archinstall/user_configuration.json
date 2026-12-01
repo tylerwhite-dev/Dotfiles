@@ -39,7 +39,7 @@
         "type": "nm"
     },
     "ntp": true,
-    "packages": ["git"],
+    "packages": ["git, noctalia"],
     "pacman_config": {
         "color": true,
         "parallel_downloads": 7
