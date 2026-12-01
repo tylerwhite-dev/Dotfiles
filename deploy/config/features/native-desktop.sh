@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
 package_group native native_desktop_arch_apps_packages \
-  firefox alacritty ghostty veracrypt virtualbox gcolor3
+  firefox alacritty ghostty veracrypt virtualbox gcolor3 gnome-calendar
 package_group native native_desktop_arch_development_packages zed qtcreator docker
 package_group native native_desktop_arch_system_packages \
-  gparted timeshift virtualbox-host-dkms linux-headers \
+  gparted timeshift virtualbox-host-dkms linux-headers gnome-online-accounts-gtk gnome-keyring \
   dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g
 package_group native native_desktop_arch_dependencies_packages \
   xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-cursor
@@ -40,7 +40,7 @@ native_desktop_default_packages() {
   [[ "$mode" == desktop ]] || return 0
   case "$platform" in
     arch) __native_desktop_defaults_result=(
-      firefox alacritty zed
+      firefox alacritty zed gnome-calendar gnome-online-accounts-gtk gnome-keyring
       dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g
     ) ;;
     debian) __native_desktop_defaults_result=(firefox-esr alacritty) ;;
