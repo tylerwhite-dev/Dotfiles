@@ -446,7 +446,7 @@ capsule            = false
 
 start  = ["workspaces"]
 center = ["clock"]
-end    = ["tray", "volume", "control-center"]
+end    = ["tray", "keyboard_layout", "notifications", "network", "volume", "battery", "control-center"]
 
 # Commands for the bar margin outside widget sections (dead zone):
 # [bar.main.dead_zone.actions]
@@ -632,9 +632,9 @@ hidden = ["nm-applet"]
 # network_speed_compact        = true # show "1.2M" instead of "1.2 MB/s"
 # network_speed_decimal_places = 2    # compact precision from 0 to 3
 
-# [widget.network]
+[widget.network]
 # vpn_status     = "replace"         # replace | both | hidden
-# show_label     = true
+show_label       = false
 # show_vpn_label = false             # replace: replaces network label; both: adds VPN label
 
 [widget.volume]
@@ -665,6 +665,7 @@ show_label = false
 #
 [widget.clock]
 format = "{:%a %b %d %H:%M}"
+
 # vertical_format = "{:%H\n%M}"
 # tooltip_format = "{:%A, %B %d, %Y}"
 # scale = 1.0                         # multiplies the bar scale for this widget only
@@ -673,3 +674,6 @@ format = "{:%a %b %d %H:%M}"
 # show_glyph = true                   # set false to hide widget icon glyphs; plugin widgets included
 # font_weight = 700
 # interactive = false                 # pass clicks/scrolls through to the bar and disable hover/tooltips
+
+# [widget.clock.actions]
+# left = "panel-toggle control-center notifications"    # open custom panels on actions 
