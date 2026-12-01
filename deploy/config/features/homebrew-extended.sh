@@ -25,16 +25,16 @@ package_alias brew zsh-autosuggestions "zsh suggestions"
 package_alias brew zsh-syntax-highlighting "zsh syntax"
 
 package_group brew util_tools \
-  lazygit lazyjournal lazydocker mailsy tio \
+  lazygit lazyjournal mailsy tio \
   yazi superfile zip stow \
   nvtop btop macmon \
   typtea typioca
 
 package_group brew dev_tooling \
-  fresh-editor neovim podman \
+  fresh-editor neovim lazydocker \
   nvm rustup uv sdkman-cli go qt bun \
-  cmake ninja \
-  openspec mise hyperfine
+  podman cmake ninja \
+  openspec mise hyperfine lazysql
 
 package_group brew media_tools \
   yt-dlp ffmpeg ffmpeg-full imagemagick imagemagick-full
