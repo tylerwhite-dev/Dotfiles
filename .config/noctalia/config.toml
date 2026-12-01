@@ -427,7 +427,7 @@ radius             = 0
 margin_ends        = 0
 margin_edge        = 0
 padding            = 14
-widget_spacing     = 6
+widget_spacing     = 10
 scale              = 1.0
 font_scale         = 1.0            # text-only scale multiplier across widgets
 shadow             = true
@@ -446,7 +446,7 @@ capsule            = false
 
 start  = ["workspaces"]
 center = ["clock"]
-end    = ["tray", "keyboard_layout", "notifications", "network", "volume", "battery", "control-center"]
+end    = ["notifications", "tray", "keyboard_layout", "network", "volume", "battery", "control-center"]
 
 # Commands for the bar margin outside widget sections (dead zone):
 # [bar.main.dead_zone.actions]
@@ -610,12 +610,12 @@ show_visualizer = true              # PipeWire audio visualizer beside the playb
 # custom_image_colorize = false
 
 [widget.control-center]
-glyph = "settings"
+glyph = "adjustments-horizontal"
 # custom_image = "/path/to/image.png"
 # custom_image_colorize = false
 
-# [widget.notifications]
-# hide_when_no_unread = true
+[widget.notifications]
+hide_when_no_unread = true
 
 [widget.tray]
 hidden = ["nm-applet"]
@@ -640,12 +640,16 @@ show_label       = false
 [widget.volume]
 show_label = false
 
+[widget.battery]
+display_mode = "graphic"
+show_label = false
+
 # [widget.volume.effects_profile_glyphs]
 # eq_desktop = "device-speaker"
 
-# [widget.keyboard_layout]
+[widget.keyboard_layout]
 # display                 = "short"    # "short" (e.g. "DE") or "full" (full layout name)
-# show_icon               = true
+show_icon                 = false
 # show_label              = true
 # hide_when_single_layout = false      # hide the widget when only one layout is configured
 # cycle_command           = ""         # custom command to cycle layouts (empty = compositor backend)
