@@ -99,17 +99,17 @@ for zsh_answer in yes no unset; do
   if [[ "$zsh_answer" != unset ]]; then
     workflow_select zsh_default "$zsh_answer"
   fi
-  workflow_installed_packages() { local -n result="$1"; result=(tmux starship); }
+  workflow_installed_packages() { local -n result="$1"; result=(herdr starship); }
   ui_multiselect_grouped() {
     local -n result="$1" initial="$6"
-    local -a defaults=(starship zsh-autosuggestions zsh-syntax-highlighting pfetch-rs zoxide herdr stow)
+    local -a defaults=(starship zsh-autosuggestions zsh-syntax-highlighting pfetch-rs zoxide tmux stow)
     if [[ "$zsh_answer" == yes ]]; then
       [[ "${#initial[@]}" == $((${#defaults[@]} + 1)) ]] || return 1
       for package in "${defaults[@]}"; do
         [[ " ${initial[*]} " == *" $package "* ]] || return 1
       done
     else
-      [[ "${initial[*]}" == 'tmux starship' ]] || return 1
+      [[ "${initial[*]}" == 'herdr starship' ]] || return 1
     fi
     # Users can change the list regardless of its defaults.
     result=(stow tmux)

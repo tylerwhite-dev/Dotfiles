@@ -30,7 +30,7 @@ which brew
 
 The deploy script offers these formulae for selection. When zsh is selected,
 it preselects `starship`, `zsh-autosuggestions`, `zsh-syntax-highlighting`,
-`pfetch-rs`, `zoxide`, `herdr`, and `stow`.
+`pfetch-rs`, `zoxide`, `tmux`, and `stow`.
 
 #### Shell and terminal
 

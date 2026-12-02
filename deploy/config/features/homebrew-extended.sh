@@ -15,7 +15,7 @@ homebrew_extended_package_defaults() {
   if [[ "$zsh_selection" == yes ]]; then
     __homebrew_defaults_result=(
       starship zsh-autosuggestions zsh-syntax-highlighting pfetch-rs zoxide
-      herdr stow
+      tmux stow
     )
   fi
 }

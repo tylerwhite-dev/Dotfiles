@@ -74,7 +74,7 @@ The script SHALL initially check installed candidates and any applicable default
 
 - **GIVEN** the default Zsh shell procedure is selected and no extended Homebrew candidates are installed
 - **WHEN** the extended Homebrew checklist opens
-- **THEN** it initially checks `starship`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `pfetch-rs`, `zoxide`, `herdr` and `stow`
+- **THEN** it initially checks `starship`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `pfetch-rs`, `zoxide`, `tmux` and `stow`
 
 #### Scenario: Fail to read installed Homebrew casks
 
