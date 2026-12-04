@@ -26,7 +26,7 @@ brew install starship zoxide fzf eza zsh-autosuggestions zsh-syntax-highlighting
 ## utilities
 
 ```bash
-brew install lazygit lazyjournal lazydocker mailsy tio yazi superfile zip stow nvtop btop macmon typtea typioca
+brew install lazygit lazyjournal lazydocker mailsy tio yazi superfile zip stow nvtop btop macmon dust duf fd ripgrep typtea typioca
 ```
 
 ## developer

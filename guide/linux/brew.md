@@ -41,7 +41,7 @@ starship zoxide fzf eza zsh-autosuggestions zsh-syntax-highlighting pfetch-rs fa
 #### Utilities
 
 ```text
-lazygit lazyjournal lazydocker mailsy tio yazi superfile zip stow nvtop btop macmon typtea typioca
+lazygit lazyjournal lazydocker mailsy tio yazi superfile zip stow nvtop btop macmon dust duf fd ripgrep typtea typioca
 ```
 
 #### Development

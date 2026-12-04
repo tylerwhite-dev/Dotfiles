@@ -10,6 +10,7 @@ package_group brew util_tools \
   lazygit lazyjournal mailsy tio \
   yazi superfile zip stow \
   nvtop btop macmon \
+  dust duf fd ripgrep \
   typtea typioca
 
 package_group brew dev_tooling \
