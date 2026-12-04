@@ -6,24 +6,6 @@ package_group brew shell_tools \
   taproom hf \
   herdr tmux zellij
 
-# Supplies defaults when the earlier Zsh procedure was selected.
-homebrew_extended_package_defaults() {
-  local -n __homebrew_defaults_result="$1"
-  local zsh_selection
-  __homebrew_defaults_result=()
-  workflow_selection zsh_selection zsh_default
-  if [[ "$zsh_selection" == yes ]]; then
-    __homebrew_defaults_result=(
-      starship zsh-autosuggestions zsh-syntax-highlighting pfetch-rs zoxide
-      tmux stow
-    )
-  fi
-}
-
-package_alias brew hf "hugging face"
-package_alias brew zsh-autosuggestions "zsh suggestions"
-package_alias brew zsh-syntax-highlighting "zsh syntax"
-
 package_group brew util_tools \
   lazygit lazyjournal mailsy tio \
   yazi superfile zip stow \
@@ -49,6 +31,27 @@ package_category brew utils "Utils" util_tools
 package_category brew dev_tools "Dev tools" dev_tooling
 package_category brew media "Media" media_tools
 package_category brew harness "CLI Harness" cli_harness
+
+package_alias brew hf "hugging face"
+package_alias brew zsh-autosuggestions "zsh suggestions"
+package_alias brew zsh-syntax-highlighting "zsh syntax"
+
+# Supplies defaults when the earlier Zsh procedure was selected.
+homebrew_extended_package_defaults() {
+  local -n __homebrew_defaults_result="$1"
+  local zsh_selection
+  __homebrew_defaults_result=()
+  workflow_selection zsh_selection zsh_default
+  if [[ "$zsh_selection" == yes ]]; then
+    __homebrew_defaults_result=(
+      starship
+      zsh-autosuggestions zsh-syntax-highlighting
+      pfetch-rs
+      herdr zoxide eza
+      stow
+    )
+  fi
+}
 
 # Reports which of the given packages Homebrew already has installed.
 homebrew_extended_installed_packages() {

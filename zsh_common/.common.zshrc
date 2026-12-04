@@ -4,14 +4,14 @@ eval "$($__HOMEBREW/bin/brew shellenv)"
 HOMEBREW_NO_ENV_HINTS=1
 
 # <-- herdr on startup -->
-# if [[ "$PWD" == "$HOME" && -z "$HERDR_ENV" ]] && command -v herdr &> /dev/null; then
-#   herdr
-# fi
+if [[ "$PWD" == "$HOME" && -z "$HERDR_ENV" ]] && command -v herdr &> /dev/null; then
+  herdr
+fi
 
 # <-- tmux on startup -->
-if [[ "$PWD" == "$HOME" && -z "$TMUX" ]] && command -v tmux &> /dev/null; then
-  tmux
-fi
+# if [[ "$PWD" == "$HOME" && -z "$TMUX" ]] && command -v tmux &> /dev/null; then
+#   tmux
+# fi
 
 # <-- alias -->
 # directory view
