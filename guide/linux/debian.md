@@ -22,6 +22,32 @@ chmod +x ~/Dotfiles/dotfiles-deploy.sh &&
 bash ~/Dotfiles/dotfiles-deploy.sh --wsl
 ```
 
+## System updates
+
+### Update system packages
+
+The routine update and cleanup examples use `nala`. The release upgrade uses APT. The update command also requires Homebrew and Flatpak; omit their commands if they are not installed.
+
+```bash
+sudo nala upgrade -y && brew upgrade -y && flatpak update -y
+```
+
+### Upgrade to a new Debian release
+
+```bash
+sudo apt update
+sudo apt full-upgrade
+```
+
+Upgrade one release at a time. Check the [release notes](https://www.debian.org/releases/stable/release-notes/) for the target release. Update the Debian repository entries in `/etc/apt/sources.list` and any files under `/etc/apt/sources.list.d/` to use the target release's codename. Review third-party repositories separately and disable those that do not support the target release. Then run:
+
+```bash
+sudo apt update
+sudo apt upgrade --without-new-pkgs
+sudo apt full-upgrade
+sudo reboot
+```
+
 ## Packages
 
 ### APT
@@ -64,34 +90,10 @@ sudo systemctl enable --now ssh
 
 ## Maintenance
 
-### Update system packages
-
-The routine update and cleanup examples use `nala`. The release upgrade uses APT.
-
-```bash
-sudo nala upgrade -y
-```
-
-### Upgrade to a new Debian release
-
-```bash
-sudo apt update
-sudo apt full-upgrade
-```
-
-Upgrade one release at a time. Check the [release notes](https://www.debian.org/releases/stable/release-notes/) for the target release. Update the Debian repository entries in `/etc/apt/sources.list` and any files under `/etc/apt/sources.list.d/` to use the target release's codename. Review third-party repositories separately and disable those that do not support the target release. Then run:
-
-```bash
-sudo apt update
-sudo apt upgrade --without-new-pkgs
-sudo apt full-upgrade
-sudo reboot
-```
-
 ### Clean up system packages
 
 ```bash
 sudo nala autoremove -y && sudo nala clean
 ```
 
-If you use [Homebrew](brew.md#maintenance) or [Flatpak](flatpak.md#maintenance), update and clean them separately.
+See the [Homebrew](brew.md#maintenance) and [Flatpak](flatpak.md#maintenance) guides for cleanup commands.

@@ -14,6 +14,37 @@ chmod +x ~/Dotfiles/dotfiles-deploy.sh &&
 bash ~/Dotfiles/dotfiles-deploy.sh --wsl
 ```
 
+## System updates
+
+### Update system packages
+
+This command also requires Homebrew and Flatpak; omit their commands if they are not installed.
+
+```bash
+sudo dnf upgrade -y && brew upgrade -y && flatpak update -y
+```
+
+### Upgrade to a new Fedora release
+
+Check that enabled third-party repositories support the target release. Update Fedora and reboot before downloading the new release.
+
+```bash
+sudo dnf --refresh upgrade
+sudo reboot
+```
+
+After rebooting, replace `NN` with the target release and download the upgrade.
+
+```bash
+sudo dnf system-upgrade download --releasever=NN
+```
+
+After the download succeeds, start the upgrade.
+
+```bash
+sudo dnf system-upgrade reboot
+```
+
 ## Packages
 
 ### DNF
@@ -33,6 +64,18 @@ flatpak firefox alacritty gparted timeshift
 ### Other package managers
 
 See [Homebrew](brew.md) for installation and the formula list. See [Flatpak](flatpak.md) for remote management and maintenance.
+
+## System setup
+
+### Memory and swap
+
+See [zram setup](system/zram.md).
+
+### Shared setup
+
+- [Set Zsh as the default shell](system/shell.md)
+- [Troubleshoot Timeshift scheduled snapshots](system/backups.md#timeshift-scheduled-snapshots)
+- [Configure GNOME](gui/gnome.md)
 
 ## Repositories
 
@@ -98,46 +141,7 @@ For USB device access, add your user to `vboxusers`, then sign out and back in.
 sudo usermod -aG vboxusers "$USER"
 ```
 
-## System setup
-
-### Memory and swap
-
-See [zram setup](system/zram.md).
-
-### Shared setup
-
-- [Set Zsh as the default shell](system/shell.md)
-- [Troubleshoot Timeshift scheduled snapshots](system/backups.md#timeshift-scheduled-snapshots)
-- [Configure GNOME](gui/gnome.md)
-
 ## Maintenance
-
-### Update system packages
-
-```bash
-sudo dnf upgrade -y
-```
-
-### Upgrade to a new Fedora release
-
-Check that enabled third-party repositories support the target release. Update Fedora and reboot before downloading the new release.
-
-```bash
-sudo dnf --refresh upgrade
-sudo reboot
-```
-
-After rebooting, replace `NN` with the target release and download the upgrade.
-
-```bash
-sudo dnf system-upgrade download --releasever=NN
-```
-
-After the download succeeds, start the upgrade.
-
-```bash
-sudo dnf system-upgrade reboot
-```
 
 ### Clean up system packages
 
@@ -145,4 +149,4 @@ sudo dnf system-upgrade reboot
 sudo dnf autoremove -y && sudo dnf clean all
 ```
 
-If you use [Homebrew](brew.md#maintenance) or [Flatpak](flatpak.md#maintenance), update and clean them separately.
+See the [Homebrew](brew.md#maintenance) and [Flatpak](flatpak.md#maintenance) guides for cleanup commands.

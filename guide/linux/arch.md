@@ -36,6 +36,16 @@ chmod +x ~/Dotfiles/dotfiles-deploy.sh
 bash ~/Dotfiles/dotfiles-deploy.sh --wsl
 ```
 
+## System updates
+
+### Update system packages
+
+This command requires `yay`, Homebrew, and Flatpak. Omit the Homebrew or Flatpak command if it is not installed.
+
+```bash
+yay -Syyu && brew upgrade -y && flatpak update -y
+```
+
 ## Packages
 
 ### Pacman
@@ -110,18 +120,10 @@ sudo gpasswd -a $USER lp
 
 ## Maintenance
 
-### Update system packages
-
-These commands use `yay`, which must already be installed.
-
-```bash
-yay -Syyu
-```
-
 ### Clean up system packages
 
 ```bash
 yay -Yc && yay -Scc
 ```
 
-If you use [Homebrew](brew.md#maintenance) or [Flatpak](flatpak.md#maintenance), update and clean them separately.
+See the [Homebrew](brew.md#maintenance) and [Flatpak](flatpak.md#maintenance) guides for cleanup commands.
