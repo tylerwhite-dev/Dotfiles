@@ -48,7 +48,7 @@ homebrew_extended_package_defaults() {
       starship
       zsh-autosuggestions zsh-syntax-highlighting
       pfetch-rs
-      herdr zoxide eza
+      herdr zoxide fzf eza
       stow
     )
   fi
