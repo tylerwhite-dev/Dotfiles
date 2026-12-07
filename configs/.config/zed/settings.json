@@ -1,17 +1,23 @@
 {
   // UI
+  "tabs": { "show_diagnostics": "errors" },
+  
+  "minimap": { "thumb": "always", "show": "always" },
+  
   "use_system_window_tabs": true,
   "diff_view_style": "split",
-  "tabs": { "show_diagnostics": "errors" },
-  "gutter": { "min_line_number_digits": 0 },
-  "title_bar": { "show_sign_in": false },
-  "minimap": { "thumb": "always", "show": "always" },
 
   "project_panel": { "dock": "left" },
   "git_panel": { "dock": "left" },
-  "outline_panel": { "dock": "right" },
-  "collaboration_panel": { "dock": "right", "button": false },
+  "outline_panel": { "dock": "left" },
+  "collaboration_panel": { "dock": "left", "button": false },
   "agent": { "threads_sidebar": { "position": "right" }, "dock": "right" },
+  "global_lsp_settings": { "button": false },
+  "diagnostics": { "button": false },
+  "debugger": { "button": false },
+  "edit_predictions": { "button": false },
+  "status_bar": { "cursor_position_button": false },
+  "title_bar": { "show_sign_in": false },
 
   // TERMINAL
   "terminal": {
@@ -65,7 +71,5 @@
   },
 
   // AI
-  "agent_servers": {
-    
-  },
+  "agent_servers": {},
 }

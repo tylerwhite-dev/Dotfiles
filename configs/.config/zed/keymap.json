@@ -2,33 +2,45 @@
   {
     "context": "Editor",
     "unbind": {
-      "ctrl-b": "editor::GoToDefinition"
-    }
+      "ctrl-b": "editor::GoToDefinition",
+    },
   },
   {
     "context": "Editor",
     "bindings": {
-      "alt-shift-up": "editor::MoveLineUp",
-      "alt-shift-down": "editor::MoveLineDown"
-    }
+      "ctrl-shift-up": "editor::MoveLineUp",
+      "ctrl-shift-down": "editor::MoveLineDown",
+    },
   },
   {
     "context": "Workspace",
     "bindings": {
-      "shift shift": "pane::DeploySearch"
-    }
+      "shift shift": "pane::DeploySearch",
+    },
   },
   {
     "context": "Terminal",
     "bindings": {
-      "ctrl-p": ["terminal::SendKeystroke", "ctrl-p"]
-    }
+      "ctrl-p": ["terminal::SendKeystroke", "ctrl-p"],
+    },
   },
   {
     "context": "os == macos > Editor",
     "bindings": {
       "ctrl-left": "editor::MoveToPreviousWordStart",
-      "ctrl-right": "editor::MoveToNextWordEnd"
-    }
-  }
+      "ctrl-right": "editor::MoveToNextWordEnd",
+    },
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-s": "workspace::ToggleLeftDock",
+    },
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-b": "workspace::ToggleLeftDock",
+    },
+  },
 ]
