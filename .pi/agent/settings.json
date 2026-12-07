@@ -1,0 +1,8 @@
+{
+  "packages": [
+    "git:github.com/vampaz/pi-custom-provider-lmstudio@v3.0.0",
+    "npm:pi-web-access@0.48.0",
+    "npm:pi-agent-modes@0.3.0",
+    "npm:pi-ask-user@0.17.2"
+  ]
+}
