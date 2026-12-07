@@ -8,14 +8,13 @@ action_apply_dotfiles() {
   local platform="$1"
   local repository_dir="$2"
   local configs_dir="${repository_dir}/configs"
-  local -a packages=()
   local package
   local stow_command
 
   if [[ "$platform" == "macos" ]]; then
-    packages=(zsh_common wallpaper zsh_mac)
+    package=zsh_mac
   else
-    packages=(zsh_common wallpaper zsh_linux)
+    package=zsh_linux
   fi
 
   if [[ ! -f "${configs_dir}/.stow-local-ignore" ]]; then
@@ -34,10 +33,8 @@ action_apply_dotfiles() {
     cd -- "$repository_dir" || return
     executor_run "$stow_command" --no-folding --override='.*' --adopt \
       --dir="$repository_dir" --target="$HOME" configs || return
-    for package in "${packages[@]}"; do
-      executor_run "$stow_command" --no-folding --override='.*' --adopt \
-        --dir="$configs_dir" --target="$HOME" "$package" || return
-    done
+    executor_run "$stow_command" --no-folding --override='.*' --adopt \
+      --dir="$configs_dir" --target="$HOME" "$package" || return
   )
 }
 
@@ -49,4 +46,4 @@ message_define procedure.dotfiles.question \
 message_define procedure.dotfiles.label \
   "Apply dotfiles, Zsh config and wallpapers"
 message_define procedure.dotfiles.description \
-  "Stow will apply configs, zsh_common, wallpaper, and the platform-specific zsh configuration from the configs directory."
+  "Stow will apply configs and the platform-specific zsh configuration from the configs directory."

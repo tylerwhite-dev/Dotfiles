@@ -1,19 +1,9 @@
-# Repository and local metadata
-.git
-.gitignore
-.gitattributes
+# macOS Finder metadata
 .DS_Store
-.crush
-.vscode
-\.agents
 
 # Packages applied separately by the deployment procedure
-wallpaper
 zsh_linux
 zsh_mac
-zsh_common
 
-# Documentation and agent instructions
+# Vendored documentation
 README.md
-IDEAS.md
-AGENTS\.md

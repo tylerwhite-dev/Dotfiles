@@ -2,12 +2,11 @@
 
 ## Setup Commands
 
-- Full Linux setup: `bash dotfiles-deploy.sh`
+- Full Linux or macOS setup: `bash dotfiles-deploy.sh` (requires Bash 5 or newer)
 - Apply configs only, from the repository root:
-  `stow --no-folding --override='.*' --dir="$PWD" --target="$HOME" configs`
-- Apply common Zsh config: `stow --no-folding --override='.*' --dir="$PWD/configs" --target="$HOME" zsh_common`
-- Apply platform Zsh config: `stow --no-folding --override='.*' --dir="$PWD/configs" --target="$HOME" zsh_linux` or
-  `stow --no-folding --override='.*' --dir="$PWD/configs" --target="$HOME" zsh_mac`
+  `stow --no-folding --override='.*' --adopt --dir="$PWD" --target="$HOME" configs`
+- Apply platform Zsh config: `stow --no-folding --override='.*' --adopt --dir="$PWD/configs" --target="$HOME" zsh_linux` or
+  `stow --no-folding --override='.*' --adopt --dir="$PWD/configs" --target="$HOME" zsh_mac`
 
 ## Key Architecture Facts
 
@@ -17,7 +16,7 @@
   them.
 - GNU Stow creates symlinks for dotfiles and platform-specific Zsh settings.
 - `configs/` is the common Stow package and mirrors the home directory. Its
-  local ignore file excludes the nested Zsh and wallpaper packages, which are
+  local ignore file excludes the nested Zsh packages, which are
   applied separately from `configs/`.
 - The setup script supports Arch, Debian/Ubuntu, and Fedora Linux.
 - Homebrew provides most CLI tools and extensions on Linux.

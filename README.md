@@ -9,10 +9,11 @@ Debian/Ubuntu, Fedora, macOS, and supported Linux distributions running in WSL.
 ### Configuration layout
 
 `configs/` contains the common files in their home-directory layout, such as
-`configs/.config/` for `~/.config/` and `configs/.pi/` for `~/.pi/`. Stow
-applies `configs` first, then the nested `zsh_common`, `wallpaper` and
-platform-specific `zsh_linux` or `zsh_mac` package. The nested packages are
-excluded from the common package by `configs/.stow-local-ignore`.
+`configs/.config/` for `~/.config/`, `configs/.pi/` for `~/.pi/`, and
+`configs/Pictures/` for `~/Pictures/`. The common Zsh file is
+`configs/.common.zshrc`. Stow applies `configs` first, then the platform-specific
+`zsh_linux` or `zsh_mac` package, which is excluded from the common package by
+`configs/.stow-local-ignore`.
 
 Deployment uses `--adopt` and may replace files in the checkout with existing
 regular files from the home directory. Links created before the move to
