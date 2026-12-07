@@ -8,13 +8,10 @@ $git_status
 $os
 """
 
-[os]
-# disabled = false
-
 [character]
-success_symbol = "[❯](purple)"
+success_symbol = "[❯](yellow)"
 error_symbol = "[❯](red)"
-vimcmd_symbol = "[❮](green)"
+vimcmd_symbol = "[❮](purple)"
 
 
 [git_status]
