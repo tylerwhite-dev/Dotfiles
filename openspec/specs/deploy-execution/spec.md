@@ -142,25 +142,25 @@ After setup approval and successful Flatpak preparation, setup SHALL install eac
 
 ### Requirement: Dotfiles deployment
 
-The dotfiles action SHALL require `.stow-local-ignore`. In interactive setup, it SHALL resolve GNU Stow from PATH or the configured Homebrew directory before execution. In `--stow` mode, it SHALL invoke `stow` through PATH without checking availability first. Both modes SHALL apply the repository root first, then `zsh_common`, `wallpaper` and the platform-specific Zsh package to the current user's home directory. Each Stow invocation SHALL use `--adopt` to handle conflicting regular files. Setup SHALL NOT automatically restore adopted repository files.
+The dotfiles action SHALL require `configs/.stow-local-ignore`. In interactive setup, it SHALL resolve GNU Stow from PATH or the configured Homebrew directory before execution. In `--stow` mode, it SHALL invoke `stow` through PATH without checking availability first. Both modes SHALL apply the `configs` package from the repository root first, then `zsh_common`, `wallpaper` and the platform-specific Zsh package from `configs/` to the current user's home directory. The common package SHALL mirror home-directory paths and its local ignore rules SHALL exclude the nested packages. Each Stow invocation SHALL use `--no-folding`, `--override='.*'` and `--adopt`; the latter handles conflicting regular files. Setup SHALL NOT automatically restore adopted repository files or migrate links created before the move to `configs/`.
 
 #### Scenario: Apply dotfiles on macOS
 
 - **GIVEN** a valid repository and an available GNU Stow executable
 - **WHEN** setup runs the confirmed dotfiles procedure on macOS
-- **THEN** it applies the root package, `zsh_common`, `wallpaper` and `zsh_mac` to the user's home directory in that order
+- **THEN** it applies the `configs` package, `zsh_common`, `wallpaper` and `zsh_mac` to the user's home directory in that order
 
 #### Scenario: Apply dotfiles directly on Linux
 
 - **GIVEN** the repository marker exists and `stow` is available in PATH
 - **WHEN** the user invokes setup with `--stow` on Linux
-- **THEN** setup applies the root package, `zsh_common`, `wallpaper` and `zsh_linux` to the user's home directory in that order
+- **THEN** setup applies the `configs` package, `zsh_common`, `wallpaper` and `zsh_linux` to the user's home directory in that order
 - **AND** it uses `--no-folding`, `--override` and `--adopt` for each invocation
 - **AND** a failed invocation stops the remaining Stow commands and returns its status
 
 #### Scenario: Adopt an existing Niri configuration
 
-- **GIVEN** an existing regular Niri configuration conflicts with the root package
+- **GIVEN** an existing regular Niri configuration conflicts with the `configs` package
 - **WHEN** setup applies dotfiles
 - **THEN** Stow adopts the existing file into the package and creates a link to it in the home directory
 - **AND** setup leaves the adopted content in the repository for the user to review or restore manually

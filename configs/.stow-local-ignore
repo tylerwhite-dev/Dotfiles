@@ -1,0 +1,19 @@
+# Repository and local metadata
+.git
+.gitignore
+.gitattributes
+.DS_Store
+.crush
+.vscode
+\.agents
+
+# Packages applied separately by the deployment procedure
+wallpaper
+zsh_linux
+zsh_mac
+zsh_common
+
+# Documentation and agent instructions
+README.md
+IDEAS.md
+AGENTS\.md

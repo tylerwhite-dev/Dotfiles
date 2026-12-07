@@ -43,6 +43,13 @@ The application flow is:
 6. `_app_print_elapsed_time` reports the duration measured from the execution
    confirmation, not from script startup.
 
+`action_apply_dotfiles` in `config/features/dotfiles.sh` checks
+`configs/.stow-local-ignore`, applies the repository's `configs` package, then
+applies `zsh_common`, `wallpaper` and the platform-specific Zsh package from
+`configs/`. The common package mirrors the home directory and its local ignore
+file excludes those nested packages. Every invocation uses `--no-folding`,
+`--override='.*'` and `--adopt`; a failed invocation stops the sequence.
+
 ## Directory layout
 
 | Path | Responsibility |

@@ -61,7 +61,7 @@ brew install --cask font-jetbrains-mono-nerd-font font-hack-nerd-font font-zed-m
 
 ## starship
 
-( contained in [`zshrc macos`](../../zsh_mac/.zshrc) )
+( contained in [`zshrc macos`](../../configs/zsh_mac/.zshrc) )
 
 add to file ~/.zshrc (contained in `.zshrc macos`)
 

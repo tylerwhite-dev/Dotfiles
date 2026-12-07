@@ -6,6 +6,18 @@ The setup script installs native and Homebrew packages, configures Zsh, and
 applies the repository configuration with GNU Stow. It supports Arch,
 Debian/Ubuntu, Fedora, macOS, and supported Linux distributions running in WSL.
 
+### Configuration layout
+
+`configs/` contains the common files in their home-directory layout, such as
+`configs/.config/` for `~/.config/` and `configs/.pi/` for `~/.pi/`. Stow
+applies `configs` first, then the nested `zsh_common`, `wallpaper` and
+platform-specific `zsh_linux` or `zsh_mac` package. The nested packages are
+excluded from the common package by `configs/.stow-local-ignore`.
+
+Deployment uses `--adopt` and may replace files in the checkout with existing
+regular files from the home directory. Links created before the move to
+`configs/` may need to be fixed manually.
+
 ### Setup
 
 Run from the repository root

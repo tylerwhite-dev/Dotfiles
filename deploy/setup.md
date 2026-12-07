@@ -33,6 +33,10 @@ bash dotfiles-deploy.sh --help          # short form: -h
 
 `--stow` immediately applies dotfiles without a questionnaire or checking whether
 Stow is installed. It uses `--adopt`, which can replace files in the checkout.
+The common `configs/` package mirrors the home directory. Setup applies it
+before the nested `zsh_common`, `wallpaper`, and platform-specific Zsh packages.
+Each invocation uses `--no-folding`, `--override='.*'`, and `--adopt`.
+Links made before configurations moved into `configs/` may require manual repair.
 
 Preset membership is configured in `config/scenarios.sh`; procedure availability
 and order come from `config/procedure-order.sh` and the feature declarations.

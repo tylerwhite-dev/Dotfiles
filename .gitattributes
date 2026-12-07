@@ -52,4 +52,4 @@
 .zshrc	text eol=lf
 .common.zshrc	text eol=lf
 
-/.stow-local-ignore text eol=lf
+/configs/.stow-local-ignore text eol=lf

@@ -8,4 +8,4 @@
 /openspec/changes/archive/
 
 # Device-specific monitor settings
-/.config/niri/monitors.kdl
+/configs/.config/niri/monitors.kdl
