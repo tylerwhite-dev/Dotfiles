@@ -1,82 +1,38 @@
 ---
 name: blueprint-changes
-description: Write concrete implementation plans organized by source file, with exact classes, fields, method changes, short code bodies, and event ordering. Use when the user wants to review how code will be implemented before edits, or asks to replace a general plan with specific technical changes.
+description: Write source-grounded implementation plans organized by file, explaining what changes, why, and how the changes interact. Use when the user wants to review a concrete code change plan before implementation.
 ---
 
-# Technical design plan
+# Implementation plans
 
-For code changes, produce a file-by-file implementation plan the user can review before edits. For other technical plans, choose a structure appropriate to the task instead of inventing files or code changes. Use technology-specific examples only when relevant to the task. Write in the user's language and use the repository's programming language in code fences.
+For code changes, produce a file-by-file plan that the user can review before edits. For other technical plans, choose a structure appropriate to the task instead of inventing source files or code changes. Write in the user's language.
 
-The preferred result is a concise opening decision, numbered files with exact edits and short code excerpts, followed by event ordering. Show architecture through the placement of state, methods, and calls in real code. Avoid replacing this with an architecture essay, a behavior-only description, or a checklist of work phases.
+## Investigation and scope
 
-## Scope and evidence
+Read project instructions and inspect the relevant code before proposing changes. Trace inputs through callers, state owners, transformations, and consumers, including initialization, persistence, or asynchronous boundaries when relevant. Read the bodies on both sides of the proposed change and look for existing mechanisms that can be reused. Focus on the paths needed to choose and explain the design.
 
-Read project instructions and trace the relevant data flow before choosing where to change code. Follow inputs through callers, transformations, state owners, and consumers, including initialization, persistence, and asynchronous boundaries when relevant. Read method bodies on both sides of the proposed change and look for existing code solving the same or a similar problem. Continue until you can explain where the data comes from, how it changes, who owns it, and where the requested behavior belongs. Keep this investigation focused on paths that could affect the design.
+Choose the smallest sufficient solution. Prefer the existing owner of the data or responsibility, and avoid unnecessary state, functions, types, dependencies, layers, and unrelated refactoring. Do not sacrifice correctness, clarity, or existing boundaries for fewer lines, and do not duplicate logic merely to avoid a small shared change. Explain why a new entity or mechanism is needed when existing code cannot handle the responsibility cleanly.
 
-Choose the smallest sufficient implementation with as little new code as possible. Prefer changing or reusing an existing mechanism at the point that already owns the relevant data or responsibility. Minimize new state, functions, types, dependencies, and wiring while preserving correctness, clarity, and existing boundaries. Do not trade these for fewer lines, duplicate logic to avoid a small shared change, or add unrelated refactoring.
+Distinguish inspected facts from proposals. Verify existing symbols and locations, never invent line numbers, and label new paths as proposed. Use clickable absolute file links where supported. If the source or a material fact is unavailable, state the uncertainty and what evidence would resolve it.
 
-Before proposing a new entity or function, check whether an existing owner or operation can handle the behavior directly. Add one only when it has a concrete responsibility that the existing code cannot accommodate cleanly. Justify its placement using the traced data flow and explain why extending the existing code is insufficient. Avoid speculative flexibility, forwarding wrappers, and abstractions for hypothetical future uses.
+For a planning-only request, do not modify application code or begin implementation. Respect session and project restrictions on checks, builds, installation, deployment, and commits. If implementation is already authorized, honor any agreed review checkpoint without requesting duplicate permission. Show the plan in the conversation; save a separate file only when requested or required by the project.
 
-For a planning-only request, do not modify application code or start implementation. Preserve the session's permissions for checks, builds, installation, deployment, and commits. If implementation is already authorized, honor any agreed review checkpoint without requesting duplicate permission.
+## Plan
 
-Show the plan inline. Save a separate plan file only when requested or required by the project.
+Start with a concise recommended approach and any decisions needed to understand its scope. Organize the changes by file, in implementation order when useful. For each file, identify the relevant class, function, or block and explain:
 
-Distinguish existing code from proposed additions. Verify existing symbols and source locations; never invent line numbers. Use clickable absolute file links where supported. Label proposed paths as new. When source is unavailable, label the plan provisional and identify missing evidence.
+- What behavior or contract will change.
+- Why the change belongs there and how it relates to the other affected code.
+- The consequential implementation choices, such as state ownership, defaults, lifecycle, error handling, or compatibility, when applicable.
 
-## Output format
+Make each entry concrete enough to review, using actual source names. Name proposed fields, types, or method contracts when they affect behavior or integration, but leave incidental local naming and implementation details for coding. Mention unchanged callers only when that clarifies the scope.
 
-### Opening decision
+Scale detail to the task. A local change may need only a few sentences. A change across components may need contracts, data flow, and relevant failure cases. Describe changes in prose by default; include short language-tagged code excerpts when they make an algorithm, contract, ordering, or consequential decision easier to assess, or when the user requests code. Do not write full implementations merely to satisfy the format. Distinguish excerpts of existing code from proposed code.
 
-Start with one or two sentences giving the implementation choice and the relevant defaults or scope. For a persistence task, for example, name the storage mechanism, default value, and whether the setting is shared or per screen. Include only decisions relevant to the actual task.
+Explain the order of calls or data flow when it matters, especially for asynchronous work, initialization, persistence, or interactions across files. Inspect the actual queue or serialization mechanism before claiming ordering guarantees. Use a diagram only when requested or when it makes a complex interaction clearer.
 
-Do not repeat the entire user request unless they ask for a request-and-plan document.
+Briefly describe focused verification of the resulting behavior: starting conditions, actions, and observable results where helpful. Cover the full behavior rather than repeating a test for every file. Give exact commands only when verified from the project, and distinguish proposed checks from checks actually performed. Inspection alone does not establish compilation, device behavior, persistence, or migration guarantees.
 
-### Numbered files
+Resolve routine choices using the code and task context. Recommend a specific approach; discuss alternatives only when their tradeoffs matter to the decision. Ask about missing information only when it could materially change the design and cannot be resolved through inspection.
 
-Organize the main plan by file in the intended implementation order. For each file:
-
-- Name the class, interface, function, or existing block being changed, and where the edit belongs.
-- State the exact addition, replacement, removal, or visibility change. Give important new fields concrete names, types, and defaults.
-- Show short code excerpts containing the key methods and meaningful bodies. Signatures alone are insufficient when the implementation mechanism is what the user needs to review.
-- Explain why the change belongs there and how it uses existing dependencies, lifecycle, synchronization, or storage. Keep explanations adjacent to the code they justify.
-
-Show relevant class or interface declarations when they are new or their contracts change. Include constructor dependencies and wiring for new objects. For an existing class, show only changed members and enough context to understand them, rather than the entire class.
-
-Make consequential choices concrete: the variable holding a request ID, the owner of a coroutine, the predicate rejecting a late result, the lock protecting a write, or the function applying restored state. Explain race protection and error behavior where they matter.
-
-Use separate language-tagged code fences for actual code. Keep paths, numbering, and explanations outside code fences. Do not put the entire prose plan in a Kotlin code fence.
-
-Do not introduce classes, interfaces, repositories, wrappers, or patterns just to fill the format. Preserve a local fix as a local fix. If existing callers need no edits because their public contract stays the same, name them briefly after the file list instead of adding empty file sections.
-
-### Event ordering
-
-After the file list, show relevant execution sequences using concrete calls. For example:
-
-- Startup: `settingsStore.load()` -> `controller.restore(saved)` -> `applyState()`.
-- User action: update in-memory state -> capture the intended value -> persist it -> update the display, according to the actual selected design.
-
-These are format examples, not prescribed algorithms. Explain deferred initialization, restoration racing with user input, cancellation, or late responses only when applicable. State who owns important state and when each check or side effect happens.
-
-Use a Mermaid interaction diagram when explicitly requested, or when textual call sequences do not make the interaction clear. Do not require a diagram, type table, or separate architecture section for every small change. If included, participants and method messages must agree with the file list and code excerpts.
-
-### Relevant limits and verification
-
-Briefly mention compatibility behavior, intentional exceptions, and focused verification scenarios when they affect the proposal. For each substantial change, specify starting conditions, actions, and observable expected results, not just a test name. Give exact commands only when verified from the project. Place these near the relevant edit or in a short closing paragraph. Avoid boilerplate sections or speculative edge-case inventories.
-
-Distinguish proposed checks from checks actually performed. Source inspection does not establish compilation, device behavior, or durability. Do not infer persistence or migration guarantees merely from a mutex, write barrier, library name, or default property. Trace the mechanism and state uncertainty when unverified.
-
-If correctness depends on asynchronous ordering, inspect the actual serialization or queue. Capture values before asynchronous work when necessary and explain how write ordering is maintained. Do not copy sample code without checking its race behavior.
-
-## Final review
-
-Before returning the plan, check that:
-
-- The file list and code excerpts explain how the requested behavior will be implemented.
-- Important methods have concrete parameters, return types, and enough body detail to review the mechanism.
-- State ownership, initialization, and calls between files agree with event ordering.
-- Existing facts are grounded in inspected code, and proposals and uncertainties are clear.
-- The chosen edit belongs at the existing owner of the relevant data or responsibility, based on traced inputs and consumers.
-- The proposal has been checked for excess code. Remove unnecessary new functions, types, state, layers, and wiring before presenting it; each remaining addition must have a concrete purpose that existing code cannot handle cleanly.
-- The response follows the file-by-file format without unnecessary architecture paperwork.
-
-Resolve routine technical choices in the plan. If a missing fact could materially change the design, identify it and the narrow investigation needed to settle it.
+Before presenting the plan, check that the file entries and any event sequence agree, that the design covers the requested behavior, and that each proposed addition has a concrete purpose. Remove unnecessary complexity and boilerplate while preserving important risks and uncertainty.
