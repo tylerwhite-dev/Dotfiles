@@ -1,7 +1,7 @@
 # Deploy scenario map
 
-This map points to the deployment contracts and current declarations. OpenSpec
-defines required behavior; feature files define the current package catalog.
+This map points to deployment behavior and current declarations. Feature files
+define the current package catalog.
 
 ## Platforms and modes
 
@@ -13,8 +13,8 @@ defines required behavior; feature files define the current package catalog.
 
 Without a flag, setup asks for procedures individually. `--add-optionals` (`-a`)
 selects optional packages independently. `--stow` immediately applies dotfiles
-without a questionnaire or a Stow availability check. See [CLI and compatibility](../../openspec/specs/deploy-cli/spec.md),
-[procedure and package selection](../../openspec/specs/deploy-selection/spec.md),
+without a questionnaire or a Stow availability check. See [CLI and compatibility](cli.md),
+[procedure and package selection](selection.md),
 and [preset membership](../config/scenarios.sh). Availability and execution
 order are defined by [procedure order](../config/procedure-order.sh) and the
 feature declarations.
@@ -24,12 +24,12 @@ feature declarations.
 The following workflow applies to interactive modes. `--stow` bypasses it and
 runs the dotfiles action directly.
 
-1. Startup checks the shell, terminal, catalog, host and mode: [CLI specification](../../openspec/specs/deploy-cli/spec.md).
+1. Startup checks the shell, terminal, catalog, host and mode: [CLI specification](cli.md).
 2. The questionnaire offers procedures and packages, accounting for installed
-   packages and defaults: [selection specification](../../openspec/specs/deploy-selection/spec.md).
+   packages and defaults: [selection specification](selection.md).
 3. Review, dependency approval, restart and cancellation are described in the
-   [confirmation specification](../../openspec/specs/deploy-confirmation/spec.md).
-4. Approved actions run in queue order: [execution specification](../../openspec/specs/deploy-execution/spec.md).
+   [confirmation specification](confirmation.md).
+4. Approved actions run in queue order: [execution specification](execution.md).
    Failure stops later actions without rolling back completed work.
 
 On Arch, native package installation includes a full system upgrade. The dotfiles

@@ -2,10 +2,10 @@
 
 This directory contains the interactive Linux and macOS setup program for the
 Dotfiles repository. The [scenario map](specification/scenarios.md) provides
-platform and workflow navigation. The [OpenSpec specifications](../openspec/specs/)
-define behavioral requirements; feature files and configuration declare the
-current packages, procedures and ordering. Keep the relevant specification and
-navigation links current when behavior changes. This file documents implementation
+platform and workflow navigation. The documents in [specification/](specification/scenarios.md) define deployment
+behavior; feature files and configuration declare the current packages,
+procedures and ordering. Keep the relevant descriptions and navigation links
+current when behavior changes. This file documents implementation
 contracts.
 
 The script requires bash 5 or newer. macOS ships bash 3.2 in `/bin/bash`, so run
@@ -171,7 +171,7 @@ collects requirements only from selected consumers and de-duplicates by name.
 `questionnaire_confirm_requirements` collects approvals;
 `runner_install_native_requirements` consumes them before procedure execution.
 See `config/requirements.sh` and `config/package-requirements.sh` for platform
-targets and consumers, and the [confirmation specification](../openspec/specs/deploy-confirmation/spec.md)
+targets and consumers, and the [confirmation specification](specification/confirmation.md)
 for refusal behavior.
 
 ### Package post-install action

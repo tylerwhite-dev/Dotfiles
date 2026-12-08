@@ -4,8 +4,7 @@
 # Auto-generated files
 *-lock.json
 
-# AI stuff
-/openspec/changes/archive/
+# Agent stuff
 /.agents/*
 !/.agents/personal
 

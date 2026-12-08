@@ -41,7 +41,7 @@ Links made before configurations moved into `configs/` may require manual repair
 
 Preset membership is configured in `config/scenarios.sh`; procedure availability
 and order come from `config/procedure-order.sh` and the feature declarations.
-The [selection specification](../openspec/specs/deploy-selection/spec.md)
+The [selection specification](specification/selection.md)
 describes each mode's selection behavior.
 
 On a clean Mac, prepare Command Line Tools, Homebrew, and Bash first. The setup

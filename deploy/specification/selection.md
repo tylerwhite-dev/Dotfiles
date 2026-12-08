@@ -1,35 +1,31 @@
 # Deploy procedure and package selection
 
-## Purpose
-
 Define which procedures the setup questionnaire offers, how named presets select procedures, and which package choices reach installation.
 
-## Requirements
+## Standard procedure selection
 
-### Requirement: Standard procedure selection
+The standard questionnaire must offer enabled procedures supported by the detected platform in configured queue order. It must ask yes or no for ordinary procedures and use package checklists for selectable procedures. A procedure with a disabled prerequisite must be unavailable. A procedure whose prerequisite was declined must be skipped.
 
-The standard questionnaire SHALL offer enabled procedures supported by the detected platform in configured queue order. It SHALL ask yes or no for ordinary procedures and use package checklists for selectable procedures. A procedure with a disabled prerequisite SHALL be unavailable. A procedure whose prerequisite was declined SHALL be skipped.
-
-#### Scenario: Decline Homebrew during standard setup
+### Decline Homebrew during standard setup
 
 - **GIVEN** a Linux host with the default procedure queue
 - **WHEN** the user declines Homebrew
 - **THEN** the questionnaire skips Homebrew fonts and extended packages while independently offering Flatpak applications and dotfiles
 
-### Requirement: Post-install selection
+## Post-install selection
 
-The standard questionnaire SHALL offer the post-install procedure on supported Linux distributions and macOS. It SHALL not be included in the macOS preset or optional-package mode.
+The standard questionnaire must offer the post-install procedure on supported Linux distributions and macOS. It must not be included in the macOS preset or optional-package mode.
 
-#### Scenario: Offer post-install on macOS
+### Offer post-install on macOS
 
 - **WHEN** the user runs standard setup on macOS with the default queue
 - **THEN** setup offers post-install as a separate yes/no choice
 
-### Requirement: Named preset selection
+## Named preset selection
 
-Named presets SHALL filter the enabled, platform-supported queue to the procedures for the requested mode. The script SHALL automatically select ordinary procedures in the preset and present package checklists for its selectable procedures.
+Named presets must filter the enabled, platform-supported queue to the procedures for the requested mode. The script must automatically select ordinary procedures in the preset and present package checklists for its selectable procedures.
 
-#### Scenario: Use the default named presets
+### Use the default named presets
 
 - **GIVEN** the default procedure queue and a host compatible with the requested preset
 - **WHEN** the user opens the questionnaire for that preset
@@ -42,51 +38,51 @@ Named presets SHALL filter the enabled, platform-supported queue to the procedur
 | `--wsl` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles, post-install | Extended Homebrew packages |
 | `--mac` | Command Line Tools, Finder, Spaces, Homebrew, dotfiles | Homebrew fonts, extended Homebrew packages, Homebrew casks |
 
-#### Scenario: Run the WSL preset on Arch
+### Run the WSL preset on Arch
 
 - **GIVEN** Arch on WSL with the default procedure queue
 - **WHEN** the user opens the `--wsl` questionnaire
 - **THEN** it automatically selects yay and the other ordinary WSL procedures and opens only the extended Homebrew checklist
 
-### Requirement: Optional-package procedure selection
+## Optional-package procedure selection
 
-Optional-package mode SHALL offer only selectable procedures supported by the platform. It SHALL allow the user to select Homebrew packages without selecting a separate Homebrew procedure.
+Optional-package mode must offer only selectable procedures supported by the platform. It must allow the user to select Homebrew packages without selecting a separate Homebrew procedure.
 
-#### Scenario: Compare optional menus on Linux and macOS
+### Compare optional menus on Linux and macOS
 
 - **GIVEN** the default procedure queue
 - **WHEN** the user runs `--add-optionals`
 - **THEN** Linux offers native desktop packages, Homebrew fonts, extended Homebrew packages and Flatpak apps
 - **AND** macOS offers Homebrew fonts, extended Homebrew packages and Homebrew casks
 
-### Requirement: Initial package checks
+## Initial package checks
 
-The script SHALL initially check installed candidates and any applicable defaults. The native desktop checklist SHALL add preset defaults only under `--desktop`. The extended Homebrew checklist SHALL detect both installed formulae and casks and add the Zsh package defaults when the default Zsh shell procedure is selected.
+The script must initially check installed candidates and any applicable defaults. The native desktop checklist must add preset defaults only under `--desktop`. The extended Homebrew checklist must detect both installed formulae and casks and add the Zsh package defaults when the default Zsh shell procedure is selected.
 
-#### Scenario: Show desktop defaults on a fresh host
+### Show desktop defaults on a fresh host
 
 - **GIVEN** the native desktop packages are absent and the user runs `--desktop`
 - **WHEN** the native desktop checklist opens
 - **THEN** Arch initially checks `firefox`, `alacritty`, `zed`, `dosfstools`, `e2fsprogs`, `btrfs-progs`, `xfsprogs`, `exfatprogs` and `ntfs-3g`
 - **AND** Debian initially checks `firefox-esr` and `alacritty`, and Fedora initially checks `firefox` and `alacritty`
 
-#### Scenario: Show Zsh defaults in the extended Homebrew checklist
+### Show Zsh defaults in the extended Homebrew checklist
 
 - **GIVEN** the default Zsh shell procedure is selected and no extended Homebrew candidates are installed
 - **WHEN** the extended Homebrew checklist opens
 - **THEN** it initially checks `starship`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `pfetch-rs`, `zoxide`, `tmux` and `stow`
 
-#### Scenario: Fail to read installed Homebrew casks
+### Fail to read installed Homebrew casks
 
 - **GIVEN** Homebrew is installed and the formula listing succeeds
 - **WHEN** the cask listing fails during collection of extended Homebrew choices
 - **THEN** the script reports the failed package probe and stops collection before opening that checklist
 
-### Requirement: Installation candidates
+## Installation candidates
 
-The script SHALL pass only checked packages that were not detected as installed to a selectable procedure. It SHALL skip that procedure when the resulting list is empty. Unchecking an installed package SHALL leave it installed.
+The script must pass only checked packages that were not detected as installed to a selectable procedure. It must skip that procedure when the resulting list is empty. Unchecking an installed package must leave it installed.
 
-#### Scenario: Keep an installed package checked
+### Keep an installed package checked
 
 - **GIVEN** the extended Homebrew menu shows an installed cask and an uninstalled formula
 - **WHEN** the user confirms both checked

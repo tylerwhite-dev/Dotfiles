@@ -17,7 +17,7 @@ package_group brew dev_tooling \
   fresh-editor neovim lazydocker \
   nvm rustup uv sdkman-cli go qt bun \
   podman cmake ninja \
-  openspec mise hyperfine lazysql
+  mise hyperfine lazysql
 
 package_group brew media_tools \
   yt-dlp ffmpeg ffmpeg-full imagemagick imagemagick-full
