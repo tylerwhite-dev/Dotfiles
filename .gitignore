@@ -4,8 +4,10 @@
 # Auto-generated files
 *-lock.json
 
-# Local OpenSpec change archives
+# AI stuff
 /openspec/changes/archive/
+/.agents/*
+!/.agents/personal
 
 # Device-specific monitor settings
 /configs/.config/niri/monitors.kdl
