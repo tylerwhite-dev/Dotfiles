@@ -1,5 +1,5 @@
 ---
-name: commit-this
+name: commit-changes
 description: Suggest commit subjects or prepare user-approved commits in a Git repository. Use when explicitly requested for commit work.
 disable-model-invocation: true
 ---
@@ -10,7 +10,7 @@ Use only when the user explicitly requests this skill for commit work. A request
 
 ## Select the mode
 
-A bare `$commit-this` invocation means **Commit existing changes** for the repository and scope established by the conversation. Prepare the plan and request native approval; do not stop after suggesting a message. Use **Subjects only** only when the user explicitly asks for message suggestions without creating commits. A request to maintain this skill remains outside the commit workflow.
+A bare `$commit-changes` invocation means **Commit existing changes** for the repository and scope established by the conversation. Prepare the plan and request native approval; do not stop after suggesting a message. Use **Subjects only** only when the user explicitly asks for message suggestions without creating commits. A request to maintain this skill remains outside the commit workflow.
 
 - **Subjects only:** inspect the selected changes and suggest messages. Do not stage, commit, or request commit approval.
 - **Commit existing changes:** inspect their contents and prepare the commit plan. Read neighboring code only to resolve a concrete uncertainty. Do not turn commit preparation into a style audit or edit code without authorization.

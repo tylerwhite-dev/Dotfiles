@@ -1,5 +1,5 @@
 ---
-name: technical-design-plan
+name: blueprint-changes
 description: Write concrete implementation plans organized by source file, with exact classes, fields, method changes, short code bodies, and event ordering. Use when the user wants to review how code will be implemented before edits, or asks to replace a general plan with specific technical changes.
 ---
 
