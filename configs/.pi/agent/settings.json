@@ -8,7 +8,6 @@
     "npm:pi-rewind",
     "npm:pi-question-tool",
     "npm:@capdiem/pi-todo",
-    "npm:pi-lsp",
-    "npm:pi-rtk-optimizer"
+    "npm:pi-lsp"
   ]
 }
