@@ -1,8 +1,14 @@
 {
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
   "packages": [
-    "git:github.com/vampaz/pi-custom-provider-lmstudio@v3.0.0",
-    "npm:pi-web-access@0.48.0",
-    "npm:pi-agent-modes@0.3.0",
-    "npm:pi-ask-user@0.17.2"
+    "git:github.com/vampaz/pi-custom-provider-lmstudio",
+    "npm:pi-web-access",
+    "npm:pi-permission-modes",
+    "npm:pi-subagents",
+    "npm:pi-rewind",
+    "npm:pi-question-tool",
+    "npm:@capdiem/pi-todo",
+    "npm:pi-lsp",
+    "npm:pi-rtk-optimizer"
   ]
 }

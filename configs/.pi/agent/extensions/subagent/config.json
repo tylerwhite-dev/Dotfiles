@@ -1,0 +1,11 @@
+{
+  "parallel": {
+    "maxTasks": 4,
+    "concurrency": 1
+  },
+  "globalConcurrencyLimit": 1,
+  "maxSubagentDepth": 1,
+  "scheduledRuns": {
+    "enabled": false
+  }
+}

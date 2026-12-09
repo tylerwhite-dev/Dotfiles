@@ -1,0 +1,4 @@
+{
+  "defaultMode": "build",
+  "cycleOrder": ["plan", "build"]
+}

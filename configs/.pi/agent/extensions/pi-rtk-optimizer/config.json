@@ -1,0 +1,14 @@
+{
+  "showRewriteNotifications": true,
+  "outputCompaction": {
+    "readCompaction": {
+      "enabled": false
+    },
+    "sourceCodeFilteringEnabled": false,
+    "sourceCodeFiltering": "none",
+    "preserveExactSkillReads": true,
+    "truncate": {
+      "maxChars": 24000
+    }
+  }
+}
