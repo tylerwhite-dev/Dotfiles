@@ -1,7 +1,6 @@
 ---
 name: commit-changes
 description: Suggest commit subjects or prepare user-approved commits in a Git repository. Use when explicitly requested for commit work.
-disable-model-invocation: true
 ---
 
 # Git commit preparation
