@@ -1,5 +1,5 @@
 ---
-name: blueprint-changes
+name: implementation-plan
 description: Write source-grounded implementation plans organized by file, explaining what changes, why, and how the changes interact. Use when the user wants to review a concrete code change plan before implementation.
 ---
 
