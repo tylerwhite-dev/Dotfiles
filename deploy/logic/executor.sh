@@ -219,6 +219,9 @@ executor_brew_installed() {
   for __executor_installed_package in "$@"; do
     if [[ -v "__executor_installed_set[$__executor_installed_package]" ]]; then
       __executor_installed_result+=("$__executor_installed_package")
+    elif [[ "$__executor_installed_package" == */* &&
+      -v "__executor_installed_set[${__executor_installed_package##*/}]" ]]; then
+      __executor_installed_result+=("$__executor_installed_package")
     fi
   done
   return 0

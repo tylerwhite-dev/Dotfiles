@@ -73,13 +73,19 @@ Setup must use the configured Homebrew executable when available. For a new Linu
 
 ## Extended Homebrew package installation
 
-The extended package installer must suppress upgrades of installed packages. It must tap and trust `sdkman/tap` before installing a selection that contains `sdkman-cli`.
+The extended package installer must suppress upgrades of installed packages. It must tap and trust `sdkman/tap` before installing a selection that contains `sdkman-cli`. It must tap `rtk-ai/tap` before installing a selection that contains `rtk-ai/tap/rtk`.
 
 ### Install sdkman-cli through Homebrew
 
 - **GIVEN** the user confirms a selection containing `sdkman-cli` and any applicable native dependency
 - **WHEN** the extended Homebrew package procedure runs
 - **THEN** it taps and trusts `sdkman/tap` before installing the selected packages with upgrades suppressed
+
+### Install rtk through Homebrew
+
+- **GIVEN** the user confirms a selection containing `rtk-ai/tap/rtk`
+- **WHEN** the extended Homebrew package procedure runs
+- **THEN** it taps `rtk-ai/tap` before installing the selected packages with upgrades suppressed
 
 ## Extended Homebrew package post-install actions
 

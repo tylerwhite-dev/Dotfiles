@@ -59,6 +59,11 @@ executor_brew_installed installed formula tmux zellij fzf
 [[ "${installed[*]}" == 'tmux fzf' ]]
 [[ "$(cat "$BREW_FIXTURE_CALLS")" == 'list --formula' ]]
 
+# Tapped formulae are listed by short name but selected by full tap/name.
+printf '%s\n' rtk > "$BREW_FIXTURE_OUTPUT"
+executor_brew_installed installed formula rtk-ai/tap/rtk missing
+[[ "${installed[*]}" == 'rtk-ai/tap/rtk' ]]
+
 printf '%s\n' firefox obsidian > "$BREW_FIXTURE_OUTPUT"
 executor_brew_installed installed cask steam firefox
 [[ "${installed[*]}" == firefox ]]
@@ -80,6 +85,15 @@ executor_brew_installed installed all firefox missing
   workflow_installed_packages installed homebrew_extended \
     opencode codex claude-code antigravity-cli openclaw missing tmux
   [[ "${installed[*]}" == 'opencode codex claude-code antigravity-cli openclaw tmux' ]]
+
+  _executor_brew_list() {
+    case "$1" in
+      formula) printf '%s\n' rtk ;;
+      *) return 0 ;;
+    esac
+  }
+  workflow_installed_packages installed homebrew_extended rtk-ai/tap/rtk
+  [[ "${installed[*]}" == 'rtk-ai/tap/rtk' ]]
 
   _executor_brew_list() {
     if [[ "$1" == formula ]]; then printf '%s\n' tmux; else return 7; fi
@@ -155,6 +169,15 @@ action_install_homebrew_fonts macos '' >/dev/null
   workflow_select_packages homebrew_extended
   action_install_homebrew_extended macos ''
   [[ -z "$calls" ]]
+)
+
+# Tapped packages add the tap before installation.
+(
+  calls=''
+  executor_brew() { calls+="brew:$*|"; return 0; }
+  workflow_select_packages homebrew_extended rtk-ai/tap/rtk
+  action_install_homebrew_extended macos ''
+  [[ "$calls" == 'brew:tap rtk-ai/tap|brew:install rtk-ai/tap/rtk|' ]]
 )
 
 # Homebrew preparation never installs formulae; the menu owns all formula choices.

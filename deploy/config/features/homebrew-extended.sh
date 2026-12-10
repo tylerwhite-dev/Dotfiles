@@ -11,7 +11,8 @@ package_group brew util_tools \
   yazi superfile zip stow \
   nvtop btop macmon \
   dust duf fd ripgrep \
-  typtea typioca
+  typtea typioca \
+  rtk-ai/tap/rtk
 
 package_group brew dev_tooling \
   fresh-editor neovim lazydocker \
@@ -36,6 +37,7 @@ package_category brew harness "CLI Harness" cli_harness
 package_alias brew hf "hugging face"
 package_alias brew zsh-autosuggestions "zsh suggestions"
 package_alias brew zsh-syntax-highlighting "zsh syntax"
+package_alias brew rtk-ai/tap/rtk "rtk"
 
 # Supplies defaults when the earlier Zsh procedure was selected.
 homebrew_extended_package_defaults() {
@@ -73,6 +75,9 @@ action_install_homebrew_extended() {
   if [[ " ${selected[*]} " == *" sdkman-cli "* ]]; then
     executor_brew tap sdkman/tap || return
     executor_brew trust --tap sdkman/tap || return
+  fi
+  if [[ " ${selected[*]} " == *" rtk-ai/tap/rtk "* ]]; then
+    executor_brew tap rtk-ai/tap || return
   fi
 
   HOMEBREW_NO_INSTALL_UPGRADE=1 \
