@@ -4,10 +4,10 @@
     "git:github.com/vampaz/pi-custom-provider-lmstudio",
     "npm:pi-web-access",
     "npm:pi-permission-modes",
-    "npm:pi-subagents",
     "npm:pi-rewind",
     "npm:pi-question-tool",
     "npm:@capdiem/pi-todo",
-    "npm:pi-lsp"
+    "npm:pi-lsp",
+    "npm:pi-rtk-optimizer"
   ]
 }
