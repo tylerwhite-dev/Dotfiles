@@ -6,7 +6,8 @@
 
 # Agent stuff
 /.agents/*
-!/.agents/personal
+!/.agents/personal-skills
+!/.agents/personal-prompts
 
 # Device-specific monitor settings
 /configs/.config/niri/monitors.kdl
