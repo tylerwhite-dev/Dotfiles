@@ -5,49 +5,30 @@
     {
       "Packages": [
         {
+          "PackageIdentifier": "Google.Chrome"
+        },
+        {
           "PackageIdentifier": "7zip.7zip"
+        },
+        {
+          "PackageIdentifier": "TheDocumentFoundation.LibreOffice"
+        },
+        {
+          "PackageIdentifier": "qBittorrent.qBittorrent"
+        },
+        {
+          "PackageIdentifier": "Valve.Steam"
+        },
+        {
+          "PackageIdentifier": "PeterPawlowski.foobar2000",
+          "Scope": "user"
         },
         {
           "PackageIdentifier": "VideoLAN.VLC",
           "Scope": "user"
         },
         {
-          "PackageIdentifier": "TheDocumentFoundation.LibreOffice"
-        },
-        {
-          "PackageIdentifier": "Oracle.VirtualBox"
-        },
-        {
-          "PackageIdentifier": "Mozilla.Firefox",
-          "Scope": "user"
-        },
-        {
-          "PackageIdentifier": "Google.Chrome"
-        },
-        {
-          "PackageIdentifier": "IDRIX.VeraCrypt"
-        },
-        {
-          "PackageIdentifier": "qBittorrent.qBittorrent"
-        },
-        {
-          "PackageIdentifier": "Microsoft.PowerShell",
-          "Scope": "user"
-        },
-        {
           "PackageIdentifier": "Bitwarden.Bitwarden",
-          "Scope": "user"
-        },
-        {
-          "PackageIdentifier": "Rufus.Rufus",
-          "Scope": "user"
-        },
-        {
-          "PackageIdentifier": "Balena.Etcher",
-          "Scope": "user"
-        },
-        {
-          "PackageIdentifier": "Obsidian.Obsidian",
           "Scope": "user"
         },
         {
@@ -59,14 +40,7 @@
           "Scope": "user"
         },
         {
-          "PackageIdentifier": "Microsoft.WindowsTerminal",
-          "Scope": "user"
-        },
-        {
-          "PackageIdentifier": "Valve.Steam"
-        },
-        {
-          "PackageIdentifier": "PeterPawlowski.foobar2000",
+          "PackageIdentifier": "JGraph.Draw",
           "Scope": "user"
         }
       ],

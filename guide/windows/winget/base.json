@@ -1,0 +1,36 @@
+{
+  "$schema": "https://aka.ms/winget-packages.schema.2.0.json",
+  "CreationDate": "2026-01-01T00:00:00.000-00:00",
+  "Sources": [
+    {
+      "Packages": [
+        {
+          "PackageIdentifier": "Mozilla.Firefox",
+          "Scope": "user"
+        },
+        {
+          "PackageIdentifier": "ZedIndustries.Zed",
+          "Scope": "user"
+        },
+        {
+          "PackageIdentifier": "Obsidian.Obsidian",
+          "Scope": "user"
+        },
+        {
+          "PackageIdentifier": "Microsoft.PowerShell",
+          "Scope": "user"
+        },
+        {
+          "PackageIdentifier": "Microsoft.WindowsTerminal",
+          "Scope": "user"
+        }
+      ],
+      "SourceDetails": {
+        "Argument": "https://cdn.winget.microsoft.com/cache",
+        "Identifier": "Microsoft.Winget.Source_8wekyb3d8bbwe",
+        "Name": "winget",
+        "Type": "Microsoft.PreIndexed.Package"
+      }
+    }
+  ]
+}
