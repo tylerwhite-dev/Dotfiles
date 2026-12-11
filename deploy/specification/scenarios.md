@@ -12,7 +12,7 @@ define the current package catalog.
 | macOS | `--mac` | Homebrew fonts, formulae and casks |
 
 Without a flag, setup asks for procedures individually. `--add-optionals` (`-a`)
-selects optional packages independently. `--stow` immediately applies dotfiles
+selects optional packages independently. `--stow` (`-s`) immediately applies dotfiles
 without a questionnaire or a Stow availability check. See [CLI and compatibility](cli.md),
 [procedure and package selection](selection.md),
 and [preset membership](../config/scenarios.sh). Availability and execution
@@ -21,7 +21,7 @@ feature declarations.
 
 ## Workflow
 
-The following workflow applies to interactive modes. `--stow` bypasses it and
+The following workflow applies to interactive modes. `--stow` (`-s`) bypasses it and
 runs the dotfiles action directly.
 
 1. Startup checks the shell, terminal, catalog, host and mode: [CLI specification](cli.md).

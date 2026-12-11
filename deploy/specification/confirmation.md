@@ -4,7 +4,7 @@ Define what setup may do before installation and how review, dependency prompts,
 
 ## Review before changes
 
-Setup must collect choices and probe installed packages before making installation changes. It must then display the procedure selections and the counts of packages to install, and offer Start, Restart and Exit. Optional-package mode must finish successfully without review when there are no new packages to install.
+Interactive setup must collect choices and probe installed packages before making installation changes. It must then display the procedure selections and the counts of packages to install, and offer Start, Restart and Exit. Optional-package mode must finish successfully without review when there are no new packages to install. Direct Stow mode (`-s` or `--stow`) bypasses the questionnaire and review as specified in [CLI](cli.md).
 
 ### Exit from review
 

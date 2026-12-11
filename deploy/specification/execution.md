@@ -4,7 +4,7 @@ Define the order and effects of confirmed deployment work, including privilege c
 
 ## Root and privilege checks
 
-Interactive setup must reject execution as root. Direct `--stow` mode must run as the invoking user without a root check. Optional-package mode must reject root before collecting answers. Standard and preset modes must reject root before installation. For a selected procedure that needs elevated privileges, setup must prepare sudo before running the procedure.
+Interactive setup must reject execution as root. Direct `--stow` (`-s`) mode must run as the invoking user without a root check. Optional-package mode must reject root before collecting answers. Standard and preset modes must reject root before installation. For a selected procedure that needs elevated privileges, setup must prepare sudo before running the procedure.
 
 ### Start a preset as root
 
@@ -144,7 +144,7 @@ After setup approval and successful Flatpak preparation, setup must install each
 
 ## Dotfiles deployment
 
-The dotfiles action must require `configs/.stow-local-ignore`. In interactive setup, it must resolve GNU Stow from PATH or the configured Homebrew directory before execution. In `--stow` mode, it must invoke `stow` through PATH without checking availability first. Both modes must apply the `configs` package from the repository root first, then the platform-specific Zsh package from `configs/` to the current user's home directory. The common package must mirror home-directory paths, include `.common.zshrc` and wallpapers under `Pictures/`, and exclude the nested Zsh packages through its local ignore rules. Each Stow invocation must use `--no-folding`, `--override='.*'` and `--adopt`; the latter handles conflicting regular files. Setup must not automatically restore adopted repository files or migrate links created before the move to `configs/`.
+The dotfiles action must require `configs/.stow-local-ignore`. In interactive setup, it must resolve GNU Stow from PATH or the configured Homebrew directory before execution. In direct mode (`-s` or `--stow`), it must invoke `stow` through PATH without checking availability first. Both modes must apply the `configs` package from the repository root first, then the platform-specific Zsh package from `configs/` to the current user's home directory. The common package must mirror home-directory paths, include `.common.zshrc` and wallpapers under `Pictures/`, and exclude the nested Zsh packages through its local ignore rules. Each Stow invocation must use `--no-folding`, `--override='.*'` and `--adopt`; the latter handles conflicting regular files. Setup must not automatically restore adopted repository files or migrate links created before the move to `configs/`.
 
 ### Apply dotfiles on macOS
 
@@ -155,7 +155,7 @@ The dotfiles action must require `configs/.stow-local-ignore`. In interactive se
 ### Apply dotfiles directly on Linux
 
 - **GIVEN** the repository marker exists and `stow` is available in PATH
-- **WHEN** the user invokes setup with `--stow` on Linux
+- **WHEN** the user invokes setup with `-s` or `--stow` on Linux
 - **THEN** setup applies the `configs` package and `zsh_linux` to the user's home directory in that order
 - **AND** it uses `--no-folding`, `--override` and `--adopt` for each invocation
 - **AND** a failed invocation stops the remaining Stow commands and returns its status

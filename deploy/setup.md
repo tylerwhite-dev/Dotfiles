@@ -26,9 +26,9 @@ bash dotfiles-deploy.sh --server
 bash dotfiles-deploy.sh --desktop
 bash dotfiles-deploy.sh --wsl
 bash dotfiles-deploy.sh --mac
-bash dotfiles-deploy.sh --stow
-bash dotfiles-deploy.sh --add-optionals  # short form: -a
-bash dotfiles-deploy.sh --help          # short form: -h
+bash dotfiles-deploy.sh --stow              # short form: -s
+bash dotfiles-deploy.sh --add-optionals     # short form: -a
+bash dotfiles-deploy.sh --help              # short form: -h
 ```
 
 `--stow` immediately applies dotfiles without a questionnaire or checking whether
@@ -115,13 +115,13 @@ The interactive UI checks run in a real terminal (TTY). Each case renders the
 component and lets you rate it: `[y] pass  [n] fail  [s] skip  [q] quit`.
 
 ```bash
-bash deploy/tests/manual/static_ui.sh     # static elements: rendered output, no interaction
-bash deploy/tests/manual/static_ui.sh ui_stage   # run one component
-bash deploy/tests/manual/static_ui.sh --list     # list available components
+bash deploy/tests/manual/static_ui.sh               # static elements
+bash deploy/tests/manual/static_ui.sh ui_stage      # run one component
+bash deploy/tests/manual/static_ui.sh --list        # list available components
 
-bash deploy/tests/manual/dynamic_ui.sh    # dynamic elements: interactive controls
-bash deploy/tests/manual/dynamic_ui.sh ui_select   # run one component
-bash deploy/tests/manual/dynamic_ui.sh --list     # list available components
+bash deploy/tests/manual/dynamic_ui.sh              # interactive controls
+bash deploy/tests/manual/dynamic_ui.sh ui_select    # run one component
+bash deploy/tests/manual/dynamic_ui.sh --list       # list available components
 ```
 
 Static tests cover the stages, summary rows, and timeline rows. Dynamic tests

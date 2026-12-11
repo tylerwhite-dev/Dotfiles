@@ -4,7 +4,7 @@ Define how `dotfiles-deploy.sh` accepts arguments, identifies the host and rejec
 
 ## Entry point and arguments
 
-The script must run with Bash 5 or newer and locate its deployment files relative to the script. It must accept zero arguments or one supported flag. With no flag it must use the standard questionnaire. Supported flags are `--server`, `--desktop`, `--wsl`, `--mac`, `--stow`, `--add-optionals` (alias `-a`) and `--help` (alias `-h`).
+The script must run with Bash 5 or newer and locate its deployment files relative to the script. It must accept zero arguments or one supported flag. With no flag it must use the standard questionnaire. Supported flags are `--server`, `--desktop`, `--wsl`, `--mac`, `--stow` (alias `-s`), `--add-optionals` (alias `-a`) and `--help` (alias `-h`).
 
 ### Run from a different working directory
 
@@ -14,7 +14,7 @@ The script must run with Bash 5 or newer and locate its deployment files relativ
 
 ### Reject incorrect arguments
 
-- **WHEN** the script receives an unrecognized flag or more than one argument, including a pair containing help
+- **WHEN** the script receives an unrecognized flag or more than one argument, including repeated flags, aliases of the same flag, or a pair containing help
 - **THEN** it reports the argument error, exits with status 2 and opens no questionnaire
 
 ### Display help without a terminal
@@ -30,23 +30,28 @@ The script must run with Bash 5 or newer and locate its deployment files relativ
 
 ## Direct Stow mode
 
-With `--stow`, the script must immediately apply repository dotfiles and platform-specific packages on Linux or macOS, without a questionnaire, terminal or catalog validation, distribution detection, or a Stow availability check. It must propagate a failed Stow command's status. The dotfiles action's repository marker check and `--adopt` behavior still apply. Other operating systems must be rejected with status 1.
+With `-s` or `--stow`, the script must immediately apply repository dotfiles and platform-specific packages on Linux or macOS, without a questionnaire, terminal or catalog validation, distribution detection, or a Stow availability check. Both forms must have identical behavior and exit status. It must propagate a failed Stow command's status. The dotfiles action's repository marker check and `--adopt` behavior still apply. Other operating systems must be rejected with status 1.
 
 ### Apply dotfiles without interactive setup
 
 - **GIVEN** Bash 5 or newer on Linux or macOS and the repository marker exists
-- **WHEN** the user invokes setup with `--stow`, including with redirected input or output
+- **WHEN** the user invokes setup with either `-s` or `--stow`, including with redirected input or output
 - **THEN** setup applies the dotfiles without questions, confirmation, dependency installation or other procedures
 - **AND** it does so regardless of whether the dotfiles procedure is enabled in the procedure queue
 
 ### Run without Stow available
 
-- **WHEN** `--stow` is invoked and Stow cannot be found in PATH
+- **WHEN** `-s` or `--stow` is invoked and Stow cannot be found in PATH
 - **THEN** the script attempts the Stow command and exits with its failure status
+
+### Reject combined Stow aliases
+
+- **WHEN** the user invokes setup with both `-s` and `--stow` in either order
+- **THEN** the script reports that only one flag is allowed and exits with status 2 before applying dotfiles
 
 ## Startup checks
 
-Except in `--stow` mode, before opening the questionnaire, the script must require terminal input and output, validate the procedure catalog and identify macOS or an Arch, Debian, Ubuntu or Fedora family Linux system. On Linux it must detect the family using the identifiers in `/etc/os-release`. Unsupported systems and failed startup checks must terminate with status 1.
+Except in direct Stow mode (`-s` or `--stow`), before opening the questionnaire, the script must require terminal input and output, validate the procedure catalog and identify macOS or an Arch, Debian, Ubuntu or Fedora family Linux system. On Linux it must detect the family using the identifiers in `/etc/os-release`. Unsupported systems and failed startup checks must terminate with status 1.
 
 ### Redirected output
 

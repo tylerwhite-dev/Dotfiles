@@ -27,23 +27,17 @@ Run from the repository root
 bash dotfiles-deploy.sh
 ```
 
-use with presets
+Pass at most one flag per run:
 
-```bash
-bash dotfiles-deploy.sh --server
-bash dotfiles-deploy.sh --desktop
-bash dotfiles-deploy.sh --wsl
-bash dotfiles-deploy.sh --mac
-```
-
-### Presets
-
-| Flag | Mandatory procedures | Optional package lists |
-| --- | --- | --- |
-| `--server` | Native packages, Zsh as default shell, Homebrew, core CLI tools, dotfiles | Extended Homebrew |
-| `--desktop` | Native packages, yay on Arch, Zsh as default shell, Homebrew, core CLI tools, dotfiles | Native desktop packages, Nerd Fonts, extended Homebrew, Flatpak apps |
-| `--wsl` | Native packages, yay on Arch, Zsh as default shell, Homebrew, core CLI tools, dotfiles | Extended Homebrew |
-| `--mac` | Apple Command Line Tools, Finder preferences, Spaces order, Homebrew, core CLI tools, dotfiles | Nerd Fonts, extended Homebrew, Homebrew casks |
+| Flag | Description | Mandatory procedures | Optional package lists |
+| --- | --- | --- | --- |
+| `--server` | Select the Linux server preset. | Native packages, Zsh as default shell, Homebrew, core CLI tools, dotfiles | Extended Homebrew |
+| `--desktop` | Select the Linux desktop preset. | Native packages, yay on Arch, Zsh as default shell, Homebrew, core CLI tools, dotfiles | Native desktop packages, Nerd Fonts, extended Homebrew, Flatpak apps |
+| `--wsl` | Select the WSL preset. | Native packages, yay on Arch, Zsh as default shell, Homebrew, core CLI tools, dotfiles | Extended Homebrew |
+| `--mac` | Select the macOS preset. | Apple Command Line Tools, Finder preferences, Spaces order, Homebrew, core CLI tools, dotfiles | Nerd Fonts, extended Homebrew, Homebrew casks |
+| `-s`, `--stow` | Apply dotfiles immediately with Stow, without the questionnaire. | — | — |
+| `-a`, `--add-optionals` | Select optional packages for the current environment. | — | Depends on the environment |
+| `-h`, `--help` | Show usage and available flags. | — | — |
 
 `--server` and `--desktop` require Linux outside WSL, `--wsl` requires WSL,
 and `--mac` requires macOS. A mismatched preset exits with an error. Distribution

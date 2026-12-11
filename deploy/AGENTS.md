@@ -66,7 +66,7 @@ file excludes those nested packages. Every invocation uses `--no-folding`,
 | `logic/load.sh` | Loads interfaces, implementations, declarations, actions, and the application in dependency order. |
 | `logic/catalog.sh` | Stores and validates procedure and package declarations. |
 | `logic/messages.sh` | Message-template registry and formatter. |
-| `logic/flags.sh` | CLI parsing for scenario flags, `--stow`, `-a`/`--add-optionals`, and `-h`/`--help`. |
+| `logic/flags.sh` | CLI parsing for scenario flags, `-s`/`--stow`, `-a`/`--add-optionals`, and `-h`/`--help`. |
 | `logic/environment.sh` | Linux and macOS system detection. |
 | `logic/workflow.sh` | In-memory yes/no selections and dependency filtering. |
 | `logic/questionnaire.sh` | Business flow for questions, summary, and final action choice. |

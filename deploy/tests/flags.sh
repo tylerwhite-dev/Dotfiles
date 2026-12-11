@@ -23,6 +23,7 @@ check_parse() {
 SETUP_MODE=server
 check_parse 0 parsed:standard
 for mode in server desktop wsl mac; do check_parse 0 "parsed:$mode" "--$mode"; done
+for flag in -s --stow; do check_parse 0 parsed:stow "$flag"; done
 for flag in -a --add-optionals; do check_parse 0 parsed:optionals "$flag"; done
 for flag in -h --help; do
   check_parse 0 "Usage: ${SETUP_REPOSITORY_ROOT}/dotfiles-deploy.sh [flag]" "$flag"
@@ -30,7 +31,7 @@ done
 for flag in -y --yolo --unknown -ya -- ''; do check_parse 2 'Unknown flag:' "$flag"; done
 
 # Every pair is invalid, even aliases, repetitions and help in either position.
-flags=(--server --desktop --wsl --mac -a --add-optionals -h --help --unknown)
+flags=(--server --desktop --wsl --mac -s --stow -a --add-optionals -h --help --unknown)
 for first in "${flags[@]}"; do
   for second in "${flags[@]}"; do
     check_parse 2 'Only one flag is allowed per run.' "$first" "$second"
