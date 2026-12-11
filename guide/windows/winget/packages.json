@@ -8,13 +8,18 @@
           "PackageIdentifier": "7zip.7zip"
         },
         {
-          "PackageIdentifier": "VideoLAN.VLC"
+          "PackageIdentifier": "VideoLAN.VLC",
+          "Scope": "user"
         },
         {
           "PackageIdentifier": "TheDocumentFoundation.LibreOffice"
         },
         {
           "PackageIdentifier": "Oracle.VirtualBox"
+        },
+        {
+          "PackageIdentifier": "Mozilla.Firefox",
+          "Scope": "user"
         },
         {
           "PackageIdentifier": "Google.Chrome"
@@ -26,34 +31,43 @@
           "PackageIdentifier": "qBittorrent.qBittorrent"
         },
         {
-          "PackageIdentifier": "Microsoft.PowerShell"
+          "PackageIdentifier": "Microsoft.PowerShell",
+          "Scope": "user"
         },
         {
-          "PackageIdentifier": "Bitwarden.Bitwarden"
+          "PackageIdentifier": "Bitwarden.Bitwarden",
+          "Scope": "user"
         },
         {
-          "PackageIdentifier": "Rufus.Rufus"
+          "PackageIdentifier": "Rufus.Rufus",
+          "Scope": "user"
         },
         {
-          "PackageIdentifier": "Balena.Etcher"
+          "PackageIdentifier": "Balena.Etcher",
+          "Scope": "user"
         },
         {
-          "PackageIdentifier": "Obsidian.Obsidian"
+          "PackageIdentifier": "Obsidian.Obsidian",
+          "Scope": "user"
         },
         {
-          "PackageIdentifier": "ElementLabs.LMStudio"
+          "PackageIdentifier": "ElementLabs.LMStudio",
+          "Scope": "user"
         },
         {
-          "PackageIdentifier": "Telegram.TelegramDesktop"
+          "PackageIdentifier": "Telegram.TelegramDesktop",
+          "Scope": "user"
         },
         {
-          "PackageIdentifier": "Microsoft.WindowsTerminal"
+          "PackageIdentifier": "Microsoft.WindowsTerminal",
+          "Scope": "user"
         },
         {
           "PackageIdentifier": "Valve.Steam"
         },
         {
-          "PackageIdentifier": "PeterPawlowski.foobar2000"
+          "PackageIdentifier": "PeterPawlowski.foobar2000",
+          "Scope": "user"
         }
       ],
       "SourceDetails": {

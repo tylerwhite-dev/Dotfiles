@@ -8,13 +8,12 @@
           "PackageIdentifier": "Microsoft.WSL"
         },
         {
-          "PackageIdentifier": "Microsoft.VisualStudioCode"
+          "PackageIdentifier": "Microsoft.VisualStudioCode",
+          "Scope": "user"
         },
         {
-          "PackageIdentifier": "ZedIndustries.Zed"
-        },
-        {
-          "PackageIdentifier": "Mozilla.Firefox"
+          "PackageIdentifier": "ZedIndustries.Zed",
+          "Scope": "user"
         },
         {
           "PackageIdentifier": "Git.Git"
@@ -29,16 +28,19 @@
           "PackageIdentifier": "AmneziaVPN.AmneziaVPN"
         },
         {
-          "PackageIdentifier": "JGraph.Draw"
+          "PackageIdentifier": "JGraph.Draw",
+          "Scope": "user"
         },
         {
           "PackageIdentifier": "WiresharkFoundation.Wireshark"
         },
         {
-          "PackageIdentifier": "Anomaly.OpenCode"
+          "PackageIdentifier": "Anomaly.OpenCode",
+          "Scope": "user"
         },
         {
-          "PackageIdentifier": "Starship.Starship"
+          "PackageIdentifier": "Starship.Starship",
+          "Scope": "user"
         }
       ],
       "SourceDetails": {

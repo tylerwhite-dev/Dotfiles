@@ -8,13 +8,15 @@
           "PackageIdentifier": "WinDirStat.WinDirStat"
         },
         {
-          "PackageIdentifier": "CPUID.HWMonitor"
+          "PackageIdentifier": "REALiX.HWiNFO"
         },
         {
-          "PackageIdentifier": "FinalWire.AIDA64.Extreme"
+          "PackageIdentifier": "FinalWire.AIDA64.Extreme",
+          "Scope": "user"
         },
         {
-          "PackageIdentifier": "Geeks3D.FurMark.2"
+          "PackageIdentifier": "Geeks3D.FurMark.2",
+          "Scope": "user"
         },
         {
           "PackageIdentifier": "TechPowerUp.GPU-Z"
