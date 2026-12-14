@@ -3,12 +3,16 @@
   // "window.zoomLevel": 0.3,
   "window.menuBarVisibility": "toggle",
   "window.controlsStyle": "custom",
+  "chat.titleBar.signIn.enabled": false,
+  "scm.graph.pageSize": 75,
   "workbench.startupEditor": "none",
   "workbench.editor.enablePreview": true,
   "workbench.tree.indent": 12,
   "workbench.browser.showInTitleBar": false,
-  "chat.titleBar.signIn.enabled": false,
-  "scm.graph.pageSize": 75,
+  "workbench.editorAssociations": {
+    "*.copilotmd": "vscode.markdown.preview.editor",
+    "*.md": "vscode.markdown.preview.editor"
+  },
   // BEHAVIOR
   "telemetry.telemetryLevel": "off",
   "editor.formatOnSave": true,
