@@ -1,52 +1,62 @@
 ---
 name: commit-changes
-description: Suggest commit subjects or prepare user-approved commits in a Git repository. Use when explicitly requested for commit work.
+description: Suggest commit messages or prepare and execute an approved Git commit plan. Use only when explicitly requested for commit work.
 ---
 
 # Git commit preparation
 
-Use only for explicitly requested commit work. Skill maintenance is not commit work.
+Skill maintenance is not commit work. Use the user's language for explanations and repository conventions for commit messages.
 
 ## Mode and scope
 
-- **Subjects only:** When explicitly asked only for suggestions, inspect the selected changes and return messages. No staging, commits, or approval.
-- **Commit existing changes:** A bare `$commit-changes` means prepare and execute an approval-gated commit plan for the established repository and scope. Do not stop at suggestions, edit code, or turn the inspection into a style audit.
-- **Edit and commit:** Make the requested edits, then follow the commit workflow and repository conventions.
+- **Suggestions only:** Inspect the selected changes and return messages. Do not stage or commit.
+- **Commit existing changes:** A bare `$commit-changes` means prepare a plan and execute it after approval. Do not edit application code.
+- **Edit and commit:** Make the requested edits, then follow this workflow.
 
-Commit preparation does not authorize builds, tests, deployment, refactoring, or unrelated edits. Include a task number only if supplied or required; never infer one from unrelated history. Ask only for required metadata or a material ambiguity that inspection cannot resolve.
+Commit work does not independently authorize builds, tests, installation, deployment, or unrelated edits. Ordinary hooks may run within project and session restrictions; disclose a known conflict before committing. Never bypass hooks without explicit authorization.
 
-## Inspect and draft
+## Inspect and plan
 
-Record HEAD, scope, and staged, unstaged, and untracked paths. Read full staged and unstaged diffs and relevant untracked contents for selected changes. For unrelated changes record paths and status; inspect contents only when they overlap or affect separation. Read neighboring code only to resolve uncertainty. Inspect nested repositories separately only when their contents or Git references are involved.
+1. Establish the repository, checkout, HEAD, and selected scope. Read status, complete staged and unstaged diffs, and relevant untracked files. Record unrelated changes; inspect their contents only when needed to separate them. Check nested repositories when their contents or references are involved. Stop on unresolved conflicts. Ask only about material ambiguity that inspection cannot resolve.
+2. Follow message conventions in this order: user instructions, repository rules, then recent relevant history. If none exists, use Conventional Commits. Do not invent task references. Keep subjects concise; add a body for a non-obvious reason or constraint. Validate with locally available commitlint when configured and allowed, without installing it.
+3. Group independently meaningful and revertible purposes, keeping supporting code and tests together. Honor explicit grouping. For partial-file commits, identify the included hunks and intermediate contents.
+4. Internally record enough of the reviewed content and index state to detect changes before execution, including modes, binary content, and submodule references where relevant.
+5. Show the repository and ordered commits, each with selected paths or hunks and its complete message in a separate fenced `text` block.
 
-Resolve message style in this order: user instructions, repository conventions including CONTRIBUTING and commitlint, then several recent relevant commit messages including bodies and footers. If path history is insufficient, use repository-wide history. Follow its language, terminology, type, scope, task references and body conventions; use the task language only if no preference exists.
+## Approve and wait
 
-If no format is established, use Conventional Commits; scopes are optional and supplied references may use `Refs: #123`. Do not invent references, require a type when the established format has none, or repeat the diff in a body.
+Existing explicit approval covers the plan when its contents, grouping, order, and full messages were already agreed. Otherwise request approval after showing the plan, using `request_user_input_async` when available and suitable, or chat. Accept unambiguous approval through either channel.
 
-Follow repository subject length rules; otherwise keep the subject specific and concise, without a trailing period unless the established style says otherwise. Add a body for a non-obvious reason, constraint, or migration. If commitlint is configured, locally installed, and allowed, validate the candidate without installing it.
+Until approval, leave the real index and history unchanged. Prompt delivery, `accepted: true`, preselection, and elapsed time are not consent. Use a supported waiting mechanism; if the turn must end, include the complete pending plan in the final response and resume after the reply. No answer leaves the plan pending; a clear refusal or stop cancels execution.
 
-Split independently meaningful and revertible purposes, keeping supporting code, resources and tests together. Honor explicit splits; do not split by incidental file or helper. Reuse inspected diffs and history unless a change, error, or discrepancy requires another read; always inspect the actual staged diff before committing.
+One approval covers the sequence. Changed contents, grouping, order, or message meaning require a revised plan and fresh approval. Meaning-preserving typo corrections and safe retries do not; disclose message corrections and honor requests for exact text.
 
-## Plan and messages
+## Execute and verify
 
-For commit creation, assign each commit its exact message and paths or hunks, including the order and intermediate contents if a file is split. Before approval record the checkout, base HEAD, index entries, and a snapshot of selected content, modes, additions and deletions, including binary files. If unrelated staged work cannot be preserved and excluded, stop and explain.
+Before each commit, check that the checkout, expected HEAD, index, and selected content still match the reviewed state, accounting for earlier verified commits.
 
-Show the complete ordered plan in a visible chat message before requesting approval: repository, exact paths and shared-file hunks, and complete messages. Put each message in its own fenced `text` block with actual line breaks; keep paths, numbering and status outside the block. The final response must also contain all messages: in subjects-only mode show the suggestions; if awaiting approval show the complete plan; after execution include each hash and full message, distinguishing created commits from remaining planned commits and reporting checks performed. Do not leave messages solely in tool output, approval prompts, or collapsed commentary.
+For the ordinary case without unrelated staged changes:
 
-## Approval and execution
+1. Stage only the approved paths or hunks. Do not stage a whole file containing excluded changes.
+2. Read the actual staged diff and verify that it contains exactly the approved changes, including relevant modes and non-text entries.
+3. Commit using `git commit -F` or separate `-m` arguments to preserve message newlines. Allow hooks to run.
+4. Verify the resulting parent, full message, and committed changes, plus any hook effects on the index and working tree, before proceeding.
 
-After displaying the plan, if the user explicitly requested text confirmation, ask in text. Otherwise call `request_user_input_async` once when available:
+### Unrelated staged changes or complex splits
 
-```json
-{"questions":[{"title":"Approve the displayed commit plan?","options":["Approve","Stop"]}]}
-```
+Use this branch only when the ordinary procedure cannot exclude and preserve other staged work. Keep temporary indexes and recovery material outside the working tree.
 
-Wait for the user's explicit `Approve` or explicit text approval when the user requested text confirmation; `accepted: true` only acknowledges the prompt. `Stop`, dismissal or a stop request cancels the attempt. If no answer arrives, leave index and history unchanged. In interactive Codex CLI use an available wait mechanism to keep the menu open. If text confirmation was not requested and the tool is unavailable or the menu cannot stay open, leave the plan unexecuted and explain.
+- Record original index entries by path, stage, mode, and object ID. Prepare exact intermediate content for shared files and expected commit trees for complex splits.
+- Use a temporary index initialized from the expected HEAD and containing only the approved commit content. Scope `GIT_INDEX_FILE` to the intended commands. Verify the temporary index before committing.
+- Before creating the commit, establish how to retain unrelated staged hunks while updating committed entries in the real index. If the composition cannot be verified, explain the specific conflict and stop.
+- After verifying the commit, recheck the real index and update only the approved affected entries to the expected state. Never replace it wholesale with the temporary index. Preserve excluded staged and working-tree changes.
 
-One approval covers the displayed ordered plan; process commits sequentially without further prompts while it remains valid. Changes to messages, order, scope, or selection require a newly displayed plan and fresh approval. Before staging each commit, verify checkout, expected HEAD, index and selected content against the approved snapshot. Compare index entries as records: a successful lookup with no untracked entry means absent; a command error does not. On mismatch stop, explain the difference and seek approval for an updated plan.
+## Errors and result
 
-Stage only approved paths or hunks. Before each commit compare the actual staged content, file modes, additions and deletions against the snapshot, and confirm unrelated staged entries remain preserved and excluded. Paths or diff-check alone are insufficient. Before committing, ensure the chosen commit method excludes unrelated staged entries; if this cannot be guaranteed, stop. Use `git commit -F` or separate `-m` arguments to preserve the full message and newlines. Allow hooks to run; do not use `--no-verify` without explicit authorization or `--amend` to recover from failure. Verify each commit's parent, full message and changes against its snapshot before proceeding. Finally verify status and preservation of unrelated work.
+On an error, unexpected change, or hook-modified content, pause writes and inspect HEAD, index, and selected content. A failed command may still have created a commit: verify it before retrying. Read errors are not evidence of absent entries.
 
-## Errors and stops
+Continue under existing approval only when the state is understood and the approved plan remains valid. Otherwise revise the plan and seek approval. Do not automatically fix hook failures, reset the index, or amend commits to recover. After a user stop, resume only on an explicit request.
 
-On a read-only check error, pause writes and diagnose. Continue under the existing approval only if a corrected check proves HEAD, index and remaining approved content still match; otherwise stop. On a confirmed mismatch, hook-modified files, failed commit or user stop, stop further writes. After staging or a commit attempt inspect HEAD and index; report verified commits, any mismatch, newly staged entries or other changes, and the remaining plan. Do not auto-fix hook failures in commit-existing-changes mode. A new run after a stop requires fresh approval.
+Finally verify status and preservation of unrelated work. Remove only this run's unnecessary scratch files; retain and identify material needed for recovery after a partial failure.
+
+For suggestions, return the messages. After execution, report verified hashes and subjects, checks performed, remaining planned commits, and unexpected or unverified state. Repeat full message bodies only on request.
