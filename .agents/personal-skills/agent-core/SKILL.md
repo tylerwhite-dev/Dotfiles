@@ -7,7 +7,7 @@ description: Personal agent behavior, communication, engineering, and safety rul
 
 ## Mandatory startup
 
-- Read this skill and the installed `agent-tools` and `agent-workflow` skills in full at the start of every new chat, before responding or taking task actions. Their descriptions alone are not sufficient.
+- Read this skill and the sibling [agent-tools](../agent-tools/SKILL.md) and [agent-workflow](../agent-workflow/SKILL.md) files in full at the start of every new chat, before responding or taking task actions. Their descriptions alone are not sufficient.
 - Apply these rules throughout the chat. If a required skill is unavailable, report it; do not claim to have read it.
 
 ## Engineering discipline
