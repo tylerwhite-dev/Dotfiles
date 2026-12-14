@@ -34,7 +34,10 @@ nonempty handler name unless it names an existing function.
 
 Native desktop checks its platform and mode in its feature file. The Homebrew
 extended handler checks the earlier `zsh_default` choice and uses its existing
-base packages in that handler. The questionnaire has no procedure-specific default rules.
+base packages in that handler; the minimal preset omits `fzf` and `eza` from
+those defaults, and the WSL, desktop and macOS presets add a larger CLI set.
+macOS has no Zsh defaults, so it receives only that set. The questionnaire has
+no procedure-specific default rules.
 Keep procedures whose choices affect defaults earlier in `procedure-order.sh`;
 the handler reads the selection already collected, without looking ahead.
 

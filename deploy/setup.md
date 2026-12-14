@@ -22,7 +22,7 @@ overview and links to behavioral specifications and current source declarations.
 Run without flags for the standard questionnaire, or use one of:
 
 ```bash
-bash dotfiles-deploy.sh --server
+bash dotfiles-deploy.sh --minimal
 bash dotfiles-deploy.sh --desktop
 bash dotfiles-deploy.sh --wsl
 bash dotfiles-deploy.sh --mac

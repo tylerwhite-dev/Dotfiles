@@ -152,7 +152,7 @@ done
   assert_events error.distribution_unsupported
 )
 # Scenario flags retain confirmation and require a matching environment.
-for mode in server desktop wsl mac; do
+for mode in minimal desktop wsl mac; do
   (
     events=() SETUP_MODE="$mode" answers=(start) answer_index=0
     test_platform=fedora test_wsl=0
@@ -177,12 +177,17 @@ for mode in server desktop wsl mac; do
 done
 
 (
+  events=() SETUP_MODE=minimal test_platform=fedora test_wsl=1 answers=(start) answer_index=0
+  run_app 0
+  assert_events 'status.distribution_detected collect status.settings_confirmed run elapsed'
+)
+(
   events=() SETUP_MODE=mac test_platform=fedora
   run_app 1
   assert_events error.scenario_mismatch
 )
 (
-  events=() SETUP_MODE=server test_platform=macos
+  events=() SETUP_MODE=minimal test_platform=macos
   run_app 1
   assert_events error.scenario_mismatch
 )

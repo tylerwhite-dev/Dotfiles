@@ -39,10 +39,13 @@ package_alias brew zsh-autosuggestions "zsh suggestions"
 package_alias brew zsh-syntax-highlighting "zsh syntax"
 package_alias brew rtk-ai/tap/rtk "rtk"
 
-# Supplies defaults when the earlier Zsh procedure was selected.
+# Supplies defaults when the earlier Zsh procedure was selected, plus the
+# larger CLI set for the WSL, desktop and macOS presets. The minimal preset
+# omits fzf and eza.
 homebrew_extended_package_defaults() {
   local -n __homebrew_defaults_result="$1"
   local zsh_selection
+  local mode="${3:-}"
   __homebrew_defaults_result=()
   workflow_selection zsh_selection zsh_default
   if [[ "$zsh_selection" == yes ]]; then
@@ -50,8 +53,18 @@ homebrew_extended_package_defaults() {
       starship
       zsh-autosuggestions zsh-syntax-highlighting
       pfetch-rs
-      herdr zoxide fzf eza
+      herdr zoxide
       stow
+    )
+    if [[ "$mode" != minimal ]]; then
+      __homebrew_defaults_result+=(fzf eza)
+    fi
+  fi
+  if [[ "$mode" == wsl || "$mode" == desktop || "$mode" == mac ]]; then
+    __homebrew_defaults_result+=(
+      lazygit superfile zip btop jq typioca
+      fresh-editor neovim
+      opencode pi-coding-agent
     )
   fi
 }

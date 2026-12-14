@@ -33,7 +33,7 @@ Named presets must filter the enabled, platform-supported queue to the procedure
 
 | Preset | Automatically selected | Package checklists in default queue order |
 | --- | --- | --- |
-| `--server` | Native packages, default Zsh shell, Homebrew, dotfiles, post-install | Extended Homebrew packages |
+| `--minimal` | Native packages, default Zsh shell, Homebrew, dotfiles, post-install | Extended Homebrew packages |
 | `--desktop` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles, post-install | Native desktop packages, Homebrew fonts, extended Homebrew packages, Flatpak apps |
 | `--wsl` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles, post-install | Extended Homebrew packages |
 | `--mac` | Command Line Tools, Finder, Spaces, Homebrew, dotfiles | Homebrew fonts, extended Homebrew packages, Homebrew casks |
@@ -57,7 +57,7 @@ Optional-package mode must offer only selectable procedures supported by the pla
 
 ## Initial package checks
 
-The script must initially check installed candidates and any applicable defaults. The native desktop checklist must add preset defaults only under `--desktop`. The extended Homebrew checklist must detect both installed formulae and casks and add the Zsh package defaults when the default Zsh shell procedure is selected.
+The script must initially check installed candidates and any applicable defaults. The native desktop checklist must add preset defaults only under `--desktop`. The extended Homebrew checklist must detect both installed formulae and casks and add the Zsh package defaults when the default Zsh shell procedure is selected. Those Zsh defaults omit `fzf` and `eza` under the minimal preset. Independently of the Zsh selection, the WSL, desktop and macOS presets add the larger CLI set.
 
 ### Show desktop defaults on a fresh host
 
@@ -70,7 +70,21 @@ The script must initially check installed candidates and any applicable defaults
 
 - **GIVEN** the default Zsh shell procedure is selected and no extended Homebrew candidates are installed
 - **WHEN** the extended Homebrew checklist opens
-- **THEN** it initially checks `starship`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `pfetch-rs`, `zoxide`, `tmux` and `stow`
+- **THEN** it initially checks `starship`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `pfetch-rs`, `herdr`, `zoxide`, `fzf`, `eza` and `stow`
+- **AND** the minimal preset omits `fzf` and `eza` from that list
+
+### Show WSL and desktop defaults in the extended Homebrew checklist
+
+- **GIVEN** the default Zsh shell procedure is selected, no extended Homebrew candidates are installed and the user runs `--wsl` or `--desktop`
+- **WHEN** the extended Homebrew checklist opens
+- **THEN** it additionally checks `lazygit`, `superfile`, `zip`, `btop`, `jq`, `typioca`, `fresh-editor`, `neovim`, `opencode` and `pi-coding-agent`
+
+### Show macOS defaults in the extended Homebrew checklist
+
+- **GIVEN** no extended Homebrew candidates are installed and the user runs `--mac`
+- **WHEN** the extended Homebrew checklist opens
+- **THEN** it initially checks `lazygit`, `superfile`, `zip`, `btop`, `jq`, `typioca`, `fresh-editor`, `neovim`, `opencode` and `pi-coding-agent`
+- **AND** it does not check the Zsh package defaults because the macOS preset omits that procedure
 
 ### Fail to read installed Homebrew casks
 

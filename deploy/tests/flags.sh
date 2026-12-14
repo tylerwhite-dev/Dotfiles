@@ -20,9 +20,9 @@ check_parse() {
 }
 
 # Existing environment values must not choose a mode or leak between parses.
-SETUP_MODE=server
+SETUP_MODE=minimal
 check_parse 0 parsed:standard
-for mode in server desktop wsl mac; do check_parse 0 "parsed:$mode" "--$mode"; done
+for mode in minimal desktop wsl mac; do check_parse 0 "parsed:$mode" "--$mode"; done
 for flag in -s --stow; do check_parse 0 parsed:stow "$flag"; done
 for flag in -a --add-optionals; do check_parse 0 parsed:optionals "$flag"; done
 for flag in -h --help; do
@@ -31,7 +31,7 @@ done
 for flag in -y --yolo --unknown -ya -- ''; do check_parse 2 'Unknown flag:' "$flag"; done
 
 # Every pair is invalid, even aliases, repetitions and help in either position.
-flags=(--server --desktop --wsl --mac -s --stow -a --add-optionals -h --help --unknown)
+flags=(--minimal --desktop --wsl --mac -s --stow -a --add-optionals -h --help --unknown)
 for first in "${flags[@]}"; do
   for second in "${flags[@]}"; do
     check_parse 2 'Only one flag is allowed per run.' "$first" "$second"
@@ -39,7 +39,7 @@ for first in "${flags[@]}"; do
 done
 check_parse 2 'Only one flag is allowed per run.' -y -a -h
 
-flags_parse --server
+flags_parse --minimal
 flags_parse --add-optionals
 [[ "$SETUP_MODE" == optionals ]]
 flags_parse

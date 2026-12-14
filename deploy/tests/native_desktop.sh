@@ -14,14 +14,14 @@ for index in "${!rows[@]}"; do
     headings+=("${rows[index]}")
   fi
 done
-[[ "${items[*]}" == "${packages[*]}" && "${#packages[@]}" == 24 ]]
+[[ "${items[*]}" == "${packages[*]}" && "${#packages[@]}" == 27 ]]
 [[ "${headings[*]}" == 'Applications Development System Dependencies' ]]
 declare -A seen=()
 for package in "${packages[@]}"; do
   [[ ! -v "seen[$package]" ]]
   seen["$package"]=1
 done
-[[ "${packages[*]}" == 'firefox alacritty ghostty veracrypt virtualbox gcolor3 zed qtcreator docker gparted timeshift virtualbox-host-dkms linux-headers dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-cursor' ]]
+[[ "${packages[*]}" == 'firefox alacritty ghostty veracrypt virtualbox gcolor3 gnome-calendar zed qtcreator docker gparted timeshift virtualbox-host-dkms linux-headers gnome-online-accounts-gtk gnome-keyring dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-cursor' ]]
 catalog_packages packages native_desktop debian native
 [[ "${packages[*]}" == 'firefox-esr alacritty build-essential qt6-base-dev qtcreator qt6-declarative-dev qml6-module-qtquick qml6-module-qtquick-controls gparted timeshift wl-clipboard wmctrl' ]]
 catalog_packages packages native_desktop fedora native
@@ -104,7 +104,7 @@ for SETUP_MODE in standard desktop optionals; do
     expected_presets=()
     if [[ -n "$probe_output" ]]; then expected_presets=(firefox ghostty); fi
     if [[ "$SETUP_MODE" == desktop ]]; then
-      for package in firefox alacritty zed dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g; do
+      for package in firefox alacritty zed gnome-calendar gnome-online-accounts-gtk gnome-keyring dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g; do
         if [[ " ${expected_presets[*]} " != *" $package "* ]]; then
           expected_presets+=("$package")
         fi
@@ -121,7 +121,7 @@ for SETUP_MODE in standard desktop optionals; do
 done
 
 # No preset mode other than desktop includes the new procedure.
-for SETUP_MODE in standard desktop optionals server wsl mac; do
+for SETUP_MODE in standard desktop optionals minimal wsl mac; do
   for platform in arch debian fedora macos; do
     workflow_available available "$platform"
     if [[ "$platform" != macos && "$SETUP_MODE" =~ ^(standard|desktop|optionals)$ ]]; then

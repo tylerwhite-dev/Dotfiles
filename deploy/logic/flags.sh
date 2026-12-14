@@ -10,7 +10,7 @@ flags_parse() {
   (($# == 0)) && return 0
 
   case "$1" in
-    --server) SETUP_MODE=server ;;
+    --minimal) SETUP_MODE=minimal ;;
     --desktop) SETUP_MODE=desktop ;;
     --wsl) SETUP_MODE=wsl ;;
     --mac) SETUP_MODE=mac ;;

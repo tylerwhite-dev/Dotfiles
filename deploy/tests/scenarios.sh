@@ -7,12 +7,12 @@ source "${script_root}/logic/load.sh"
 environment_is_wsl() { [[ "$test_wsl" == 1 ]]; }
 for platform in arch debian fedora macos; do
   for test_wsl in 0 1; do
-    for mode in server desktop wsl mac; do
+    for mode in minimal desktop wsl mac; do
       expected=1
       case "$mode:$platform:$test_wsl" in
         mac:macos:*) expected=0 ;;
         wsl:arch:1|wsl:debian:1|wsl:fedora:1) expected=0 ;;
-        server:arch:0|server:debian:0|server:fedora:0|desktop:arch:0|desktop:debian:0|desktop:fedora:0) expected=0 ;;
+        minimal:arch:0|minimal:debian:0|minimal:fedora:0|minimal:arch:1|minimal:debian:1|minimal:fedora:1|desktop:arch:0|desktop:debian:0|desktop:fedora:0) expected=0 ;;
       esac
       actual=0
       environment_scenario_matches "$mode" "$platform" || actual=$?
@@ -30,17 +30,31 @@ ui_multiselect_grouped() {
   asked+=("$2")
   if [[ "$2" == *extended* ]]; then
     if [[ "$SETUP_MODE" == mac ]]; then
-      [[ "${#initial[@]}" == 0 ]] || return 1
+      [[ "${#initial[@]}" == 10 ]] || return 1
+      for package in lazygit superfile zip btop jq typioca \
+        fresh-editor neovim opencode pi-coding-agent; do
+        [[ " ${initial[*]} " == *" $package "* ]] || return 1
+      done
     else
       for package in starship zoxide stow; do
         [[ " ${initial[*]} " == *" $package "* ]] || return 1
       done
-      [[ " ${initial[*]} " != *" eza "* ]] || return 1
+      if [[ "$SETUP_MODE" == minimal ]]; then
+        for package in fzf eza lazygit superfile zip btop jq typioca \
+          fresh-editor neovim opencode pi-coding-agent; do
+          [[ " ${initial[*]} " != *" $package "* ]] || return 1
+        done
+      else
+        for package in fzf eza lazygit superfile zip btop jq typioca \
+          fresh-editor neovim opencode pi-coding-agent; do
+          [[ " ${initial[*]} " == *" $package "* ]] || return 1
+        done
+      fi
     fi
   fi
   result=()
 }
-for SETUP_MODE in server desktop wsl mac; do
+for SETUP_MODE in minimal desktop wsl mac; do
   for platform in arch debian fedora macos; do
     [[ "$SETUP_MODE" != mac || "$platform" == macos ]] || continue
     [[ "$SETUP_MODE" == mac || "$platform" != macos ]] || continue
@@ -48,12 +62,12 @@ for SETUP_MODE in server desktop wsl mac; do
     questionnaire_collect "$platform" "$platform"
     workflow_selected selected "$platform"
     case "$SETUP_MODE" in
-      server) expected='native_packages zsh_default homebrew dotfiles post_install'; count=1 ;;
+      minimal) expected='native_packages zsh_default homebrew dotfiles post_install'; count=1 ;;
       desktop) expected='native_packages zsh_default homebrew dotfiles post_install'; count=3 ;;
       wsl) expected='native_packages zsh_default homebrew dotfiles post_install'; count=1 ;;
       mac) expected='macos_command_line_tools macos_finder macos_spaces homebrew dotfiles'; count=3 ;;
     esac
-    if [[ "$platform" == arch && "$SETUP_MODE" != server ]]; then
+    if [[ "$platform" == arch && "$SETUP_MODE" != minimal ]]; then
       expected="${expected/native_packages /native_packages yay }"
     fi
     if [[ "$SETUP_MODE" == desktop ]]; then
@@ -94,6 +108,7 @@ for procedure in native_desktop homebrew_fonts homebrew_extended flatpak_apps; d
 done
 
 # Base defaults depend on zsh selection; missing/no answers keep installed presets only.
+SETUP_MODE=standard
 for zsh_answer in yes no unset; do
   workflow_reset
   if [[ "$zsh_answer" != unset ]]; then
@@ -102,9 +117,9 @@ for zsh_answer in yes no unset; do
   workflow_installed_packages() { local -n result="$1"; result=(herdr starship); }
   ui_multiselect_grouped() {
     local -n result="$1" initial="$6"
-    local -a defaults=(starship zsh-autosuggestions zsh-syntax-highlighting pfetch-rs zoxide tmux stow)
+    local -a defaults=(starship zsh-autosuggestions zsh-syntax-highlighting pfetch-rs herdr zoxide fzf eza stow)
     if [[ "$zsh_answer" == yes ]]; then
-      [[ "${#initial[@]}" == $((${#defaults[@]} + 1)) ]] || return 1
+      [[ "${#initial[@]}" == "${#defaults[@]}" ]] || return 1
       for package in "${defaults[@]}"; do
         [[ " ${initial[*]} " == *" $package "* ]] || return 1
       done
@@ -116,10 +131,11 @@ for zsh_answer in yes no unset; do
   }
   _questionnaire_read_selectable_packages homebrew_extended fedora 1 1
   workflow_selected_packages packages homebrew_extended
-  [[ "${packages[*]}" == stow ]]
+  [[ "${packages[*]}" == 'stow tmux' ]]
 done
 
 # --add-optionals resets zsh selection and must not preselect the base set.
+SETUP_MODE=optionals
 workflow_installed_packages() { local -n result="$1"; result=(); }
 ui_multiselect_grouped() {
   local -n result="$1" initial="$6"

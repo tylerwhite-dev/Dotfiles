@@ -107,7 +107,7 @@ done
 flatpak_packages=()
 catalog_packages flatpak_packages flatpak_apps fedora flatpak
 mapfile -t catalog_flatpaks < <(printf '%s\n' "${flatpak_packages[@]}" | sort -u)
-[[ "${#flatpak_packages[@]}" == 33 ]]
+[[ "${#flatpak_packages[@]}" == 34 ]]
 [[ "${#catalog_flatpaks[@]}" == "${#flatpak_packages[@]}" ]]
 
 # Display aliases preserve IDs, source scoping, headings and fallback labels.
@@ -181,7 +181,7 @@ for ((index = 0; index < ${#cask_rows[@]}; index++)); do
   fi
 done
 [[ "${cask_items[*]}" == "${cask_flat[*]}" ]]
-[[ "${cask_categories[*]}" == 'Internet Work & Media create Dev tools System Games' ]]
+[[ "${cask_categories[*]}" == 'Internet Work & Media Create Dev tools System Games' ]]
 [[ " ${cask_flat[*]} " == *' firefox '* && " ${cask_flat[*]} " == *' steam '* ]]
 
 # The installed-package probe is registered per procedure.

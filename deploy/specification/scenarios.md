@@ -7,8 +7,8 @@ define the current package catalog.
 
 | Host | Available named presets | Optional packages |
 | --- | --- | --- |
-| Arch, Debian/Ubuntu, Fedora outside WSL | `--server`, `--desktop` | Native desktop, Homebrew fonts and formulae, Flatpak apps |
-| Supported Linux in WSL | `--wsl` | Native desktop, Homebrew fonts and formulae, Flatpak apps |
+| Arch, Debian/Ubuntu, Fedora outside WSL | `--minimal`, `--desktop` | Native desktop, Homebrew fonts and formulae, Flatpak apps |
+| Supported Linux in WSL | `--minimal`, `--wsl` | Native desktop, Homebrew fonts and formulae, Flatpak apps |
 | macOS | `--mac` | Homebrew fonts, formulae and casks |
 
 Without a flag, setup asks for procedures individually. `--add-optionals` (`-a`)

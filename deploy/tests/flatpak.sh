@@ -162,10 +162,10 @@ catalog_finish_handler finish_handler flatpak_apps
   if grep -Fq org.telegram.desktop "$menu_output"; then exit 1; fi
   chosen=()
   workflow_selected_packages chosen flatpak_apps
-  [[ "${chosen[*]}" == 'org.telegram.desktop org.qbittorrent.qBittorrent com.mattermost.Desktop org.mozilla.firefox com.discordapp.Discord com.google.Chrome' ]]
+  [[ "${chosen[*]}" == 'org.telegram.desktop org.qbittorrent.qBittorrent com.mattermost.Desktop org.mozilla.firefox com.discordapp.Discord com.google.Chrome org.gnome.Weather' ]]
   events=() failure=''
   action_install_flatpak_apps fedora ''
-  [[ "${events[*]}" == 'flatpak install -y --system flathub org.telegram.desktop flatpak install -y --system flathub org.qbittorrent.qBittorrent flatpak install -y --system flathub com.mattermost.Desktop flatpak install -y --system flathub org.mozilla.firefox flatpak install -y --system flathub com.discordapp.Discord flatpak install -y --system flathub com.google.Chrome' ]]
+  [[ "${events[*]}" == 'flatpak install -y --system flathub org.telegram.desktop flatpak install -y --system flathub org.qbittorrent.qBittorrent flatpak install -y --system flathub com.mattermost.Desktop flatpak install -y --system flathub org.mozilla.firefox flatpak install -y --system flathub com.discordapp.Discord flatpak install -y --system flathub com.google.Chrome flatpak install -y --system flathub org.gnome.Weather' ]]
 )
 
 printf 'Flatpak procedure validation passed.\n'
