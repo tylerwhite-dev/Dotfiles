@@ -3,7 +3,7 @@
 
   "update": "disable",
 
-  "model": "opencode/big-pickle",
+  "model": "opencode/deepseek-v4.1-flash-free",
 
   "compaction": { "auto": true },
 
