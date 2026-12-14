@@ -10,7 +10,7 @@ package_group brew util_tools \
   lazygit lazyjournal mailsy tio \
   yazi superfile zip stow \
   nvtop btop macmon \
-  dust duf fd ripgrep \
+  dust duf fd ripgrep jq \
   typtea typioca \
   rtk-ai/tap/rtk
 
