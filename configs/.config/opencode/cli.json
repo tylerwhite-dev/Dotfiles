@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": { "name": "cursor" },
+  "diffs": { "wrap": "word" },
+  "session": { "sidebar": "auto" },
+  "animations": true,
+
+  "keybinds": {
+    "prompt.queue": "shift+return,<leader>return",
+    "input.newline": "alt+return,ctrl+return,ctrl+j"
+  }
+}
