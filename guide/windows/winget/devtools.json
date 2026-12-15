@@ -8,6 +8,10 @@
           "PackageIdentifier": "Microsoft.WSL"
         },
         {
+          "PackageIdentifier": "Starship.Starship",
+          "Scope": "user"
+        },
+        {
           "PackageIdentifier": "Git.Git"
         },
         {
@@ -25,8 +29,11 @@
           "Scope": "user"
         },
         {
-          "PackageIdentifier": "Starship.Starship",
+          "PackageIdentifier": "astral-sh.uv",
           "Scope": "user"
+        },
+        {
+          "PackageIdentifier": "GoLang.Go"
         }
       ],
       "SourceDetails": {
