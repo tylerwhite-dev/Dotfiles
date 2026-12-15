@@ -39,7 +39,13 @@
         "type": "nm"
     },
     "ntp": true,
-    "packages": ["git, noctalia"],
+    "packages": [
+        "git",
+        "noctalia",
+        "xwayland-satellite",
+        "xdg-desktop-portal-gtk",
+        "nautilus"
+    ],
     "pacman_config": {
         "color": true,
         "parallel_downloads": 7
