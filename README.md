@@ -2,22 +2,13 @@
 
 ## Set up a Linux or macOS environment
 
-The setup script installs native and Homebrew packages, configures Zsh, and
-applies the repository configuration with GNU Stow. It supports Arch,
-Debian/Ubuntu, Fedora, macOS, and supported Linux distributions running in WSL.
+The setup script installs native and Homebrew packages, configures Zsh, and applies the repository configuration with GNU Stow. It supports Arch, Debian/Ubuntu, Fedora, macOS, and supported Linux distributions running in WSL.
 
 ### Configuration layout
 
-`configs/` contains the common files in their home-directory layout, such as
-`configs/.config/` for `~/.config/`, `configs/.pi/` for `~/.pi/`, and
-`configs/Pictures/` for `~/Pictures/`. The common Zsh file is
-`configs/.common.zshrc`. Stow applies `configs` first, then the platform-specific
-`zsh_linux` or `zsh_mac` package, which is excluded from the common package by
-`configs/.stow-local-ignore`.
+`configs/` contains the common files in their home-directory layout, such as `configs/.config/` for `~/.config/`, `configs/.pi/` for `~/.pi/`, and `configs/Pictures/` for `~/Pictures/`. The common Zsh file is `configs/.common.zshrc`. Stow applies `configs` first, then the platform-specific `zsh_linux` or `zsh_mac` package, which is excluded from the common package by `configs/.stow-local-ignore`.
 
-Deployment uses `--adopt` and may replace files in the checkout with existing
-regular files from the home directory. Links created before the move to
-`configs/` may need to be fixed manually.
+Deployment uses `--adopt` and may replace files in the checkout with existing regular files from the home directory. Links created before the move to `configs/` may need to be fixed manually.
 
 ### Setup
 
@@ -39,7 +30,4 @@ Pass at most one flag per run:
 | `-a`, `--add-optionals` | Select optional packages for the current environment. | — | Depends on the environment |
 | `-h`, `--help` | Show usage and available flags. | — | — |
 
-`--minimal` works on supported Linux hosts, including WSL; `--desktop` requires
-Linux outside WSL, `--wsl` requires WSL, and `--mac` requires macOS. A mismatched
-preset exits with an error. Distribution checks remain in effect; yay is installed
-only on Arch.
+`--minimal` works on supported Linux hosts, including WSL; `--desktop` requires Linux outside WSL, `--wsl` requires WSL, and `--mac` requires macOS. A mismatched preset exits with an error. Distribution checks remain in effect; yay is installed only on Arch.
