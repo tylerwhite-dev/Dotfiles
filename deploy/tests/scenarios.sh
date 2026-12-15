@@ -4,12 +4,46 @@ script_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 source "${script_root}/logic/load.sh"
 
 [[ "$(WSL_DISTRO_NAME=Debian environment_is_wsl; printf '%s' "$?")" == 0 ]]
+WSL_DISTRO_NAME='' WSL_INTEROP=/fixture/interop environment_is_wsl
+
+# Isolate OS probes from the host and verify the application's two outputs.
+(
+  sw_vers() {
+    case "$1" in
+      -productName) printf 'Fixture OS\n' ;;
+      -productVersion) printf '15.2\n' ;;
+      *) return 1 ;;
+    esac
+  }
+  OSTYPE=darwin24 environment_detect distribution_family distribution_name
+  [[ $distribution_family == macos && $distribution_name == 'Fixture OS 15.2' ]]
+  sw_vers() { return 1; }
+  if ! OSTYPE=darwin24 environment_detect distribution_family distribution_name; then exit 1; fi
+  [[ $distribution_family == macos && $distribution_name == macOS ]]
+
+  _environment_detect_linux() {
+    printf -v "$1" '%s' fedora
+    printf -v "$2" '%s' 'Fixture Linux'
+    return "$probe_status"
+  }
+  probe_status=0
+  OSTYPE=linux-gnu environment_detect distribution_family distribution_name
+  [[ $distribution_family == fedora && $distribution_name == 'Fixture Linux' ]]
+  probe_status=1
+  for system in linux-gnu unsupported; do
+    distribution_family=old distribution_name=unchanged
+    if OSTYPE="$system" environment_detect distribution_family distribution_name; then exit 1; fi
+    [[ $distribution_family == old && $distribution_name == unchanged ]]
+  done
+)
+
 environment_is_wsl() { [[ "$test_wsl" == 1 ]]; }
 for platform in arch debian fedora macos; do
   for test_wsl in 0 1; do
-    for mode in minimal desktop wsl mac; do
+    for mode in minimal desktop wsl mac standard optionals unknown; do
       expected=1
       case "$mode:$platform:$test_wsl" in
+        standard:*|optionals:*) expected=0 ;;
         mac:macos:*) expected=0 ;;
         wsl:arch:1|wsl:debian:1|wsl:fedora:1) expected=0 ;;
         minimal:arch:0|minimal:debian:0|minimal:fedora:0|minimal:arch:1|minimal:debian:1|minimal:fedora:1|desktop:arch:0|desktop:debian:0|desktop:fedora:0) expected=0 ;;
