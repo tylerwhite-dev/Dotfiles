@@ -36,6 +36,6 @@ ui_progress_bar() {
   local __ui_count=$(($1 * __ui_width / $2))
   printf -v __ui_done '%*s' "$__ui_count" ''
   printf -v __ui_left '%*s' "$((__ui_width - __ui_count))" ''
-  printf '[%s%s%s%s] %3d%%' "$ui_color_selected" "${__ui_done// /█}" \
+  printf '%s%s%s%s %3d%%' "$ui_color_selected" "${__ui_done// /█}" \
     "$ui_color_reset" "${__ui_left// /░}" "$(($1 * 100 / $2))"
 }

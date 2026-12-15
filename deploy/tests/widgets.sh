@@ -18,9 +18,9 @@ expect_status() {
 [[ "$(ui_stage Title Meta; printf .)" == $'\nTitle\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nMeta\n\n.' ]]
 [[ "$(ui_divider 3)" == '━━━' ]]
 [[ "$(ui_header Title; ui_description Meta)" == $'Title\nMeta' ]]
-[[ "$(ui_progress_bar 0 2 4)" == '[░░░░]   0%' ]]
-[[ "$(ui_progress_bar 1 2 4)" == '[██░░]  50%' ]]
-[[ "$(ui_progress_bar 2 2 4)" == '[████] 100%' ]]
+[[ "$(ui_progress_bar 0 2 4)" == '░░░░   0%' ]]
+[[ "$(ui_progress_bar 1 2 4)" == '██░░  50%' ]]
+[[ "$(ui_progress_bar 2 2 4)" == '████ 100%' ]]
 expect_status 2 ui_progress_bar 1 0
 expect_status 2 ui_progress_bar 4 3
 expect_status 2 ui_progress_bar 1 2 -1
@@ -50,8 +50,8 @@ for width in 0 01 -1 10000 '1+1' ''; do
   expect_status 2 ui_divider "$width"
   expect_status 2 ui_progress_bar 0 1 "$width"
 done
-[[ "$(ui_progress_bar 1 3 5; printf .)" == '[█░░░░]  33%.' ]]
-[[ "$(ui_progress_bar 0 1)" == '[░░░░░░░░░░░░░░░░░░░░]   0%' ]]
+[[ "$(ui_progress_bar 1 3 5; printf .)" == '█░░░░  33%.' ]]
+[[ "$(ui_progress_bar 0 1)" == '░░░░░░░░░░░░░░░░░░░░   0%' ]]
 expect_status 2 ui_progress_bar -1 10
 expect_status 2 ui_progress_bar 1 '2+2'
 
