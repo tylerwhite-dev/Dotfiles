@@ -174,3 +174,34 @@ _case() {
     esac
   done
 }
+
+# Only dispatch functions named in the suite's component list.
+_run_manual_suite() {
+  local mode="$1" suite="$2" component
+  shift 2
+  if [[ "$mode" == --list ]]; then
+    printf 'Available tests:\n'
+    printf '  %s\n' "$@"
+    return 0
+  fi
+  local -a selected=()
+  for component in "$@"; do
+    if [[ "$mode" == all || "$mode" == "$component" ]]; then
+      selected+=("$component")
+    fi
+  done
+  if ((${#selected[@]} == 0)); then
+    printf 'Unknown component: %s\nUsage: %s [all|component|--list]\n' "$mode" "$0" >&2
+    return 1
+  fi
+  if ! ui_is_interactive; then
+    printf 'ERROR: test requires an interactive terminal (stdin/stdout TTY).\n' >&2
+    return 1
+  fi
+  _test_msg "MANUAL UI TEST — $suite"
+  printf '  [y] pass  [n] fail  [s] skip  [q] quit\n'
+  for component in "${selected[@]}"; do
+    "run_$component"
+  done
+  _final_summary
+}

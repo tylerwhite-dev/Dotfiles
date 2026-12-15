@@ -1,3 +1,74 @@
+run_ui_header() {
+  _series_begin ui_header "One heading line, with no separator or extra padding"
+  _case "Short heading" ui_header "Development tools"
+  _case "Cyrillic and literal percent sign" ui_header "Установка • 50% готово"
+  _series_end
+}
+
+run_ui_divider() {
+  _series_begin ui_divider "Continuous heavy line with no spaces"
+  _case "Default width of 48" ui_divider
+  _case "Short line of 12" ui_divider 12
+  _case "Minimum width of one" ui_divider 1
+  _series_end
+}
+
+run_ui_description() {
+  _series_begin ui_description "Muted metadata with no indentation"
+  _case "Platform and counts" ui_description "Fedora · 3 of 12 selected"
+  _case "Literal path and format characters" ui_description 'Файл → C:\Demo\%s.txt'
+  _series_end
+}
+
+run_ui_table() {
+  local -a columns=(Package Source Status)
+  local -a translated=(Имя Версия Готово)
+  _series_begin ui_table "Aligned columns, highlighted headings and plain body rows"
+  _case "A blank middle cell keeps the last column aligned" ui_table columns \
+    'Git' 'brew' 'Installed' \
+    'Visual Studio Code' 'cask' 'Pending' \
+    'Local tools' '' 'Skipped'
+  _case "Cyrillic names and literal percentages" ui_table translated \
+    'Редактор' '1.2' '5%' 'Шрифт' '10.0.1' '100%'
+  _case "No data rows, only the column headings" ui_table columns
+  _series_end
+}
+
+run_ui_panel() {
+  local long_line
+  printf -v long_line '%*s' "$((${COLUMNS:-80} + 20))" ''
+  _series_begin ui_panel "Closed corners, aligned sides and one space of inner padding"
+  _case "Title wider than body" ui_panel "Development environment" "Ready"
+  _case "Blank row between sections" ui_panel "Профиль" $'Пакеты: 12\n\nИсточник: Homebrew'
+  _case "Long body ends with an ellipsis inside the right edge" \
+    ui_panel "Preview" "Project/${long_line// /x}"
+  _series_end
+}
+
+run_ui_progress_bar() {
+  _series_begin ui_progress_bar "Check fill length and right-aligned percentage"
+  _case "Empty, default width of 20" ui_progress_bar 0 8
+  _case "One third, 3 of 10 cells filled and 33%" ui_progress_bar 1 3 10
+  _case "Complete, all 20 cells filled and 100%" ui_progress_bar 8 8
+  _series_end
+}
+
+_static_spinner_cycle() {
+  local i
+  for ((i=0; i<=${#ui_timeline_frames[@]}; i++)); do
+    ui_spinner "$((i * ui_timeline_frame_milliseconds))" || return
+    printf ' '
+  done
+}
+
+run_ui_spinner() {
+  _series_begin ui_spinner "One frame per interval, including the first frame of the next cycle"
+  _case "Current theme, first and last symbols match" _static_spinner_cycle
+  local -a ui_timeline_frames=('◴' '◷' '◶' '◵')
+  _case "Custom cycle should read ◴ ◷ ◶ ◵ ◴" _static_spinner_cycle
+  _series_end
+}
+
 run_ui_stage() {
   _series_begin "ui_stage" \
     "heading + separator + metadata; empty and long values"
