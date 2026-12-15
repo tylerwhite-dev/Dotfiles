@@ -25,10 +25,11 @@ _ui_draw_menu_options() {
   done
 }
 
-# Reads normalized events, applies single-choice navigation, and redraws options.
-_ui_read_menu_choice() {
-  local __ui_choice_result="$1" __ui_choice_cursor="$2"
-  shift 2
+# Shared option list for menus and dialogs. Only modal callers enable Esc.
+_ui_choose() {
+  local __ui_choice_result="$1" __ui_choice_cursor="$2" __ui_escape="$3"
+  shift 3
+  _ui_draw_menu_options "$__ui_choice_cursor" "$@"
   local -a __ui_choice_options=("$@")
   local __ui_choice_count="${#__ui_choice_options[@]}" __ui_choice_key __ui_choice_old __ui_choice_row
   local __ui_choice_columns __ui_choice_width __ui_choice_down
@@ -38,6 +39,7 @@ _ui_read_menu_choice() {
     _ui_read_key __ui_choice_key || return
     __ui_choice_old=$__ui_choice_cursor
     case "$__ui_choice_key" in
+      escape) if [[ "$__ui_escape" == cancel ]]; then return 130; fi; continue ;;
       enter) printf -v "$__ui_choice_result" '%d' "$__ui_choice_cursor"; return 0 ;;
       up) __ui_choice_cursor=$(((__ui_choice_cursor-1+__ui_choice_count)%__ui_choice_count)) ;;
       down) __ui_choice_cursor=$(((__ui_choice_cursor+1)%__ui_choice_count)) ;;
@@ -77,16 +79,11 @@ ui_select() {
   if ((__ui_select_count == 0 || __ui_select_default < 0 || __ui_select_default >= __ui_select_count)); then
     return 2
   fi
-  if [[ "$__ui_select_style" == minimal ]]; then
-    printf '\n'
-  else
-    printf '\n%s%s%s\n' "$ui_color_heading" \
-      '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' "$ui_color_reset"
-  fi
+  printf '\n'
+  if [[ "$__ui_select_style" != minimal ]]; then ui_divider; fi
   printf '%s%s%s\n' "$ui_color_question" "$__ui_select_prompt" "$ui_color_reset"
   [[ -z "$__ui_select_detail" ]] || _ui_print_detail "$__ui_select_detail"
   printf '\n'
-  _ui_draw_menu_options "$__ui_select_default" "${__ui_select_options[@]}"
-  _ui_read_menu_choice __ui_select_choice "$__ui_select_default" "${__ui_select_options[@]}" || return
+  _ui_choose __ui_select_choice "$__ui_select_default" ignore "${__ui_select_options[@]}" || return
   printf -v "$__ui_select_result" '%d' "$__ui_select_choice"
 }

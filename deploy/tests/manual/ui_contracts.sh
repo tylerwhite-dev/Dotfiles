@@ -91,7 +91,7 @@ ui_multiselect selected Prompt checkbox_texts one </dev/null || status=$?
 stty rows "$original_height" cols "$original_width" </dev/tty
 for signal in INT TERM; do
   status=0
-  bash -c 'source "$1"; _ui_ms_screen_open; kill -"$2" "$$"' \
+  bash -c 'source "$1"; _ui_screen_open; kill -"$2" "$$"' \
     bash "${script_root}/ui/ui.sh" "$signal" || status=$?
   if [[ "$signal" == INT ]]; then [[ "$status" == 130 ]]; else [[ "$status" == 143 ]]; fi
 done

@@ -29,6 +29,14 @@ _ui_array_type() {
   [[ "$__ui_array_declaration" =~ ^declare\ -[^[:space:]]*$2 ]] || return 2
 }
 
+# Text and index results must not undergo array, case or arithmetic conversion.
+_ui_scalar_output() {
+  _ui_valid_name "$1" || return
+  local __ui_decl
+  __ui_decl="$(declare -p "$1" 2>/dev/null)" || return 0
+  [[ "$__ui_decl" =~ ^declare\ -[-x]+\  ]] || return 2
+}
+
 # Returns a normalized event; widgets own navigation and redraw policy.
 _ui_read_key() {
   local __ui_key_value='' __ui_key_sequence=''
@@ -37,8 +45,9 @@ _ui_read_key() {
     '') __ui_key_value=enter ;;
     ' ') __ui_key_value=space ;;
     $'\033')
-      __ui_key_value=unknown
+      __ui_key_value=escape
       if IFS= read -rsn2 -t 0.2 __ui_key_sequence; then
+        __ui_key_value=unknown
         case "$__ui_key_sequence" in
           '[A'|'OA') __ui_key_value=up ;;
           '[B'|'OB') __ui_key_value=down ;;

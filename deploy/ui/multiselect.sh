@@ -1,66 +1,5 @@
 #!/usr/bin/env bash
 
-# The checkbox menu owns the alternate screen only while it is active.
-_ui_ms_screen_open() {
-  [[ "${__ui_ms_screen_active:-0}" == 0 ]] || return 2
-  __ui_ms_old_exit="$(trap -p EXIT)"
-  __ui_ms_old_int="$(trap -p INT)"
-  __ui_ms_old_term="$(trap -p TERM)"
-  __ui_ms_screen_active=1
-  printf '\033[?1049h\033[?25l\033[H\033[2J'
-  trap '_ui_ms_exit' EXIT
-  trap '_ui_ms_abort 130' INT
-  trap '_ui_ms_abort 143' TERM
-}
-
-_ui_ms_screen_close() {
-  if [[ "${__ui_ms_screen_active:-0}" == 1 ]]; then
-    printf '\033[?25h\033[?1049l'
-    __ui_ms_screen_active=0
-  fi
-  if [[ -n "${__ui_ms_old_exit:-}" ]]; then eval "$__ui_ms_old_exit"; else trap - EXIT; fi
-  if [[ -n "${__ui_ms_old_int:-}" ]]; then eval "$__ui_ms_old_int"; else trap - INT; fi
-  if [[ -n "${__ui_ms_old_term:-}" ]]; then eval "$__ui_ms_old_term"; else trap - TERM; fi
-}
-
-_ui_ms_abort() {
-  local __ui_abort_status="$1"
-  _ui_ms_screen_close
-  exit "$__ui_abort_status"
-}
-
-# An unexpected shell exit must also run the EXIT handler that was present
-# before this menu opened (for example, a caller's temporary-file cleanup).
-_ui_ms_exit() {
-  local __ui_exit_status="$?"
-  local __ui_exit_previous="${__ui_ms_old_exit:-}"
-  _ui_ms_screen_close
-  if [[ -n "$__ui_exit_previous" ]]; then
-    eval "set -- ${__ui_exit_previous#trap -- }"
-    eval "$1"
-  fi
-  exit "$__ui_exit_status"
-}
-
-# Read live geometry first. LINES/COLUMNS remain useful for redirected UI tests.
-_ui_ms_size() {
-  local -n __ui_size_height_ref="$1"
-  local -n __ui_size_width_ref="$2"
-  local __ui_size_size_height="${LINES:-24}"
-  local __ui_size_size_width="${COLUMNS:-80}"
-  local __ui_size_live_height __ui_size_live_width
-  if [[ -t 1 ]] && read -r __ui_size_live_height __ui_size_live_width < <(stty size </dev/tty 2>/dev/null); then
-    if [[ "$__ui_size_live_height" =~ ^[1-9][0-9]*$ && "$__ui_size_live_width" =~ ^[1-9][0-9]*$ ]]; then
-      __ui_size_size_height="$__ui_size_live_height"
-      __ui_size_size_width="$__ui_size_live_width"
-    fi
-  fi
-  [[ "$__ui_size_size_height" =~ ^[1-9][0-9]*$ ]] || __ui_size_size_height=24
-  [[ "$__ui_size_size_width" =~ ^[1-9][0-9]*$ ]] || __ui_size_size_width=80
-  __ui_size_height_ref="$__ui_size_size_height"
-  __ui_size_width_ref="$__ui_size_size_width"
-}
-
 _ui_ms_group_state() {
   local -n __ui_gs_kinds_ref="$1"
   local -n __ui_gs_marked_ref="$2"
@@ -405,9 +344,9 @@ _ui_ms_run() {
   local __ui_run_painted_cursor=-1 __ui_run_painted_first=-1 __ui_run_grid_top=4
   local __ui_delta_row __ui_delta_previous __ui_delta_line
   [[ "$__ui_run_with_all" == yes ]] && __ui_run_grid_top=5
-  _ui_ms_screen_open || return
+  _ui_screen_open || return
   while true; do
-    _ui_ms_size __ui_run_height __ui_run_width
+    _ui_screen_size __ui_run_height __ui_run_width
     if [[ "$__ui_run_with_all" == yes ]]; then
       __ui_run_limit=$((__ui_run_height-5)); ((__ui_run_limit > 23)) && __ui_run_limit=23
     else
@@ -461,7 +400,7 @@ _ui_ms_run() {
       left|right) _ui_ms_neighbor __ui_run_cursor "$__ui_run_cursor" "$__ui_run_key" __ui_run_cols __ui_run_positions "$__ui_run_column_count" ;;
     esac
   done
-  _ui_ms_screen_close
+  _ui_screen_close
   ((__ui_run_status == 0)) || return "$__ui_run_status"
   _ui_ms_selected "$__ui_run_result_name" __ui_run_values __ui_run_kinds __ui_run_marked
 }

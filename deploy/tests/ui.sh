@@ -256,14 +256,14 @@ rm -f -- "$cleanup_marker"
 UI_CLEANUP_MARKER="$cleanup_marker" bash -c '
   source "$1"
   trap '\''printf done >"$UI_CLEANUP_MARKER"'\'' EXIT
-  _ui_ms_screen_open
+  _ui_screen_open
   exit 9
 ' bash "${script_root}/ui/ui.sh" >"$menu_output" 2>"$error_output" && exit 1
 [[ "$(cat "$cleanup_marker")" == done ]]
 grep -Fq $'\033[?1049l' "$menu_output"
 rm -f -- "$cleanup_marker"
 
-if bash -c 'source "$1"; _ui_ms_screen_open; kill -INT "$$"' \
+if bash -c 'source "$1"; _ui_screen_open; kill -INT "$$"' \
   bash "${script_root}/ui/ui.sh" >"$menu_output" 2>"$error_output"; then
   exit 1
 else
@@ -420,18 +420,18 @@ LINES=28 COLUMNS=18 ui_multiselect_grouped roundtrip_selection Prompt checkbox_t
 (
   trap ':' EXIT
   original_exit="$(trap -p EXIT)"
-  _ui_ms_screen_open
+  _ui_screen_open
   active_exit="$(trap -p EXIT)"
   status=0
-  _ui_ms_screen_open || status=$?
+  _ui_screen_open || status=$?
   [[ "$status" == 2 && "$(trap -p EXIT)" == "$active_exit" ]]
-  _ui_ms_screen_close
+  _ui_screen_close
   [[ "$(trap -p EXIT)" == "$original_exit" ]]
 ) >"$menu_output"
 [[ "$(grep -oF $'\033[?1049h' "$menu_output" | wc -l)" -eq 1 ]]
 
 status=0
-bash -c 'source "$1"; _ui_ms_screen_open; kill -TERM "$$"' \
+bash -c 'source "$1"; _ui_screen_open; kill -TERM "$$"' \
   bash "${script_root}/ui/ui.sh" >"$menu_output" 2>"$error_output" || status=$?
 [[ "$status" == 143 ]]
 grep -Fq $'\033[?1049l' "$menu_output"
@@ -499,7 +499,7 @@ grep -Fq $'\033[?1049l' "$menu_output"
 
   : > "$render_trace"
   size_calls=0
-  _ui_ms_size() {
+  _ui_screen_size() {
     ((size_calls+=1))
     if ((size_calls == 2)); then printf -v "$1" '%s' 5
     else printf -v "$1" '%s' 28; fi
@@ -513,7 +513,7 @@ grep -Fq $'\033[?1049l' "$menu_output"
 
   : > "$render_trace"
   size_calls=0
-  _ui_ms_size() {
+  _ui_screen_size() {
     ((size_calls+=1))
     printf -v "$1" '%s' 28
     if ((size_calls == 1)); then printf -v "$2" '%s' 120

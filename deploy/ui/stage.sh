@@ -2,15 +2,11 @@
 
 # Prints a stage title, separator, and metadata line.
 ui_stage() {
-  local title="$1"
-  local metadata="$2"
-
-  printf '\n%s%s%s\n' "$ui_color_heading" "$title" "$ui_color_reset"
-  printf '%s%s%s\n' \
-    "$ui_color_heading" \
-    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━' \
-    "$ui_color_reset"
-  printf '%s%s%s\n\n' "$ui_color_hint" "$metadata" "$ui_color_reset"
+  printf '\n'
+  ui_header "$1"
+  ui_divider
+  ui_description "$2"
+  printf '\n'
 }
 
 # Shared review-row rendering; wrappers own selection semantics and colors.
