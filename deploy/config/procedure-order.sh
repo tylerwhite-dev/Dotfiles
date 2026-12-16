@@ -19,6 +19,7 @@ setup_procedure_order=(
   homebrew_casks
   dotfiles
   post_install
+  git_lfs_pull
 )
 procedure_order "${setup_procedure_order[@]}"
 unset setup_procedure_order

@@ -195,7 +195,7 @@ The source comments give the local contract for every function. The main interfa
 - Questionnaire and application: `questionnaire_collect`, `questionnaire_confirm`, `questionnaire_confirm_requirements`, `questionnaire_multiselect_texts`, `runner_run`, `runner_run_optionals`, `runner_install_native_requirements`, `process_run`, and `setup_run`.
 - Execution: `executor_install_native_items`, `executor_run`, `executor_require`, `executor_resolve_command`, `executor_run_as_root`, `executor_retry`, `executor_retry_as_root`, `executor_prepare_privilege`, `executor_download`, `executor_temp_file`, `executor_brew`, `executor_brew_bin`, `executor_brew_installed`, `executor_macos_developer_tools_ready`, and `executor_restart_macos_app`.
 - UI: `ui_select`, `ui_multiselect`, `ui_multiselect_grouped`, `ui_stage`, `ui_summary_item`, `ui_summary_item_packages`, `ui_detail`, `ui_command`, `ui_success`, `ui_heading_line`, `ui_timeline_active`, `ui_timeline_output`, `ui_timeline_finished`, and `ui_ansi_palette`.
-- Actions: `action_install_native_packages`, `action_install_homebrew`, `action_install_flatpak_binary`, `action_prepare_flatpak`, `action_install_flatpak_apps`, `action_install_homebrew_binary`, `action_install_homebrew_extended`, `action_prepare_homebrew_casks`, `action_install_homebrew_casks`, `action_set_zsh_default`, `action_prepare_macos_command_line_tools`, `action_install_macos_command_line_tools`, `action_configure_macos_finder`, `action_configure_macos_spaces`, `action_apply_dotfiles`, `action_install_yay`, and `action_install_yay_package`.
+- Actions: `action_install_native_packages`, `action_install_homebrew`, `action_install_flatpak_binary`, `action_prepare_flatpak`, `action_install_flatpak_apps`, `action_install_homebrew_binary`, `action_install_homebrew_extended`, `action_prepare_homebrew_casks`, `action_install_homebrew_casks`, `action_set_zsh_default`, `action_prepare_macos_command_line_tools`, `action_install_macos_command_line_tools`, `action_configure_macos_finder`, `action_configure_macos_spaces`, `action_apply_dotfiles`, `action_post_install`, `action_git_lfs_pull`, `action_install_yay`, and `action_install_yay_package`.
 
 Private helpers start with `_` and stay within their module unless an internal support interface or a public interface is intentionally introduced. Tests may exercise internal helpers to check their contracts.
 
@@ -217,6 +217,7 @@ bash deploy/tests/layer_dependencies.sh
 bash deploy/tests/app.sh
 bash deploy/tests/process.sh
 bash deploy/tests/zsh.sh
+bash deploy/tests/git_lfs_pull.sh
 bash deploy/tests/macos.sh
 bash deploy/tests/flatpak.sh
 bash deploy/tests/optionals.sh

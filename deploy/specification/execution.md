@@ -188,6 +188,35 @@ The post-install procedure must run Git LFS installation in global scope for the
 - **WHEN** post-install configures Git LFS
 - **THEN** it does not fetch or check out LFS objects in the existing repository
 
+## Repository Git LFS download
+
+The `git_lfs_pull` procedure must require `post_install` and run after it in the default queue. It must resolve Git LFS from PATH or the configured Homebrew bin directory and inspect the repository passed to the action. When the repository has no LFS files or every tracked LFS file already has a full object, it must succeed without running `git lfs pull`. When any tracked file is an LFS pointer, it must run `git lfs pull` in the repository directory and stop with an error if inspection or download fails. It must not run `git lfs install` or change repository hooks.
+
+### Download missing repository objects
+
+- **GIVEN** the repository has an LFS-tracked file whose worktree content is an LFS pointer
+- **WHEN** `git_lfs_pull` runs
+- **THEN** it runs `git lfs pull` from the repository directory
+- **AND** it reports an error if the download fails
+
+### Repository is not using Git LFS
+
+- **GIVEN** the repository has no LFS-tracked files
+- **WHEN** `git_lfs_pull` runs
+- **THEN** it succeeds without running `git lfs pull`
+
+### Repository objects are already loaded
+
+- **GIVEN** every LFS-tracked file has a full local object
+- **WHEN** `git_lfs_pull` runs
+- **THEN** it succeeds without running `git lfs pull`
+
+### Git LFS cannot inspect the repository
+
+- **GIVEN** the `git lfs ls-files` inspection fails
+- **WHEN** `git_lfs_pull` runs
+- **THEN** it reports an error and does not run `git lfs pull`
+
 ## Linux login shell configuration
 
 The default Zsh shell procedure must change the resolved user's login shell to `/bin/zsh` only after validating the account, checking for `chsh` and verifying that `/bin/zsh` is executable.

@@ -26,6 +26,7 @@ bash deploy/tests/flatpak.sh
 bash deploy/tests/optionals.sh
 bash deploy/tests/native_desktop.sh
 bash deploy/tests/zsh.sh
+bash deploy/tests/git_lfs_pull.sh
 ```
 
 Run all non-interactive scripts in separate Bash processes from the repository root.
@@ -44,6 +45,7 @@ done)
 | `scenarios.sh` | Host detection with substitute probes, scenario compatibility, presets and selection reset. |
 | `widgets.sh` | Input privacy, partial reads, inline indicators, formatted text, tree and dialog navigation, screen ownership and trap restoration. |
 | `zsh.sh` | Zsh environment setup. |
+| `git_lfs_pull.sh` | Mocked Git LFS repository inspection and pull behavior: missing command, no LFS files, loaded objects, missing objects, inspection failure and pull failure. |
 | `config_validation.sh` | Procedure and package catalog declarations are valid, including macOS cask categories, grouped row output, installed-package probes, and declaration errors. |
 | `features.sh` | Feature discovery and explicit queue activation, packages, selection, main/finish handlers, installed-package probes, caller trap preservation, and configuration load failures in a temporary copy. |
 | `procedure_order.sh` | Queue order, disabled procedures and dependants, selection and optional filtering, empty queues, invalid queue entries, stale selection cleanup, and omitted CLT preparation. |

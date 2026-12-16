@@ -14,12 +14,13 @@ The standard questionnaire must offer enabled procedures supported by the detect
 
 ## Post-install selection
 
-The standard questionnaire must offer the post-install procedure on supported Linux distributions and macOS. It must not be included in the macOS preset or optional-package mode.
+The standard questionnaire must offer the post-install procedure on supported Linux distributions and macOS. It must not be included in the macOS preset or optional-package mode. The dependent `git_lfs_pull` procedure is offered only when `post_install` is available and selected, and is not part of optional-package mode.
 
 ### Offer post-install on macOS
 
 - **WHEN** the user runs standard setup on macOS with the default queue
 - **THEN** setup offers post-install as a separate yes/no choice
+- **AND** offers `git_lfs_pull` after it when post-install is selected
 
 ## Named preset selection
 
@@ -33,9 +34,9 @@ Named presets must filter the enabled, platform-supported queue to the procedure
 
 | Preset | Automatically selected | Package checklists in default queue order |
 | --- | --- | --- |
-| `--minimal` | Native packages, default Zsh shell, Homebrew, dotfiles, post-install | Extended Homebrew packages |
-| `--desktop` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles, post-install | Native desktop packages, Homebrew fonts, extended Homebrew packages, Flatpak apps |
-| `--wsl` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles, post-install | Extended Homebrew packages |
+| `--minimal` | Native packages, default Zsh shell, Homebrew, dotfiles, post-install, repository Git LFS download | Extended Homebrew packages |
+| `--desktop` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles, post-install, repository Git LFS download | Native desktop packages, Homebrew fonts, extended Homebrew packages, Flatpak apps |
+| `--wsl` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles, post-install, repository Git LFS download | Extended Homebrew packages |
 | `--mac` | Command Line Tools, Finder, Spaces, Homebrew, dotfiles | Homebrew fonts, extended Homebrew packages, Homebrew casks |
 
 ### Run the WSL preset on Arch
