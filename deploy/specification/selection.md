@@ -37,7 +37,7 @@ Named presets must filter the enabled, platform-supported queue to the procedure
 | `--minimal` | Native packages, default Zsh shell, Homebrew, dotfiles, post-install, repository Git LFS download | Extended Homebrew packages |
 | `--desktop` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles, post-install, repository Git LFS download | Native desktop packages, Homebrew fonts, extended Homebrew packages, Flatpak apps |
 | `--wsl` | Native packages, yay on Arch, default Zsh shell, Homebrew, dotfiles, post-install, repository Git LFS download | Extended Homebrew packages |
-| `--mac` | Command Line Tools, Finder, Spaces, Homebrew, dotfiles | Homebrew fonts, extended Homebrew packages, Homebrew casks |
+| `--mac` | Command Line Tools, Metal toolchain, Finder, Spaces, Homebrew, dotfiles | Homebrew fonts, extended Homebrew packages, Homebrew casks |
 
 ### Run the WSL preset on Arch
 

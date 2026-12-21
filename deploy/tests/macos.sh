@@ -57,15 +57,101 @@ events=()
 action_install_macos_command_line_tools macos '' <<< ''
 [[ "$checks" == 2 && "${events[-1]}" == status.macos_clt_ready ]]
 
+# The Metal procedure requires Xcode and stops before any change when absent.
+metal_ready=0
+catalog_ready_probe metal_ready_probe macos_metal
+[[ "$metal_ready_probe" == _macos_metal_installed ]]
+xcode-select() {
+  case "$*" in
+    -p)
+      if [[ "$metal_ready" == 1 ]]; then
+        printf '/Applications/Xcode.app/Contents/Developer\n'
+      fi
+      return 0 ;;
+  esac
+  return 1
+}
+xcrun() { [[ "$metal_ready" == 1 ]]; }
+
+_macos_metal_xcode_available() { return 1; }
+events=() actual=0
+action_prepare_macos_metal macos '' || actual=$?
+[[ "$actual" == 1 && "${events[*]}" == error.macos_metal_xcode_missing ]]
+
+# With Xcode present it switches the active developer directory as root.
+_macos_metal_xcode_available() { return 0; }
+executor_run_as_root() { events+=("root:$*"); }
+executor_run() { events+=("run:$*"); }
+events=()
+action_prepare_macos_metal macos ''
+[[ "${events[*]}" == 'root:xcode-select --switch /Applications/Xcode.app/Contents/Developer' ]]
+
+# An installed Metal toolchain skips preparation, installation and verification.
+metal_ready=1
+executor_run() { return 77; }
+events=()
+action_prepare_macos_metal macos ''
+action_install_macos_metal macos ''
+[[ "${events[*]}" == status.macos_metal_ready ]]
+
+# Readiness also requires the selected Xcode directory and both Metal probes.
+metal_ready=0
+if _macos_metal_installed; then exit 1; fi
+metal_ready=1
+xcode-select() { printf '/Library/Developer/CommandLineTools\n'; }
+if _macos_metal_installed; then exit 1; fi
+xcode-select() { printf '/Applications/Xcode.app/Contents/Developer\n'; }
+xcrun() { [[ "$*" == '-f metal' ]]; }
+if _macos_metal_installed; then exit 1; fi
+xcrun() { [[ "$*" == '-sdk macosx metal --version' ]]; }
+if _macos_metal_installed; then exit 1; fi
+xcrun() { [[ "$metal_ready" == 1 ]]; }
+
+# The finish handler accepts the license, prepares Xcode, downloads and verifies Metal.
+metal_ready=0
+executor_run() { events+=("run:$*"); }
+events=()
+action_install_macos_metal macos ''
+[[ "${events[*]}" == 'root:xcodebuild -license root:xcodebuild -runFirstLaunch run:xcodebuild -downloadComponent MetalToolchain run:xcrun -f metal run:xcrun -sdk macosx metal --version status.macos_metal_ready' ]]
+
+# A failed download stops before verification and completion.
+executor_run() {
+  events+=("run:$*")
+  [[ "$*" == 'xcodebuild -downloadComponent MetalToolchain' ]] && return 9
+  return 0
+}
+events=() actual=0
+action_install_macos_metal macos '' || actual=$?
+[[ "$actual" == 9 && "${events[*]}" == 'root:xcodebuild -license root:xcodebuild -runFirstLaunch run:xcodebuild -downloadComponent MetalToolchain' ]]
+
+# A ready probe suppresses root preparation only when Metal is already installed.
+ui_stage() { :; }
+ui_success() { :; }
+process_run() { events+=("root:$5"); }
+workflow_reset
+workflow_select macos_metal yes
+metal_ready=1
+events=()
+runner_run macos macOS ''
+[[ "${events[*]}" == root:no ]]
+metal_ready=0
+events=()
+runner_run macos macOS ''
+[[ "${events[*]}" == root:yes ]]
+
 # The CLT finish handler must run with direct input; Linux remains unchanged.
 catalog_finish_handler finish_handler macos_command_line_tools
 [[ "$finish_handler" == action_install_macos_command_line_tools ]]
+catalog_finish_handler metal_finish_handler macos_metal
+[[ "$metal_finish_handler" == action_install_macos_metal ]]
+catalog_requires_root metal_root macos_metal macos
+[[ "$metal_root" == yes ]]
 workflow_reset
-for procedure in macos_command_line_tools macos_finder macos_spaces homebrew; do
+for procedure in macos_command_line_tools macos_metal macos_finder macos_spaces homebrew; do
   workflow_select "$procedure" yes
 done
 workflow_selected selected macos
-[[ "${selected[*]}" == 'macos_command_line_tools macos_finder macos_spaces homebrew' ]]
+[[ "${selected[*]}" == 'macos_command_line_tools macos_metal macos_finder macos_spaces homebrew' ]]
 workflow_selected selected fedora
 [[ "${selected[*]}" == homebrew ]]
 

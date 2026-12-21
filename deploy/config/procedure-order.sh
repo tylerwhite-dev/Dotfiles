@@ -10,6 +10,7 @@ setup_procedure_order=(
   yay
   zsh_default
   macos_command_line_tools
+  macos_metal
   macos_finder
   macos_spaces
   homebrew

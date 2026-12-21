@@ -227,6 +227,29 @@ The default Zsh shell procedure must change the resolved user's login shell to `
 - **WHEN** setup runs that procedure
 - **THEN** it reports the missing executable and stops before changing the login shell
 
+## macOS Metal toolchain
+
+The Metal procedure must require Xcode at `/Applications/Xcode.app/Contents/Developer`. When Xcode is absent, it must report the missing installation and stop before running any command. With Xcode present, it must switch the developer directory, accept the Xcode license, run first-launch tasks, download `MetalToolchain` and verify the Metal compiler. When the selected Xcode already provides the working Metal compiler, it must report readiness without modifying the developer directory or running installation commands.
+
+### Xcode is missing
+
+- **GIVEN** `/Applications/Xcode.app/Contents/Developer` is absent
+- **WHEN** the user runs the Metal procedure
+- **THEN** setup reports that Xcode is required and changes nothing
+
+### Metal is already installed
+
+- **GIVEN** the active developer directory is Xcode and `xcrun -f metal` and `xcrun -sdk macosx metal --version` succeed
+- **WHEN** the user runs the Metal procedure
+- **THEN** setup reports that the Metal toolchain is ready, runs no installation commands and does not request administrator privileges
+
+### Set up the Metal toolchain
+
+- **GIVEN** Xcode is installed at `/Applications/Xcode.app`
+- **WHEN** the user runs the Metal procedure
+- **THEN** setup runs `xcode-select --switch`, `xcodebuild -license`, `xcodebuild -runFirstLaunch`, `xcodebuild -downloadComponent MetalToolchain`, `xcrun -f metal` and `xcrun -sdk macosx metal --version`
+- **AND** any failed step stops the remaining steps
+
 ## macOS preferences
 
 The Finder procedure must show filename extensions and the path bar, put folders first, search the current folder and open new windows in Home. The Spaces procedure must disable rearrangement by most recent use.

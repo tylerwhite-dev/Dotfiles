@@ -99,7 +99,7 @@ for SETUP_MODE in minimal desktop wsl mac; do
       minimal) expected='native_packages zsh_default homebrew dotfiles post_install git_lfs_pull'; count=1 ;;
       desktop) expected='native_packages zsh_default homebrew dotfiles post_install git_lfs_pull'; count=3 ;;
       wsl) expected='native_packages zsh_default homebrew dotfiles post_install git_lfs_pull'; count=1 ;;
-      mac) expected='macos_command_line_tools macos_finder macos_spaces homebrew dotfiles'; count=3 ;;
+      mac) expected='macos_command_line_tools macos_metal macos_finder macos_spaces homebrew dotfiles'; count=3 ;;
     esac
     if [[ "$platform" == arch && "$SETUP_MODE" != minimal ]]; then
       expected="${expected/native_packages /native_packages yay }"
