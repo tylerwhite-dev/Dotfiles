@@ -30,4 +30,4 @@ Pass at most one flag per run:
 | `-a`, `--add-optionals` | Select optional packages for the current environment. | — | Depends on the environment |
 | `-h`, `--help` | Show usage and available flags. | — | — |
 
-`--minimal` works on supported Linux hosts, including WSL; `--desktop` requires Linux outside WSL, `--wsl` requires WSL, and `--mac` requires macOS. A mismatched preset exits with an error. Distribution checks remain in effect; yay is installed only on Arch.
+`--minimal` and `--desktop` work on supported Linux hosts, including WSL; `--wsl` requires WSL, and `--mac` requires macOS. A mismatched preset exits with an error. Distribution checks remain in effect; yay is installed only on Arch.

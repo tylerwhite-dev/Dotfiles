@@ -15,7 +15,7 @@ environment_scenario_matches() {
     mac) [[ "$platform" == macos ]] ;;
     wsl) [[ "$platform" != macos ]] && environment_is_wsl ;;
     minimal) [[ "$platform" != macos ]] ;;
-    desktop) [[ "$platform" != macos ]] && ! environment_is_wsl ;;
+    desktop) [[ "$platform" != macos ]] ;;
     *) return 1 ;;
   esac
 }

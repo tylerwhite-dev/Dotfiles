@@ -66,7 +66,7 @@ Except in direct Stow mode (`-s` or `--stow`), before opening the questionnaire,
 
 ## Mode compatibility
 
-The script must accept `--minimal` on supported Linux hosts, `--desktop` on supported Linux hosts outside WSL, `--wsl` on supported Linux hosts in WSL, and `--mac` on macOS. Standard and optional-package modes must accept every supported host. WSL detection must recognize a nonempty `WSL_DISTRO_NAME` or `WSL_INTEROP`, or a kernel release containing `microsoft` without regard to case.
+The script must accept `--minimal` and `--desktop` on supported Linux hosts, including WSL, `--wsl` on supported Linux hosts in WSL, and `--mac` on macOS. Standard and optional-package modes must accept every supported host. WSL detection must recognize a nonempty `WSL_DISTRO_NAME` or `WSL_INTEROP`, or a kernel release containing `microsoft` without regard to case.
 
 ### Run the WSL preset in Debian on WSL
 
@@ -80,8 +80,8 @@ The script must accept `--minimal` on supported Linux hosts, `--desktop` on supp
 - **WHEN** the user invokes setup with `--minimal`
 - **THEN** startup accepts the mode and proceeds to the questionnaire
 
-### Reject the desktop preset in WSL
+### Run the desktop preset in WSL
 
 - **GIVEN** a supported Linux environment with WSL detected
 - **WHEN** the user invokes setup with `--desktop`
-- **THEN** the script reports that the mode does not match the host and exits with status 1 before the questionnaire
+- **THEN** startup accepts the mode and proceeds to the desktop questionnaire

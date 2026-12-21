@@ -6,7 +6,7 @@ message_define error.config_invalid \
 message_define error.distribution_unsupported \
   $'The system could not be detected or is not supported.\nSupported systems: Arch Linux, Debian, Ubuntu, Fedora, and macOS.'
 message_define error.scenario_mismatch \
-  "Scenario --%s is incompatible with this environment: %s. Use --minimal on Linux, --desktop on Linux outside WSL, --wsl in WSL, or --mac on macOS."
+  "Scenario --%s is incompatible with this environment: %s. Use --minimal or --desktop on Linux, --wsl in WSL, or --mac on macOS."
 message_define error.unknown_flag \
   "Unknown flag: %s"
 message_define error.root_execution \

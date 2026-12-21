@@ -46,7 +46,7 @@ for platform in arch debian fedora macos; do
         standard:*|optionals:*) expected=0 ;;
         mac:macos:*) expected=0 ;;
         wsl:arch:1|wsl:debian:1|wsl:fedora:1) expected=0 ;;
-        minimal:arch:0|minimal:debian:0|minimal:fedora:0|minimal:arch:1|minimal:debian:1|minimal:fedora:1|desktop:arch:0|desktop:debian:0|desktop:fedora:0) expected=0 ;;
+        minimal:arch:0|minimal:debian:0|minimal:fedora:0|minimal:arch:1|minimal:debian:1|minimal:fedora:1|desktop:arch:0|desktop:debian:0|desktop:fedora:0|desktop:arch:1|desktop:debian:1|desktop:fedora:1) expected=0 ;;
       esac
       actual=0
       environment_scenario_matches "$mode" "$platform" || actual=$?
