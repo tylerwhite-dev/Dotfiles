@@ -48,6 +48,13 @@ action_install_homebrew_binary() {
   fi
 }
 
+# Reports whether the configured Homebrew executable already exists.
+_homebrew_ready() {
+  local brew_bin
+  brew_bin="$(executor_brew_bin)" || return 1
+  [[ -x "$brew_bin" ]]
+}
+
 # Installs Homebrew when absent and verifies the executable.
 action_install_homebrew() {
   local brew_bin
@@ -70,6 +77,7 @@ procedure_define homebrew
 procedure_handler homebrew action_install_homebrew
 procedure_platforms homebrew arch debian fedora macos
 procedure_requires_root homebrew arch debian fedora macos
+procedure_ready_probe homebrew _homebrew_ready
 message_define procedure.homebrew.question \
   "Install Homebrew?"
 message_define procedure.homebrew.label \

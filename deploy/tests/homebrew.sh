@@ -185,6 +185,28 @@ action_install_homebrew_fonts macos '' >/dev/null
 action_install_homebrew macos '' >/dev/null
 [[ "$(cat "$BREW_FIXTURE_CALLS")" == --version ]]
 
+# Existing Homebrew skips root preparation; a missing executable still requires it.
+catalog_ready_probe homebrew_ready_probe homebrew
+[[ "$homebrew_ready_probe" == _homebrew_ready ]]
+_homebrew_ready
+executor_brew_bin() { printf '%s\n' "${fixture_dir}/missing-brew"; }
+if _homebrew_ready; then exit 1; fi
+executor_brew_bin() { printf '%s\n' "${fixture_dir}/brew"; }
+ui_stage() { :; }
+ui_success() { :; }
+process_run() { events+=("root:$5"); }
+workflow_reset
+workflow_select homebrew yes
+events=()
+runner_run macos macOS ''
+[[ "${events[*]}" == root:no ]]
+(
+  executor_brew_bin() { printf '%s\n' "${fixture_dir}/missing-brew"; }
+  events=()
+  runner_run macos macOS ''
+  [[ "${events[*]}" == root:yes ]]
+)
+
 # Clearing all formula choices never invokes brew install.
 workflow_select_packages homebrew_extended
 action_install_homebrew_extended macos '' >/dev/null

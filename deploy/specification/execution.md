@@ -63,7 +63,7 @@ Setup must use pacman on Arch, APT on Debian-family systems and DNF on Fedora. T
 
 ## Homebrew preparation
 
-Setup must use the configured Homebrew executable when available. For a new Linux installation it must install the Homebrew `ca-certificates` formula. For a new macOS installation it must require working developer tools and administrator access. When optional-package mode has approval to install missing Homebrew on macOS, setup must run the Command Line Tools preparation first if that procedure is enabled.
+Setup must use the configured Homebrew executable when available. For a new Linux installation it must install the Homebrew `ca-certificates` formula. For a new macOS installation it must require working developer tools and administrator access. When optional-package mode has approval to install missing Homebrew on macOS, setup must run the Command Line Tools preparation first if that procedure is enabled. A procedure with a ready probe that reports success skips root preparation before execution.
 
 ### Prepare Homebrew for optional casks on macOS
 
