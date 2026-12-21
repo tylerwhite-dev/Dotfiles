@@ -5,30 +5,30 @@
 # ── Shell ─────────────────────────────────────────────────────────────────────
 
 [accessibility]
-ui_scale              = 1.0
-font_scale            = 1.0
-high_contrast         = false
+ui_scale = 1.0
+font_scale = 1.0
+high_contrast = false
 
 [shell]
-corner_radius_scale   = 1.0          # 0 = square, 1 = default, 2 = extra rounded
-font_family           = ""           # empty = system font (GTK font-name), else sans-serif
-time_format           = "{:%H:%M}"  # default shell UI time format
-date_format           = "%A, %x"    # default shell UI date format
-offline_mode          = false        # block all outgoing HTTP when true
+corner_radius_scale = 1.0 # 0 = square, 1 = default, 2 = extra rounded
+font_family = ""          # empty = system font (GTK font-name), else sans-serif
+time_format = "{:%H:%M}"  # default shell UI time format
+date_format = "%A, %x"    # default shell UI date format
+offline_mode = false      # block all outgoing HTTP when true
 # panel_anchor_bar   = "main"        # bar panels attach to without a source bar; omit = first enabled bar
-telemetry_enabled     = false        # send an anonymous startup ping
+telemetry_enabled = false                    # send an anonymous startup ping
 niri_overview_type_to_launch_enabled = false # opt in to type-to-launch from niri overview
-polkit_colorize_icons = false       # tint identified application icons in authentication prompts
-screen_time_colorize_icons = false  # tint application icons in Screen Time
-polkit_agent          = true
-password_style        = "default"    # default | random
-readline_shortcuts    = false        # readline-style shortcuts in every text field (Ctrl+A = line start)
-settings_show_advanced = true        # show advanced settings by default in Settings
-settings_expand_all_groups = false   # expand every group on Settings pages by default
+polkit_colorize_icons = false                # tint identified application icons in authentication prompts
+screen_time_colorize_icons = false           # tint application icons in Screen Time
+polkit_agent = true
+password_style = "default"                   # default | random
+readline_shortcuts = false                   # readline-style shortcuts in every text field (Ctrl+A = line start)
+settings_show_advanced = true                # show advanced settings by default in Settings
+settings_expand_all_groups = false           # expand every group on Settings pages by default
 # settings_window_translucent = false  # translucent settings window background
-show_location         = true         # hide weather location text in shell UI when false
+show_location = true # hide weather location text in shell UI when false
 # app_icon_color      = "on_surface" # shared ColorSpec tint; enable colorize_icons per component
-clipboard_enabled     = false         # false disables clipboard panel, history, and compositor clipboard hooks
+clipboard_enabled = false           # false disables clipboard panel, history, and compositor clipboard hooks
 clipboard_history_max_entries = 100 # unpinned history cap (10–10000); pinned entries are extra
 # A Wayland selection is served by the app that owns it, so it dies when that app exits.
 # With this on, the shell claims it back so the item stays pasteable. Caveat: a password
@@ -36,90 +36,90 @@ clipboard_history_max_entries = 100 # unpinned history cap (10–10000); pinned 
 # so its secret can be kept alive too. Apps advertising x-kde-passwordManagerHint are
 # already excluded; set this to false if you rely on one that does not.
 clipboard_keep_from_closed_apps = false # keep the last copied item pasteable after the app you copied it from closes
-clipboard_auto_paste  = "auto"       # off | auto | ctrl_v | ctrl_shift_v | shift_insert
-clipboard_image_action_command = ""  # image preview action: gimp {path}, or satty -f - via stdin
+clipboard_auto_paste = "auto"           # off | auto | ctrl_v | ctrl_shift_v | shift_insert
+clipboard_image_action_command = ""     # image preview action: gimp {path}, or satty -f - via stdin
 # IPC example:
 # noctalia msg clipboard-clear
-shared_gl_context     = true         # startup-only; false isolates GPU contexts for broken drivers
+shared_gl_context = true # startup-only; false isolates GPU contexts for broken drivers
 # lang                = "en"
 # avatar_path         = "~/Pictures/avatar.png"
-circular_avatar       = true         # launcher and Control Center avatars; false follows shell corner roundness
+circular_avatar = true # launcher and Control Center avatars; false follows shell corner roundness
 
 [shell.screenshot]
-skip_annotate_on_copy_save = false  # Ctrl+C / Ctrl+S in the region overlay skip the annotation editor
-close_on_copy = true                # close the annotation editor after Copy or Ctrl+C succeeds
-close_on_save = true                # close the annotation editor after Save or Ctrl+S succeeds
-copy_on_close = false               # Closing the editor copies the annotated image first
+skip_annotate_on_copy_save = false # Ctrl+C / Ctrl+S in the region overlay skip the annotation editor
+close_on_copy = true               # close the annotation editor after Copy or Ctrl+C succeeds
+close_on_save = true               # close the annotation editor after Save or Ctrl+S succeeds
+copy_on_close = false              # Closing the editor copies the annotated image first
 
 [shell.privacy]
-mic_filter_regex = ""                # microphone app names to ignore in privacy indicators and OSD
-cam_filter_regex = ""                # camera app names to ignore in privacy indicators and OSD
-screen_filter_regex = ""             # screen-sharing app names to ignore in privacy indicators and OSD
+mic_filter_regex = ""    # microphone app names to ignore in privacy indicators and OSD
+cam_filter_regex = ""    # camera app names to ignore in privacy indicators and OSD
+screen_filter_regex = "" # screen-sharing app names to ignore in privacy indicators and OSD
 
 [shell.animation]
 enabled = true
-speed   = 1.0                       # 0.5 = 2× slower, 2.0 = 2× faster
+speed = 1.0    # 0.5 = 2× slower, 2.0 = 2× faster
 
 [shell.shadow]
-direction = "down"                  # center, up, down, left, right, up_left, up_right, down_left, down_right
-alpha     = 0.55                    # multiplied by each component's background opacity
+direction = "down" # center, up, down, left, right, up_left, up_right, down_left, down_right
+alpha = 0.55       # multiplied by each component's background opacity
 
 [shell.panel]
 control_center_position = "auto"
 floating_offset = 8
-transparency_mode     = "solid"     # solid | soft | glass; controls floating-panel opacity and card translucency
-borders               = true        # panel shell outline and in-panel section cards
-border_color          = "outline_variant"   # floating panel outline color: theme role token or #RRGGBB
-border_width          = 1.0         # floating panel outline width in px, 0 hides the stroke
-shadow                = true        # cast the global [shell.shadow] from panel surfaces
-launcher_placement       = "floating" # attached | floating
-clipboard_placement      = "floating" # attached | floating
+transparency_mode = "solid"           # solid | soft | glass; controls floating-panel opacity and card translucency
+borders = true                        # panel shell outline and in-panel section cards
+border_color = "outline_variant"      # floating panel outline color: theme role token or #RRGGBB
+border_width = 1.0                    # floating panel outline width in px, 0 hides the stroke
+shadow = true                         # cast the global [shell.shadow] from panel surfaces
+launcher_placement = "floating"       # attached | floating
+clipboard_placement = "floating"      # attached | floating
 control_center_placement = "floating" # attached | floating
-wallpaper_placement      = "attached" # attached | floating
-session_placement        = "attached" # attached | floating
-launcher_position        = "center"   # auto | center | top_left | … (floating only)
-clipboard_position       = "center"   # auto | center | top_left | … (floating only)
-open_near_click_control_center = true  # for attached/floating placement, follow the bar click instead of bar-center
-open_near_click_launcher       = false # for attached/floating placement, follow the bar click instead of bar-center
-open_near_click_clipboard      = false # for attached/floating placement, follow the bar click instead of bar-center
-open_near_click_wallpaper      = false # for attached/floating placement, follow the bar click instead of bar-center
-open_near_click_session        = false # for attached/floating placement, follow the bar click instead of bar-center
+wallpaper_placement = "attached"      # attached | floating
+session_placement = "attached"        # attached | floating
+launcher_position = "center"          # auto | center | top_left | … (floating only)
+clipboard_position = "center"         # auto | center | top_left | … (floating only)
+open_near_click_control_center = true # for attached/floating placement, follow the bar click instead of bar-center
+open_near_click_launcher = false      # for attached/floating placement, follow the bar click instead of bar-center
+open_near_click_clipboard = false     # for attached/floating placement, follow the bar click instead of bar-center
+open_near_click_wallpaper = false     # for attached/floating placement, follow the bar click instead of bar-center
+open_near_click_session = false       # for attached/floating placement, follow the bar click instead of bar-center
 
 [shell.launcher]
-colorize_icons = false              # tint application icons with shell.app_icon_color
-layout = "simple"                        # full | simple; simple is search, optional category chips, and results at 560x500
-width = 760                              # full layout: panel width in pixels (560–1200)
-search_position = "top"                  # full layout: top | bottom; whole launcher toolbar position
-default_view   = "recent"                # full layout: recent | pinned | all | categories
-categories = false                       # simple layout: show the category chip row under the search field
-category_icons_only = false             # hide category labels; keep names in hover tooltips
-show_navigation_labels = true           # full layout: show Recent, Pinned, All, Categories, and Providers labels
-show_settings_button = true              # show the Settings shortcut beside search
-show_session_button = true               # show the session-actions shortcut beside search
-show_icons    = true                    # show application icons in launcher results
-show_app_origin_indicator = false       # show package origin indicators on application results
-compact       = true                    # use smaller icons and tighter result rows
-app_grid      = false                   # show grid-capable providers and the provider overview as icon grids
-track_usage   = true                    # record launcher history for Recent and usage-based sorting
-sort_by_usage = true                    # boost frequently used results
-ignore_mouse  = false                   # ignore mouse hover and clicks inside the launcher
-pinned        = []                      # ordered apps in the Pinned view, e.g. ["firefox", "code", "kitty"]
-fetch_exchange_rates = false             # refresh currency rates from third-party sources
-provider_prefix = "/"                     # common prefix character for provider trigger words (e.g. "/" or ".")
-auto_paste = "auto"                       # off | auto | ctrl_v | ctrl_shift_v | shift_insert (copy activations)
+colorize_icons = false            # tint application icons with shell.app_icon_color
+layout = "simple"                 # full | simple; simple is search, optional category chips, and results at 560x500
+width = 760                       # full layout: panel width in pixels (560–1200)
+search_position = "top"           # full layout: top | bottom; whole launcher toolbar position
+default_view = "recent"           # full layout: recent | pinned | all | categories
+categories = false                # simple layout: show the category chip row under the search field
+category_icons_only = false       # hide category labels; keep names in hover tooltips
+show_navigation_labels = true     # full layout: show Recent, Pinned, All, Categories, and Providers labels
+show_settings_button = true       # show the Settings shortcut beside search
+show_session_button = true        # show the session-actions shortcut beside search
+show_icons = true                 # show application icons in launcher results
+show_app_origin_indicator = false # show package origin indicators on application results
+compact = true                    # use smaller icons and tighter result rows
+app_grid = false                  # show grid-capable providers and the provider overview as icon grids
+track_usage = true                # record launcher history for Recent and usage-based sorting
+sort_by_usage = true              # boost frequently used results
+ignore_mouse = false              # ignore mouse hover and clicks inside the launcher
+pinned = []                       # ordered apps in the Pinned view, e.g. ["firefox", "code", "kitty"]
+fetch_exchange_rates = false      # refresh currency rates from third-party sources
+provider_prefix = "/"             # common prefix character for provider trigger words (e.g. "/" or ".")
+auto_paste = "auto"               # off | auto | ctrl_v | ctrl_shift_v | shift_insert (copy activations)
 
 # For each provider: prefix = trigger word (empty falls back to its built-in default; triggers on
 # provider_prefix + trigger, e.g. "/emo"). global = true also surfaces it in unprefixed search.
 [shell.launcher.providers.calculator]
 prefix = "calc"
-global = true                           # also show calculator results in unprefixed search
+global = true   # also show calculator results in unprefixed search
 
 [shell.launcher.providers.emoji]
 prefix = "emo"
 
 [shell.launcher.providers.session]
 prefix = "session"
-global = false                          # set true to include session actions in unprefixed search
+global = false     # set true to include session actions in unprefixed search
 
 [shell.launcher.providers.wallpaper]
 prefix = "wall"
@@ -128,60 +128,73 @@ prefix = "wall"
 prefix = "win"
 
 [shell.mpris]
-blacklist = []                      # ignore MPRIS players by bus/identity/desktop entry token
+blacklist = [] # ignore MPRIS players by bus/identity/desktop entry token
 
 [shell.window_switcher]
-colorize_icons = false              # tint application icons with shell.app_icon_color
-style = "icons"                     # carousel | compact | grid | icons
-mru = true                          # order windows by most recently used (Alt+Tab) instead of workspace layout
-show_caption = true                 # show window titles and application names below previews
-show_count = false                  # show the current and total window count above the previews
-show_app_icon = true                # show application icons over window previews
+colorize_icons = false # tint application icons with shell.app_icon_color
+style = "icons"        # carousel | compact | grid | icons
+mru = true             # order windows by most recently used (Alt+Tab) instead of workspace layout
+show_caption = true    # show window titles and application names below previews
+show_count = false     # show the current and total window count above the previews
+show_app_icon = true   # show application icons over window previews
 
 # ── Wallpaper ─────────────────────────────────────────────────────────────────
 
 [wallpaper]
-enabled             = true
-fill_mode           = "crop"        # center | crop | fit | stretch | repeat | span
-fill_color          = ""            # optional fallback/fill color: prefer a color role token; fixed hex also works
-transition          = ["fade", "wipe", "disc", "stripes", "zoom", "honeycomb", "vortex", "pixel", "diamond", "golden", "melt", "crt"]
-transition_duration = 1500          # milliseconds
-edge_smoothness     = 0.3
-transition_on_startup = false       # animate the first wallpaper at shell startup (v4-style)
-sync_transitions      = true        # all monitors use the same transition effect per change
-directory           = ""              # empty = XDG Pictures directory
-directory_light     = ""            # optional day-mode directory
-directory_dark      = ""            # optional night-mode directory
+enabled = true
+fill_mode = "crop" # center | crop | fit | stretch | repeat | span
+fill_color = "" # optional fallback/fill color: prefer a color role token; fixed hex also works
+transition = [
+    "fade",
+    "wipe",
+    "disc",
+    "stripes",
+    "zoom",
+    "honeycomb",
+    "vortex",
+    "pixel",
+    "diamond",
+    "golden",
+    "melt",
+    "crt",
+]
+transition_duration = 1500 # milliseconds
+edge_smoothness = 0.3
+transition_on_startup = false # animate the first wallpaper at shell startup (v4-style)
+sync_transitions = true # all monitors use the same transition effect per change
+directory = "" # empty = XDG Pictures directory
+directory_light = "" # optional day-mode directory
+directory_dark = "" # optional night-mode directory
 
 [wallpaper.default]
-path = ""                            # optional initial/default wallpaper path
+path = "" # optional initial/default wallpaper path
 
 [wallpaper.automation]
-enabled                    = false
-interval_seconds           = 1800    # seconds between changes
-order                      = "random" # random | alphabetical
-recursive                  = true    # include subdirectories when picking random wallpapers
+enabled = false
+interval_seconds = 1800 # seconds between changes
+order = "random"        # random | alphabetical
+recursive = true        # include subdirectories when picking random wallpapers
 
 # ── Theme ─────────────────────────────────────────────────────────────────────
 
 [theme]
 sync_color_scheme = true
-mode   = "dark"                     # dark | light | auto
-source = "wallpaper"                # builtin | wallpaper | community
-builtin = "Noctalia"                # Ayu | Catppuccin | Dracula | Eldritch | Gruvbox |
-                                    # Kanagawa | Noctalia | Nord | Rosé Pine | Tokyo-Night
+mode = "dark"            # dark | light | auto
+source = "wallpaper"     # builtin | wallpaper | community
+builtin = "Noctalia"     # Ayu | Catppuccin | Dracula | Eldritch | Gruvbox |
+# Kanagawa | Noctalia | Nord | Rosé Pine | Tokyo-Night
 # community_palette = "Noctalia"    # fetched from api.noctalia.dev, cached locally
-wallpaper_scheme    = "m3-tonal-spot" # m3-tonal-spot | m3-content | m3-fruit-salad |
-                                    # m3-rainbow | m3-monochrome | vibrant | faithful |
-                                    # dysfunctional | muted
-pure_black_dark = false             # anchor dark surfaces to true black (OLED); applies to
-                                    # every palette source, not just wallpaper-generated ones
+wallpaper_scheme = "m3-tonal-spot" # m3-tonal-spot | m3-content | m3-fruit-salad |
+# m3-rainbow | m3-monochrome | vibrant | faithful |
+# dysfunctional | muted
+pure_black_dark = false # anchor dark surfaces to true black (OLED); applies to
+# every palette source, not just wallpaper-generated ones
 
 [theme.templates]
-enable_builtin_templates            = true
-builtin_ids                = []     # opt-in; list ids with: noctalia theme --list-templates
+enable_builtin_templates = true
+builtin_ids = ["gtk4"]            # opt-in; list ids with: noctalia theme --list-templates
 enable_community_templates = true
-community_ids              = []     # fetched from api.noctalia.dev/templates, cached locally
+community_ids = []                # fetched from api.noctalia.dev/templates, cached locally
 
 [theme.templates.user.niri_focus]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/niri-focus.kdl"
@@ -196,29 +209,29 @@ output_path = "$XDG_CONFIG_HOME/niri/noctalia-focus.kdl"
 # ── Backdrop ──────────────────────────────────────────────────────────────────
 
 [backdrop]
-enabled                = false
-blur_intensity         = 0.5        # 0.0 = no blur, 1.0 = maximum
-tint_intensity         = 0.3        # 0.0 = no tint, 1.0 = opaque
+enabled = false
+blur_intensity = 0.5 # 0.0 = no blur, 1.0 = maximum
+tint_intensity = 0.3 # 0.0 = no tint, 1.0 = opaque
 
 # ── Notifications ─────────────────────────────────────────────────────────────
 
 [notification]
-colorize_icons = false             # tint app icons only; notification content images keep their colors
-enable_daemon      = true
-show_app_name      = true
-show_actions       = true           # show action buttons; when false, clicking a toast triggers its default action
-keep_dismissed_in_history = true    # set false to remove history entries when their toasts are dismissed
-group_by_app       = true           # group notifications by application in the history tab
-layer              = "top"          # top | overlay
-scale              = 1.0            # notification size multiplier applied on top of accessibility.ui_scale
+colorize_icons = false           # tint app icons only; notification content images keep their colors
+enable_daemon = true
+show_app_name = true
+show_actions = true              # show action buttons; when false, clicking a toast triggers its default action
+keep_dismissed_in_history = true # set false to remove history entries when their toasts are dismissed
+group_by_app = true              # group notifications by application in the history tab
+layer = "top"                    # top | overlay
+scale = 1.0                      # notification size multiplier applied on top of accessibility.ui_scale
 background_opacity = 0.97
-border             = true           # outline around toast cards; set false for a borderless look
-border_color       = "outline_variant"      # outline color: theme color role (e.g. "primary") or hex (e.g. "#a8b185")
-border_width       = 1              # outline stroke width in px; raise for a thicker outline
-follow_focused_output = false       # show new toasts on the focused output; visible toasts stay pinned there
+border = true                    # outline around toast cards; set false for a borderless look
+border_color = "outline_variant" # outline color: theme color role (e.g. "primary") or hex (e.g. "#a8b185")
+border_width = 1                 # outline stroke width in px; raise for a thicker outline
+follow_focused_output = false    # show new toasts on the focused output; visible toasts stay pinned there
 # monitors          = ["DP-1"]      # connector names; omit or leave empty for all monitors
-offset_x           = 20             # absolute horizontal margin from the screen edge
-offset_y           = 8              # absolute vertical margin from the screen edge
+offset_x = 20 # absolute horizontal margin from the screen edge
+offset_y = 8  # absolute vertical margin from the screen edge
 # [notification.filter.rhythmbox]
 # enabled         = true
 # match           = "rhythmbox"
@@ -236,117 +249,131 @@ offset_y           = 8              # absolute vertical margin from the screen e
 
 [osd]
 enabled = true
-position = "top_right"              # top_right | top_left | top_center | bottom_right | bottom_left | bottom_center | center_right | center_left | center
-position_vertical = "top_center"    # same options; used when orientation = "vertical"
-orientation = "horizontal"          # horizontal | vertical (volume/brightness sliders only; text popups stay horizontal)
-hide_delay_ms = 1400                # time before a popup starts hiding; range 250 to 10000 ms
-scale = 1.0                         # OSD size multiplier applied on top of accessibility.ui_scale
-background_opacity = 0.97           # background opacity of OSD popups
-border = true                       # outline around OSD popup cards; set false for a borderless look
-border_color = "outline_variant"            # outline color: theme color role (e.g. "primary") or hex (e.g. "#a8b185")
-border_width = 1                    # outline stroke width in px; raise for a thicker outline
-follow_focused_output = false       # show a new OSD on the focused output; keep it pinned until it disappears
-offset_x = 20                       # absolute horizontal margin from the screen edge
-offset_y = 8                        # absolute vertical margin from the screen edge
+position = "top_right"           # top_right | top_left | top_center | bottom_right | bottom_left | bottom_center | center_right | center_left | center
+position_vertical = "top_center" # same options; used when orientation = "vertical"
+orientation = "horizontal"       # horizontal | vertical (volume/brightness sliders only; text popups stay horizontal)
+hide_delay_ms = 1400             # time before a popup starts hiding; range 250 to 10000 ms
+scale = 1.0                      # OSD size multiplier applied on top of accessibility.ui_scale
+background_opacity = 0.97        # background opacity of OSD popups
+border = true                    # outline around OSD popup cards; set false for a borderless look
+border_color = "outline_variant" # outline color: theme color role (e.g. "primary") or hex (e.g. "#a8b185")
+border_width = 1                 # outline stroke width in px; raise for a thicker outline
+follow_focused_output = false    # show a new OSD on the focused output; keep it pinned until it disappears
+offset_x = 20                    # absolute horizontal margin from the screen edge
+offset_y = 8                     # absolute vertical margin from the screen edge
 # monitors = ["DP-1"]               # connector names; omit or leave empty for all monitors
 
 [osd.kinds]
-volume = true                       # master volume OSD toggle
-volume_output = true                # output (speaker) volume; requires volume = true
-volume_input = true                 # input (microphone) volume; requires volume = true
-brightness = true                   # display brightness changes
-wifi = true                         # Wi-Fi toggle
-bluetooth = true                    # Bluetooth toggle
-power_profile = true                # power profile changes
-caffeine = true                     # idle inhibitor (caffeine) toggle
-nightlight = true                   # night light toggle
-dnd = true                          # Do Not Disturb toggle
-lock_keys = true                    # Caps/Num/Scroll Lock changes; disable to stop polling when no widget uses them
-keyboard_layout = true              # input keyboard layout changes
-privacy = true                      # microphone/camera/screen-share capture changes
+volume = true          # master volume OSD toggle
+volume_output = true   # output (speaker) volume; requires volume = true
+volume_input = true    # input (microphone) volume; requires volume = true
+brightness = true      # display brightness changes
+wifi = true            # Wi-Fi toggle
+bluetooth = true       # Bluetooth toggle
+power_profile = true   # power profile changes
+caffeine = true        # idle inhibitor (caffeine) toggle
+nightlight = true      # night light toggle
+dnd = true             # Do Not Disturb toggle
+lock_keys = true       # Caps/Num/Scroll Lock changes; disable to stop polling when no widget uses them
+keyboard_layout = true # input keyboard layout changes
+privacy = true         # microphone/camera/screen-share capture changes
 
 # ── Lock Screen ───────────────────────────────────────────────────────────────
 
 [lockscreen]
-enabled                 = true
-grace_period_seconds    = 0           # passwordless unlock on any keypress or mouse movement for this long after locking (opt-in; default 0 = off)
-blurred_desktop         = false       # use a desktop snapshot as the lock screen background (requires wlr-screencopy)
-transition              = ["fade", "wipe", "disc", "stripes", "zoom", "honeycomb", "vortex", "pixel", "diamond", "golden", "melt", "crt"] # empty disables lock/unlock animation
-transition_duration     = 1500        # lock/unlock animation length in milliseconds
-edge_smoothness         = 0.3         # transition edge feathering (0.0 = sharp, 1.0 = soft)
-blur_intensity          = 0.5         # lock screen background blur (0.0 = none, 1.0 = maximum)
-tint_intensity          = 0.3         # strength of the tint over the lock screen background (0.0 = none, 1.0 = opaque)
-tint_color              = "surface"   # tint color: theme color role (e.g. "primary") or hex (e.g. "#a8b185")
+enabled = true
+grace_period_seconds = 0 # passwordless unlock on any keypress or mouse movement for this long after locking (opt-in; default 0 = off)
+blurred_desktop = false # use a desktop snapshot as the lock screen background (requires wlr-screencopy)
+transition = [
+    "fade",
+    "wipe",
+    "disc",
+    "stripes",
+    "zoom",
+    "honeycomb",
+    "vortex",
+    "pixel",
+    "diamond",
+    "golden",
+    "melt",
+    "crt",
+] # empty disables lock/unlock animation
+transition_duration = 1500 # lock/unlock animation length in milliseconds
+edge_smoothness = 0.3 # transition edge feathering (0.0 = sharp, 1.0 = soft)
+blur_intensity = 0.5 # lock screen background blur (0.0 = none, 1.0 = maximum)
+tint_intensity = 0.3 # strength of the tint over the lock screen background (0.0 = none, 1.0 = opaque)
+tint_color = "surface" # tint color: theme color role (e.g. "primary") or hex (e.g. "#a8b185")
 # wallpaper             = ""          # optional image path for the lock screen; empty uses the desktop wallpaper
 # monitors              = ["DP-1"]    # connectors that show the lock screen; empty shows all monitors, others stay black
 
 # ── System Monitor ────────────────────────────────────────────────────────────
 
 [system.monitor]
-enabled = false                     # sample CPU, memory, network, load, temperature, GPU VRAM, and disk statistics
-cpu_poll_seconds = 2.0              # CPU usage, CPU temperature, and load average
-cpu_freq_activity_threshold = 2.5   # GHz; value tint starts when CPU clock crosses this
-cpu_freq_critical_threshold = 4.5   # GHz; full highlight at/above this
-gpu_poll_seconds = 5.0              # GPU temperature and VRAM usage
-memory_poll_seconds = 2.0           # RAM usage
-network_poll_seconds = 3.0          # network throughput
-disk_poll_seconds = 10.0            # disk usage and swap usage; graph widgets use the fastest poll above
+enabled = false                   # sample CPU, memory, network, load, temperature, GPU VRAM, and disk statistics
+cpu_poll_seconds = 2.0            # CPU usage, CPU temperature, and load average
+cpu_freq_activity_threshold = 2.5 # GHz; value tint starts when CPU clock crosses this
+cpu_freq_critical_threshold = 4.5 # GHz; full highlight at/above this
+gpu_poll_seconds = 5.0            # GPU temperature and VRAM usage
+memory_poll_seconds = 2.0         # RAM usage
+network_poll_seconds = 3.0        # network throughput
+disk_poll_seconds = 10.0          # disk usage and swap usage; graph widgets use the fastest poll above
 
 # ── Calendar ──────────────────────────────────────────────────────────────────
 
 [calendar]
-enabled                     = true
-dedupe_events               = false         # merge an event that appears in more than one calendar into one entry
-dedupe_ignore_patterns      = []            # regexes stripped from a title before events are compared, e.g. ['\s*\(.*\)$']
-refresh_minutes             = 15
-event_date_format           = "%A %e %B"    # date format used for events
-event_time_format           = "%H:%M"       # time format used for events
+enabled = true
+dedupe_events = false # merge an event that appears in more than one calendar into one entry
+dedupe_ignore_patterns = [
+] # regexes stripped from a title before events are compared, e.g. ['\s*\(.*\)$']
+refresh_minutes = 15
+event_date_format = "%A %e %B" # date format used for events
+event_time_format = "%H:%M" # time format used for events
 
 # Notifications for upcoming events.
 
 [calendar.reminders]
-enabled              = true
-use_event_reminders  = true     # honor per-event reminders; off = always use the default lead below
-default_lead_minutes = 10       # used for events with no reminder of their own; 0 = at event start
-all_day_digest_time  = "09:00"  # one notification listing today's all-day events; "" disables it
+enabled = true
+use_event_reminders = true    # honor per-event reminders; off = always use the default lead below
+default_lead_minutes = 10     # used for events with no reminder of their own; 0 = at event start
+all_day_digest_time = "09:00" # one notification listing today's all-day events; "" disables it
 
 [control_center]
-show_avatar_border          = true          # disable to hide the accent ring around the avatar
+show_avatar_border = true # disable to hide the accent ring around the avatar
 
 # Calendar tab of the control center.
 
 [control_center.calendar]
-show_events_card            = true
-show_week_numbers           = true          # ISO 8601 week numbers in the month grid
+show_events_card = true
+show_week_numbers = true # ISO 8601 week numbers in the month grid
 
 # ── Weather ───────────────────────────────────────────────────────────────────
 
 [weather]
-enabled         = false
+enabled = false
 refresh_minutes = 30
-unit            = "celsius"         # celsius | fahrenheit
-effects         = true              # visual weather effects
+unit = "celsius"     # celsius | fahrenheit
+effects = true       # visual weather effects
 # Weather uses the coordinates resolved by [location] (see below).
 
 # ── Audio ─────────────────────────────────────────────────────────────────────
 
 [audio]
-colorize_icons = false             # tint application icons in the Control Center audio mixer
-enable_overdrive = false            # allow volume above 100% (up to 150%)
-enable_sounds = true                # master toggle for shell sounds (plugins unaffected)
-enable_volume_sounds = true         # sound on output volume changes
-enable_notification_sounds = true   # sound on notifications
-enable_power_sounds = true          # sound on charger connect or remove
-enable_screenshot_sounds = true     # sound on screenshots
-sound_volume = 0.5                  # 0.0 - 1.0
+colorize_icons = false            # tint application icons in the Control Center audio mixer
+enable_overdrive = false          # allow volume above 100% (up to 150%)
+enable_sounds = true              # master toggle for shell sounds (plugins unaffected)
+enable_volume_sounds = true       # sound on output volume changes
+enable_notification_sounds = true # sound on notifications
+enable_power_sounds = true        # sound on charger connect or remove
+enable_screenshot_sounds = true   # sound on screenshots
+sound_volume = 0.5                # 0.0 - 1.0
 sound_theme = "freedesktop"
-spectrum_frame_rate = 60            # audio visualizer updates per second (30 - 240)
+spectrum_frame_rate = 60          # audio visualizer updates per second (30 - 240)
 
 # ── Bluetooth ─────────────────────────────────────────────────────────────────
 
 [bluetooth]
-connect_when_enabled = false        # connect paired, trusted devices when Bluetooth turns on, at startup, and after resume
-connection_notifications = false    # notify when a device connects or disconnects on its own, or a connect you start fails
+connect_when_enabled = false     # connect paired, trusted devices when Bluetooth turns on, at startup, and after resume
+connection_notifications = false # notify when a device connects or disconnects on its own, or a connect you start fails
 
 # ── Brightness ────────────────────────────────────────────────────────────────
 
@@ -367,22 +394,22 @@ enable_ddcutil = true
 # ── Night Light ───────────────────────────────────────────────────────────────
 
 [nightlight]
-enabled              = true
-force                = false
-temperature_day      = 6500         # Kelvin
-temperature_night    = 4000         # Kelvin
+enabled = true
+force = false
+temperature_day = 6500   # Kelvin
+temperature_night = 4000 # Kelvin
 
 # ── Location ──────────────────────────────────────────────────────────────────
 # Single source of "where am I"; feeds Weather, Night Light, and Theme auto mode.
 
 [location]
-auto_locate      = false             # resolve coordinates from IP when true
-address          = ""                # e.g. "Toronto, ON"; geocoded when auto_locate = false
+auto_locate = false # resolve coordinates from IP when true
+address = ""        # e.g. "Toronto, ON"; geocoded when auto_locate = false
 # latitude       = 52.5200           # manual coordinates, used when auto_locate and address are off
 # longitude      = 13.4050
-custom_schedule = true      # schedule day/night from the times below instead of coordinates
-sunset         = "20:30"           # HH:MM, night start
-sunrise        = "07:30"           # HH:MM, day start
+custom_schedule = true # schedule day/night from the times below instead of coordinates
+sunset = "20:30"       # HH:MM, night start
+sunrise = "07:30"      # HH:MM, day start
 
 # ── Idle ──────────────────────────────────────────────────────────────────────
 
@@ -406,47 +433,47 @@ enabled = true
 
 [keybinds]
 validate = ["return", "kp_enter", "space"]
-cancel   = ["escape"]
-left     = ["left"]
-right    = ["right"]
-up       = ["up"]
-down     = ["down"]
+cancel = ["escape"]
+left = ["left"]
+right = ["right"]
+up = ["up"]
+down = ["down"]
 tab_next = ["tab"]
 tab_previous = ["shift+iso_left_tab"]
-delete   = ["del"]
+delete = ["del"]
 
 # ── Bar ───────────────────────────────────────────────────────────────────────
 
 [bar.default]
-layer              = "top"          # top | overlay | auto; auto uses overlay for attached panels and their closing transition
-position           = "top"          # top | bottom | left | right
-thickness          = 34
+layer = "top"            # top | overlay | auto; auto uses overlay for attached panels and their closing transition
+position = "top"         # top | bottom | left | right
+thickness = 34
 background_opacity = 1.0
-compositor_blur    = true          # false stops compositor blur for this bar
-radius             = 0
-margin_ends        = 0
-margin_edge        = 0
-padding            = 14
-widget_spacing     = 12
-scale              = 1.0
-font_scale         = 1.0            # text-only scale multiplier across widgets
-shadow             = true
-auto_hide          = false
+compositor_blur = true   # false stops compositor blur for this bar
+radius = 0
+margin_ends = 0
+margin_edge = 0
+padding = 14
+widget_spacing = 12
+scale = 1.0
+font_scale = 1.0         # text-only scale multiplier across widgets
+shadow = true
+auto_hide = false
 # auto_hide_delay_ms = 0           # delay hiding after pointer leaves, 0 to 600000 ms (On mode only)
 # smart_auto_hide    = false       # show when the active workspace is empty; hide when it has windows
 # auto_hide_reserve_space = false  # with auto_hide/smart_auto_hide: reserve layout only while the bar is visible
 # show_on_workspace_switch = true   # with auto_hide: briefly reveal when the active workspace changes
-reserve_space      = true
-capsule            = false
+reserve_space = true
+capsule = false
 # capsule_fill     = "surface_container"
 # capsule_radius   = 8.0            # omit/blank in Settings for automatic pill radius; 0.0 = square
 # capsule_opacity  = 1.0
 # capsule_border   = "outline_variant"      # uncomment for a border on all widgets
 # capsule_border_width = 1.0        # outline thickness in pixels (0-8); needs capsule_border
 
-start  = ["workspaces"]
+start = ["workspaces"]
 center = ["clock"]
-end    = [
+end = [
     "tray",
     "notifications",
     "media",
@@ -479,42 +506,46 @@ end    = [
 # ── Dock ──────────────────────────────────────────────────────────────────────
 
 [dock]
-colorize_icons = false              # tint application icons with shell.app_icon_color
-enabled             = false         # set true to activate
-position            = "bottom"      # top | bottom | left | right
-icon_size           = 48
-icon_shadow         = false
-main_axis_padding   = 16
-cross_axis_padding  = 8
-item_spacing        = 6
-background_opacity  = 0.88
-compositor_blur     = true
-radius              = 16
-radius_top_left     = 16
-radius_top_right    = 16
-radius_bottom_left  = 16
-radius_bottom_right = 16
-margin_ends         = 0
-margin_edge         = 8
-shadow              = true
-show_running        = true
-auto_hide           = false
-# smart_auto_hide   = false       # show when the active workspace is empty; hide when it has windows
-reserve_space       = true
-layer               = "top"         # top | overlay
-active_scale        = 1.0
-inactive_scale      = 0.85
-magnification       = true
-magnification_scale = 1.45
-active_opacity      = 1.0
-inactive_opacity    = 0.85
-icon_saturation     = 1.0        # 0 = grayscale, 1 = original app icon colors
-show_dots           = false
-show_instance_count = true
-launcher_position   = "none"       # none | start | end
-launcher_icon       = "grid-dots"  # Tabler glyph name
+colorize_icons = false                       # tint application icons with shell.app_icon_color
+enabled = true
+position = "bottom"                          # top | bottom | left | right
+icon_size = 48
+icon_shadow = true
+main_axis_padding = 12
+cross_axis_padding = 8
+item_spacing = 8
+background_opacity = 0.75                    # semi-transparent panel, no blur
+compositor_blur = false                      # no background blur; plain translucent fill
+border = "outline_variant"
+border_width = 1.0                           # hairline outline around the glass
+radius = 22                                  # large rounded corners
+radius_top_left = 22
+radius_top_right = 22
+radius_bottom_left = 22
+radius_bottom_right = 22
+concave_edge_corners = false                 # keep a floating pill; no flare into the screen edge
+margin_ends = 0
+margin_edge = 8
+shadow = true
+show_running = true
+auto_hide = false                            # smart auto-hide below handles hiding; don't hide on empty workspace
+smart_auto_hide = true                       # visible on empty workspace, retracts while it has windows
+auto_hide_reveal_delay_ms = 0                # reveal at once when the pointer touches the bottom edge
+reserve_space = false                        # retract as an overlay instead of reserving a gap when hidden
+layer = "top"                                # top | overlay
+active_scale = 1.0                           # no shrink; magnification alone grows icons
+inactive_scale = 1.0
+magnification = false                        # icons keep their size on hover
+magnification_scale = 1.5                    # unused when magnification is off
+active_opacity = 1.0                         # no dimming of unfocused apps
+inactive_opacity = 1.0
+icon_saturation = 1.0                        # 0 = grayscale, 1 = original app icon colors
+show_dots = true
+show_instance_count = false
+launcher_position = "start"                  # application-menu button on the left (Launchpad style)
+launcher_icon = "grid-dots"                  # Tabler glyph name
 active_monitor_only = false
-pinned              = []            # e.g. ["firefox", "code", "kitty"]
+pinned = ["org.gnome.Nautilus", "Alacritty"] # Files, Terminal
 
 # Per-monitor override example; first match wins and omitted fields inherit [dock]:
 # [dock.monitor.laptop]
@@ -576,7 +607,7 @@ enabled = false
 # Media tab of the control center.
 
 [control_center.media]
-show_visualizer = true              # PipeWire audio visualizer beside the playback controls
+show_visualizer = true # PipeWire audio visualizer beside the playback controls
 
 # Shortcut buttons shown on the right side of the dashboard (up to 6).
 # [[control_center.shortcuts]]
@@ -647,7 +678,7 @@ hidden = ["nm-applet"]
 
 [widget.network]
 # vpn_status     = "replace"         # replace | both | hidden
-show_label       = false
+show_label = false
 # show_vpn_label = false             # replace: replaces network label; both: adds VPN label
 
 [widget.volume]
@@ -663,7 +694,7 @@ scale = 0.8
 
 [widget.keyboard_layout]
 # display                 = "short"    # "short" (e.g. "DE") or "full" (full layout name)
-show_glyph                = false
+show_glyph = false
 # show_label              = true
 # hide_when_single_layout = false      # hide the widget when only one layout is configured
 # cycle_command           = ""         # custom command to cycle layouts (empty = compositor backend)
@@ -694,4 +725,4 @@ format = "{:%a, %b %d %H:%M}"
 # interactive = false                 # pass clicks/scrolls through to the bar and disable hover/tooltips
 
 # [widget.clock.actions]
-# left = "panel-toggle control-center notifications"    # open custom panels on actions 
+# left = "panel-toggle control-center notifications"    # open custom panels on actions
