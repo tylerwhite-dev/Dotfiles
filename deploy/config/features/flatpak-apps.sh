@@ -102,11 +102,76 @@ action_install_flatpak_binary() {
   status_report status.flatpak_installed
 }
 
+# Summarizes remote rows and rejects an unexpected Flathub URL or filter.
+_flatpak_remote_state() {
+  local flathub_result_name="$1"
+  local disabled_result_name="$2"
+  local fedora_result_name="$3"
+  local remotes="$4"
+  local line name url filter options fields
+
+  local -n __flatpak_flathub_result="$flathub_result_name"
+  local -n __flatpak_disabled_result="$disabled_result_name"
+  local -n __flatpak_fedora_result="$fedora_result_name"
+  __flatpak_flathub_result=0
+  __flatpak_disabled_result=0
+  __flatpak_fedora_result=0
+  while IFS= read -r line; do
+    [[ -n "$line" ]] || continue
+    name="${line%%$'\t'*}"
+    if [[ "$name" == fedora ]]; then __flatpak_fedora_result=1; fi
+    [[ "$name" == flathub ]] || continue
+    __flatpak_flathub_result=1
+    fields="${line#*$'\t'}"
+    url="${fields%%$'\t'*}"
+    fields="${fields#*$'\t'}"
+    filter="${fields%%$'\t'*}"
+    options="${fields#*$'\t'}"
+    case "${url%/}" in
+      https://dl.flathub.org/repo) ;;
+      *) return 1 ;;
+    esac
+    if [[ -n "$filter" && "$filter" != - ]]; then
+      return 1
+    fi
+    if [[ ",${options//;/,}," == *,disabled,* ]]; then
+      __flatpak_disabled_result=1
+    fi
+  done <<< "$remotes"
+}
+
+# Reports whether preparation and installation need no root privileges.
+_flatpak_no_root_required() {
+  local platform="${1:-}"
+  local remotes scope
+  local flathub_found=0 flathub_disabled=0 fedora_found=0
+  local -a selected=()
+
+  workflow_selected_packages selected flatpak_apps || return 1
+  ((${#selected[@]} > 0)) || return 0
+  command -v flatpak >/dev/null 2>&1 || return 1
+  scope="$(_flatpak_installation_scope)" || return 1
+  remotes="$(LC_ALL=C flatpak remotes "$scope" --show-disabled \
+    --columns=name,url,filter,options)" || return 0
+  _flatpak_remote_state flathub_found flathub_disabled fedora_found \
+    "$remotes" || return 0
+  if [[ "$scope" != --system ]]; then
+    return 0
+  fi
+  if ((flathub_found == 0 || flathub_disabled)); then
+    return 1
+  fi
+  if [[ "$platform" == fedora ]] && ((fedora_found)); then
+    return 1
+  fi
+  return 0
+}
+
 # Validates existing configuration before modifying remotes. Tab-separated
 # fields are parsed without IFS splitting, which would discard an empty filter.
 action_prepare_flatpak() {
-  local platform="$1" remotes line name url filter options fields scope
-  local flathub_found=0 fedora_found=0
+  local platform="$1" remotes scope
+  local flathub_found=0 flathub_disabled=0 fedora_found=0
   local -a remote_executor=(executor_run_as_root)
   local -a selected=()
   workflow_selected_packages selected flatpak_apps || return
@@ -116,29 +181,13 @@ action_prepare_flatpak() {
   [[ "$scope" != --user ]] || remote_executor=(executor_run)
   remotes="$(LC_ALL=C flatpak remotes "$scope" --show-disabled \
     --columns=name,url,filter,options)" || return
-  while IFS= read -r line; do
-    [[ -n "$line" ]] || continue
-    name="${line%%$'\t'*}"
-    if [[ "$name" == fedora ]]; then fedora_found=1; fi
-    [[ "$name" == flathub ]] || continue
-    flathub_found=1
-    fields="${line#*$'\t'}"
-    url="${fields%%$'\t'*}"
-    fields="${fields#*$'\t'}"
-    filter="${fields%%$'\t'*}"
-    options="${fields#*$'\t'}"
-    case "${url%/}" in
-      https://dl.flathub.org/repo) ;;
-      *) error_report error.flathub_configuration; return 1 ;;
-    esac
-    if [[ -n "$filter" && "$filter" != - ]]; then
-      error_report error.flathub_configuration
-      return 1
-    fi
-    if [[ ",${options//;/,}," == *,disabled,* ]]; then
-      "${remote_executor[@]}" flatpak remote-modify "$scope" --enable flathub || return
-    fi
-  done <<< "$remotes"
+  if ! _flatpak_remote_state flathub_found flathub_disabled fedora_found "$remotes"; then
+    error_report error.flathub_configuration
+    return 1
+  fi
+  if ((flathub_disabled)); then
+    "${remote_executor[@]}" flatpak remote-modify "$scope" --enable flathub || return
+  fi
   if ((flathub_found == 0)); then
     "${remote_executor[@]}" flatpak remote-add "$scope" --if-not-exists \
       flathub https://dl.flathub.org/repo/flathub.flatpakrepo || return
@@ -165,6 +214,7 @@ procedure_handler flatpak_apps action_prepare_flatpak
 procedure_finish_handler flatpak_apps action_install_flatpak_apps
 procedure_platforms flatpak_apps arch debian fedora
 procedure_requires_root flatpak_apps arch debian fedora
+procedure_ready_probe flatpak_apps _flatpak_no_root_required
 procedure_selectable flatpak_apps
 procedure_installed_probe flatpak_apps flatpak_installed_packages
 procedure_packages flatpak_apps \

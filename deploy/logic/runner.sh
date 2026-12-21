@@ -69,7 +69,7 @@ _runner_run_selected() {
     catalog_finish_handler finish_handler "$procedure_id"
     catalog_requires_root requires_root "$procedure_id" "$platform"
     catalog_ready_probe ready_probe "$procedure_id"
-    if [[ "$requires_root" == yes && -n "$ready_probe" ]] && "$ready_probe"; then
+    if [[ "$requires_root" == yes && -n "$ready_probe" ]] && "$ready_probe" "$platform"; then
       requires_root=no
     fi
     message_format label "procedure.${procedure_id}.label"

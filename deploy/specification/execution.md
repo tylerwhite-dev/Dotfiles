@@ -4,7 +4,7 @@ Define the order and effects of confirmed deployment work, including privilege c
 
 ## Root and privilege checks
 
-Interactive setup must reject execution as root. Direct `--stow` (`-s`) mode must run as the invoking user without a root check. Optional-package mode must reject root before collecting answers. Standard and preset modes must reject root before installation. For a selected procedure that needs elevated privileges, setup must prepare sudo before running the procedure.
+Interactive setup must reject execution as root. Direct `--stow` (`-s`) mode must run as the invoking user without a root check. Optional-package mode must reject root before collecting answers. Standard and preset modes must reject root before installation. For a selected procedure that needs elevated privileges, setup must prepare sudo before running the procedure unless a ready probe reports that no privileged preparation is needed.
 
 ### Start a preset as root
 
@@ -117,13 +117,20 @@ After a successful extended Homebrew batch installation, setup must run register
 
 ## Flatpak installation scope
 
-For selected Flatpak apps, setup must install the Flatpak CLI through the native package manager if missing. It must manage Flathub and install apps in user scope on WSL and in system scope on other supported Linux hosts. It must add a missing Flathub remote or enable a valid disabled one. It must stop when the existing Flathub remote has an unexpected URL or a configured filter. In Fedora system scope it must remove the `fedora` remote when present after preparing Flathub.
+For selected Flatpak apps, setup must install the Flatpak CLI through the native package manager if missing. It must manage Flathub and install apps in user scope on WSL and in system scope on other supported Linux hosts. It must add a missing Flathub remote or enable a valid disabled one. It must stop when the existing Flathub remote has an unexpected URL or a configured filter. In Fedora system scope it must remove the `fedora` remote when present after preparing Flathub. Root preparation is required only when the Flatpak CLI must be installed or a system-scope remote must be added, enabled or deleted; otherwise setup must not request sudo for authentication or remote changes.
 
 ### Install Flatpak apps on WSL
 
 - **GIVEN** the user confirms Flatpak apps in standard or optional-package mode on WSL
 - **WHEN** setup prepares Flathub and installs those apps
 - **THEN** both operations use the user Flatpak installation
+- **AND** setup requests no root privileges when the Flatpak CLI is already installed
+
+### Skip root preparation for configured Flatpak remotes
+
+- **GIVEN** Flatpak is installed, the selected scope is system, Flathub is valid and enabled, and no Fedora remote removal is required
+- **WHEN** setup prepares Flatpak and installs the selected apps
+- **THEN** setup requests no root privileges and installs apps without `sudo`
 
 ### Reject a filtered Flathub remote
 
@@ -219,7 +226,13 @@ The `git_lfs_pull` procedure must require `post_install` and run after it in the
 
 ## Linux login shell configuration
 
-The default Zsh shell procedure must change the resolved user's login shell to `/bin/zsh` only after validating the account, checking for `chsh` and verifying that `/bin/zsh` is executable.
+The default Zsh shell procedure must inspect the resolved user's login shell. When it is already `/bin/zsh`, setup must not prepare root privileges or run `chsh`. Otherwise it must change the login shell to `/bin/zsh` only after validating the account, checking for `chsh` and verifying that `/bin/zsh` is executable.
+
+### Login shell is already Zsh
+
+- **GIVEN** the resolved user's login shell is `/bin/zsh`
+- **WHEN** setup runs the default Zsh shell procedure
+- **THEN** it succeeds without requesting sudo or running `chsh`
 
 ### Handle missing Zsh
 

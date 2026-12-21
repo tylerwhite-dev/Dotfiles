@@ -44,14 +44,14 @@ done)
 | `flags.sh` | CLI argument parsing and invalid flag combinations. |
 | `scenarios.sh` | Host detection with substitute probes, scenario compatibility, presets and selection reset. |
 | `widgets.sh` | Input privacy, partial reads, inline indicators, formatted text, tree and dialog navigation, screen ownership and trap restoration. |
-| `zsh.sh` | Zsh environment setup. |
+| `zsh.sh` | Zsh login-shell setup, already-Zsh skip and root-preparation policy. |
 | `git_lfs_pull.sh` | Mocked Git LFS repository inspection and pull behavior: missing command, no LFS files, loaded objects, missing objects, inspection failure and pull failure. |
 | `config_validation.sh` | Procedure and package catalog declarations are valid, including macOS cask categories, grouped row output, installed-package probes, and declaration errors. |
 | `features.sh` | Feature discovery and explicit queue activation, packages, selection, main/finish handlers, installed-package probes, caller trap preservation, and configuration load failures in a temporary copy. |
 | `procedure_order.sh` | Queue order, disabled procedures and dependants, selection and optional filtering, empty queues, invalid queue entries, stale selection cleanup, and omitted CLT preparation. |
 | `workflow.sh` | Selection reset, platform and dependency filtering, merged package presets, defaults/probe failures with cleared outputs, stable native requirement order and deduplication, and cask command handoff. |
 | `homebrew.sh` | Installed-package probes with a mock Homebrew executable, missing Homebrew, empty results, command failures and diagnostics, and install policy passed through the real executor. |
-| `flatpak.sh` | Mocked Flatpak installation, Flathub validation, Fedora remote removal, app commands with automatic confirmation, and failures. |
+| `flatpak.sh` | Mocked Flatpak installation, Flathub validation, Fedora remote removal, app commands with automatic confirmation, root-preparation probe, and failures. |
 | `optionals.sh` | All optional lists per platform, installed-package presets, collection failure before list display, and shared runner finish-handler dispatch. |
 | `native_desktop.sh` | Linux categories and package membership, platform references, mode filtering, editable defaults, installed-package detection failures and selected native installation with substituted commands. |
 | `ui.sh` | UI output functions: detail text, single-choice menu, checkbox menu, stage headings, timeline rows. |

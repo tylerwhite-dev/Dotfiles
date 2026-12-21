@@ -124,6 +124,38 @@ action_prepare_flatpak fedora '' || actual=$?
 [[ "$actual" == 7 && "${#events[@]}" == 1 ]]
 failure=''
 
+# Root preparation is skipped only when no privileged preparation is required.
+catalog_ready_probe flatpak_ready_probe flatpak_apps
+[[ "$flatpak_ready_probe" == _flatpak_no_root_required ]]
+(
+  workflow_reset
+  available=0
+  _flatpak_no_root_required fedora
+  workflow_select_packages flatpak_apps org.telegram.desktop
+  if _flatpak_no_root_required fedora; then exit 1; fi
+  available=1
+  test_scope=--system
+  remote_rows=''
+  if _flatpak_no_root_required fedora; then exit 1; fi
+  remote_rows=$'flathub\thttps://dl.flathub.org/repo/\t\tdisabled'
+  if _flatpak_no_root_required fedora; then exit 1; fi
+  remote_rows=$'flathub\thttps://dl.flathub.org/repo/\t\tsystem'
+  _flatpak_no_root_required fedora
+  remote_rows=$'flathub\thttps://dl.flathub.org/repo/\t\tsystem\nfedora\thttps://example.org/fedora\t\tsystem'
+  if _flatpak_no_root_required fedora; then exit 1; fi
+  _flatpak_no_root_required arch
+  remote_rows=$'flathub\thttps://example.org/repo/\t\tsystem'
+  _flatpak_no_root_required fedora
+  query_status=9
+  _flatpak_no_root_required fedora
+  query_status=0
+  test_scope=--user
+  remote_rows=''
+  _flatpak_no_root_required fedora
+  remote_rows=$'flathub\thttps://dl.flathub.org/repo/\t\tdisabled\nfedora\thttps://example.org/fedora\t\tsystem'
+  _flatpak_no_root_required fedora
+)
+
 # Installation confirms prompts for each selected ID and stops on error.
 events=()
 action_install_flatpak_apps fedora ''
@@ -151,6 +183,43 @@ action_install_flatpak_apps fedora ''
 [[ "${#events[@]}" == 0 ]]
 catalog_finish_handler finish_handler flatpak_apps
 [[ "$finish_handler" == action_install_flatpak_apps ]]
+
+# The runner passes the platform to the probe and skips root only when safe.
+(
+  workflow_reset
+  workflow_select flatpak_apps yes
+  workflow_select_packages flatpak_apps org.telegram.desktop
+  test_scope=--system
+  available=1
+  query_status=0
+  ui_stage() { :; }
+  ui_success() { :; }
+  process_run() { events+=("root:$5"); }
+  remote_rows=$'flathub\thttps://dl.flathub.org/repo/\t\tsystem'
+  events=()
+  runner_run fedora Fedora ''
+  [[ "${events[*]}" == root:no ]]
+  remote_rows=$'flathub\thttps://dl.flathub.org/repo/\t\tdisabled'
+  events=()
+  runner_run fedora Fedora ''
+  [[ "${events[*]}" == root:yes ]]
+  remote_rows=$'flathub\thttps://dl.flathub.org/repo/\t\tsystem\nfedora\thttps://example.org/fedora\t\tsystem'
+  events=()
+  runner_run fedora Fedora ''
+  [[ "${events[*]}" == root:yes ]]
+  events=()
+  runner_run arch Arch ''
+  [[ "${events[*]}" == root:no ]]
+  test_scope=--user
+  remote_rows=''
+  events=()
+  runner_run debian Debian ''
+  [[ "${events[*]}" == root:no ]]
+  available=0
+  events=()
+  runner_run debian Debian ''
+  [[ "${events[*]}" == root:yes ]]
+)
 
 # Real catalog, menu and workflow hand IDs to the installer despite aliases.
 (

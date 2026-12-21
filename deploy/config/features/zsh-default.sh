@@ -24,11 +24,43 @@ _zsh_default_shell_available() {
   [[ -x /bin/zsh ]]
 }
 
+# Reads an account's login shell from the system account database.
+_zsh_default_login_shell() {
+  local result_name="$1"
+  local account="$2"
+  local entry
+
+  entry="$(getent passwd "$account")" || return 1
+  [[ -n "$entry" ]] || return 1
+  printf -v "$result_name" '%s' "${entry##*:}"
+}
+
+# Reports whether an account already logs in with /bin/zsh.
+_zsh_default_user_uses_zsh() {
+  local login_shell
+  _zsh_default_login_shell login_shell "$1" || return 1
+  [[ "$login_shell" == /bin/zsh ]]
+}
+
+# Reports whether the resolved account needs no login-shell change or root.
+_zsh_default_ready() {
+  local current_user
+  _zsh_default_current_user current_user || return 1
+  _zsh_default_user_uses_zsh "$current_user"
+}
+
 # Changes the current user's login shell to /bin/zsh with root privileges.
 action_set_zsh_default() {
   local current_user
   _zsh_default_current_user current_user || return
-  executor_require chsh || return
+
+  if _zsh_default_user_uses_zsh "$current_user"; then
+    if _zsh_default_shell_available; then
+      return 0
+    fi
+  else
+    executor_require chsh || return
+  fi
 
   if ! _zsh_default_shell_available; then
     error_report error.zsh_missing
@@ -42,6 +74,7 @@ procedure_define zsh_default
 procedure_handler zsh_default action_set_zsh_default
 procedure_platforms zsh_default arch debian fedora
 procedure_requires_root zsh_default arch debian fedora
+procedure_ready_probe zsh_default _zsh_default_ready
 message_define procedure.zsh_default.question "Set zsh as the default shell?"
 message_define procedure.zsh_default.label "Set zsh as the default shell"
 message_define procedure.zsh_default.description \

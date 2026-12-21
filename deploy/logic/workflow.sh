@@ -189,7 +189,7 @@ workflow_native_requirements() {
   fi
   for __workflow_requirements_id in "${__workflow_requirements_selected[@]}"; do
     catalog_ready_probe __workflow_requirements_ready_probe "$__workflow_requirements_id"
-    if [[ -n "$__workflow_requirements_ready_probe" ]] && "$__workflow_requirements_ready_probe"; then continue; fi
+    if [[ -n "$__workflow_requirements_ready_probe" ]] && "$__workflow_requirements_ready_probe" "$__workflow_requirements_platform"; then continue; fi
     workflow_selected_packages __workflow_requirements_packages "$__workflow_requirements_id"
     __workflow_requirements_sources=("$__workflow_requirements_id" "${__workflow_requirements_packages[@]}")
     for __workflow_requirements_index in "${!__workflow_requirements_sources[@]}"; do

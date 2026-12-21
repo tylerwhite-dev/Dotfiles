@@ -9,6 +9,11 @@ id() {
   if [[ "$1" == -un ]]; then printf '%s\n' fixture; return; fi
   [[ "$1" == -u && "$2" == fixture && "${account_available:-yes}" == yes ]]
 }
+fixture_login_shell=/bin/bash
+getent() {
+  [[ "$1" == passwd && "$2" == fixture && "${account_available:-yes}" == yes ]] || return 2
+  printf 'fixture:x:1000:1000::/home/fixture:%s\n' "${fixture_login_shell:-/bin/bash}"
+}
 executor_require() {
   [[ "$1" == chsh && "${chsh_available:-yes}" == yes ]] && return 0
   error_report error.command_missing
@@ -52,6 +57,55 @@ done
   errors=() commands=() actual=0
   action_set_zsh_default fedora '' || actual=$?
   [[ "$actual" == 1 && "${errors[*]}" == error.current_user_unknown && "${#commands[@]}" == 0 ]]
+)
+
+# The ready probe reads the login shell and does not change it.
+catalog_ready_probe zsh_ready_probe zsh_default
+[[ "$zsh_ready_probe" == _zsh_default_ready ]]
+(
+  fixture_login_shell=/bin/zsh
+  _zsh_default_ready
+  fixture_login_shell=/bin/bash
+  if _zsh_default_ready; then exit 1; fi
+  account_available=no
+  if _zsh_default_ready; then exit 1; fi
+)
+(
+  getent() { return 2; }
+  if _zsh_default_ready; then exit 1; fi
+)
+
+# An account already using /bin/zsh skips chsh and requires no root.
+(
+  fixture_login_shell=/bin/zsh
+  chsh_available=no
+  errors=() commands=() actual=0
+  action_set_zsh_default fedora '' || actual=$?
+  [[ "$actual" == 0 && "${#errors[@]}" == 0 && "${#commands[@]}" == 0 ]]
+)
+(
+  fixture_login_shell=/bin/zsh
+  shell_available=no
+  errors=() commands=() actual=0
+  action_set_zsh_default fedora '' || actual=$?
+  [[ "$actual" == 1 && "${errors[*]}" == error.zsh_missing && "${#commands[@]}" == 0 ]]
+)
+
+# Root preparation is suppressed only when the login shell is already Zsh.
+(
+  ui_stage() { :; }
+  ui_success() { :; }
+  process_run() { events+=("root:$5"); }
+  workflow_reset
+  workflow_select zsh_default yes
+  fixture_login_shell=/bin/zsh
+  events=()
+  runner_run fedora Fedora ''
+  [[ "${events[*]}" == root:no ]]
+  fixture_login_shell=/bin/bash
+  events=()
+  runner_run fedora Fedora ''
+  [[ "${events[*]}" == root:yes ]]
 )
 
 printf 'Zsh environment validation passed.\n'

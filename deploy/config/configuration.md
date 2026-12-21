@@ -65,12 +65,15 @@ add its ID to `procedure-order.sh`. No changes to `logic/` or `ui/` are needed.
 
 `settings.sh` contains shared settings; `messages.sh` contains shared messages. `requirements.sh` maps named requirements to native packages or groups per distribution. `package-requirements.sh` assigns requirements to packages, and `package-post-install.sh` assigns post-install commands. Both are loaded after the feature package declarations.
 
-`procedure_ready_probe <id> <function>` optionally registers a read-only,
-argument-free check. Return success when the procedure's target is already
-installed, or failure when installation is needed. The workflow skips native
-requirements of ready procedures before asking for approval. Other consumers
-of the same requirement are still considered. The procedure handler remains
-responsible for checking readiness again before installation.
+`procedure_ready_probe <id> <function>` optionally registers a read-only check
+that receives the current platform as its first argument; checks that do not
+use the platform ignore it. Return success when the procedure needs no
+privileged preparation, for example because its target is already installed,
+and failure when preparation is needed. The runner skips root preparation when
+a ready probe succeeds. The workflow skips native requirements of ready
+procedures before asking for approval. Other consumers of the same requirement
+are still considered. The procedure handler remains responsible for checking
+readiness again before installation.
 Feature-specific errors and statuses belong in the owning feature file.
 
 ## Adding a feature

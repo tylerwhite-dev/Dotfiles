@@ -85,7 +85,7 @@ procedure_requires_root example arch debian fedora
 procedure_packages example native example_packages
 ```
 
-Only the first three declarations are required. The procedure ID must be a lowercase identifier. Requirements may be declared in any feature loading order. When both IDs are queued, the requirement must precede its dependant in `config/procedure-order.sh`. Omitted requirements disable their dependants; unselected requirements skip dependants in the standard execution flow. `procedure_requires_root` lists the platforms that need root privileges; a procedure whose platforms are not listed runs without sudo. `procedure_finish_handler` is optional. It runs only after the main handler succeeds, with direct terminal output so interactive prompts remain visible.
+Only the first three declarations are required. The procedure ID must be a lowercase identifier. Requirements may be declared in any feature loading order. When both IDs are queued, the requirement must precede its dependant in `config/procedure-order.sh`. Omitted requirements disable their dependants; unselected requirements skip dependants in the standard execution flow. `procedure_requires_root` lists the platforms that need root privileges; a procedure whose platforms are not listed runs without sudo. `procedure_ready_probe` registers a read-only check receiving the current platform; when it succeeds, the runner skips root preparation and the workflow skips that procedure's native requirements. `procedure_finish_handler` is optional. It runs only after the main handler succeeds, with direct terminal output so interactive prompts remain visible.
 
 ### Package group
 
