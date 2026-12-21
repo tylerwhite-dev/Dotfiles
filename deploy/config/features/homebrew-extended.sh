@@ -64,7 +64,8 @@ homebrew_extended_package_defaults() {
     __homebrew_defaults_result+=(
       lazygit superfile zip btop jq typioca
       fresh-editor neovim
-      opencode pi-coding-agent
+      opencode
+      fastfetch
     )
   fi
 }
