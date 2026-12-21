@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 package_group native native_desktop_arch_apps_packages \
-  firefox alacritty ghostty veracrypt virtualbox gcolor3 gnome-calendar
+  firefox alacritty ghostty veracrypt virtualbox gcolor3 gnome-calendar nautilus
 package_group native native_desktop_arch_development_packages zed qtcreator docker
 package_group native native_desktop_arch_system_packages \
   gparted timeshift virtualbox-host-dkms linux-headers gnome-online-accounts-gtk gnome-keyring \
@@ -9,14 +9,14 @@ package_group native native_desktop_arch_system_packages \
 package_group native native_desktop_arch_dependencies_packages \
   xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-cursor
 
-package_group native native_desktop_debian_apps_packages firefox-esr alacritty
+package_group native native_desktop_debian_apps_packages firefox-esr alacritty nautilus
 package_group native native_desktop_debian_development_packages \
   build-essential qt6-base-dev qtcreator qt6-declarative-dev \
   qml6-module-qtquick qml6-module-qtquick-controls
 package_group native native_desktop_debian_system_packages gparted timeshift
 package_group native native_desktop_debian_dependencies_packages wl-clipboard wmctrl
 
-package_group native native_desktop_fedora_apps_packages firefox alacritty
+package_group native native_desktop_fedora_apps_packages firefox alacritty nautilus
 package_group native native_desktop_fedora_system_packages gparted timeshift
 package_group native native_desktop_fedora_dependencies_packages wl-clipboard wmctrl
 
@@ -41,10 +41,10 @@ native_desktop_default_packages() {
   case "$platform" in
     arch) __native_desktop_defaults_result=(
       firefox alacritty zed gnome-calendar gnome-online-accounts-gtk gnome-keyring
-      dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g
+      dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g nautilus
     ) ;;
-    debian) __native_desktop_defaults_result=(firefox-esr alacritty) ;;
-    fedora) __native_desktop_defaults_result=(firefox alacritty) ;;
+    debian) __native_desktop_defaults_result=(firefox-esr alacritty nautilus) ;;
+    fedora) __native_desktop_defaults_result=(firefox alacritty nautilus) ;;
   esac
 }
 

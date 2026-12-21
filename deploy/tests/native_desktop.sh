@@ -14,18 +14,18 @@ for index in "${!rows[@]}"; do
     headings+=("${rows[index]}")
   fi
 done
-[[ "${items[*]}" == "${packages[*]}" && "${#packages[@]}" == 27 ]]
+[[ "${items[*]}" == "${packages[*]}" && "${#packages[@]}" == 28 ]]
 [[ "${headings[*]}" == 'Applications Development System Dependencies' ]]
 declare -A seen=()
 for package in "${packages[@]}"; do
   [[ ! -v "seen[$package]" ]]
   seen["$package"]=1
 done
-[[ "${packages[*]}" == 'firefox alacritty ghostty veracrypt virtualbox gcolor3 gnome-calendar zed qtcreator docker gparted timeshift virtualbox-host-dkms linux-headers gnome-online-accounts-gtk gnome-keyring dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-cursor' ]]
+[[ "${packages[*]}" == 'firefox alacritty ghostty veracrypt virtualbox gcolor3 gnome-calendar nautilus zed qtcreator docker gparted timeshift virtualbox-host-dkms linux-headers gnome-online-accounts-gtk gnome-keyring dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g xcb-util-wm xcb-util-image xcb-util-keysyms xcb-util-renderutil xcb-util-cursor' ]]
 catalog_packages packages native_desktop debian native
-[[ "${packages[*]}" == 'firefox-esr alacritty build-essential qt6-base-dev qtcreator qt6-declarative-dev qml6-module-qtquick qml6-module-qtquick-controls gparted timeshift wl-clipboard wmctrl' ]]
+[[ "${packages[*]}" == 'firefox-esr alacritty nautilus build-essential qt6-base-dev qtcreator qt6-declarative-dev qml6-module-qtquick qml6-module-qtquick-controls gparted timeshift wl-clipboard wmctrl' ]]
 catalog_packages packages native_desktop fedora native
-[[ "${packages[*]}" == 'firefox alacritty gparted timeshift wl-clipboard wmctrl' ]]
+[[ "${packages[*]}" == 'firefox alacritty nautilus gparted timeshift wl-clipboard wmctrl' ]]
 catalog_package_rows rows kinds native_desktop fedora native
 headings=()
 for index in "${!rows[@]}"; do [[ "${kinds[index]}" != g ]] || headings+=("${rows[index]}"); done
@@ -80,9 +80,9 @@ test_platform=arch
 for test_platform in debian fedora; do
   native_desktop_default_packages defaults "$test_platform" desktop
   if [[ "$test_platform" == debian ]]; then
-    [[ "${defaults[*]}" == 'firefox-esr alacritty' ]]
+    [[ "${defaults[*]}" == 'firefox-esr alacritty nautilus' ]]
   else
-    [[ "${defaults[*]}" == 'firefox alacritty' ]]
+    [[ "${defaults[*]}" == 'firefox alacritty nautilus' ]]
   fi
   native_desktop_default_packages defaults "$test_platform" standard
   [[ "${#defaults[@]}" == 0 ]]
@@ -104,7 +104,7 @@ for SETUP_MODE in standard desktop optionals; do
     expected_presets=()
     if [[ -n "$probe_output" ]]; then expected_presets=(firefox ghostty); fi
     if [[ "$SETUP_MODE" == desktop ]]; then
-      for package in firefox alacritty zed gnome-calendar gnome-online-accounts-gtk gnome-keyring dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g; do
+      for package in firefox alacritty zed gnome-calendar gnome-online-accounts-gtk gnome-keyring dosfstools e2fsprogs btrfs-progs xfsprogs exfatprogs ntfs-3g nautilus; do
         if [[ " ${expected_presets[*]} " != *" $package "* ]]; then
           expected_presets+=("$package")
         fi
