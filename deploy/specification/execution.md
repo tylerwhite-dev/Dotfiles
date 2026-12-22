@@ -242,7 +242,7 @@ The default Zsh shell procedure must inspect the resolved user's login shell. Wh
 
 ## macOS Metal toolchain
 
-The Metal procedure must require Xcode at `/Applications/Xcode.app/Contents/Developer`. When Xcode is absent, it must report the missing installation and stop before running any command. With Xcode present, it must switch the developer directory, accept the Xcode license, run first-launch tasks, download `MetalToolchain` and verify the Metal compiler. When the selected Xcode already provides the working Metal compiler, it must report readiness without modifying the developer directory or running installation commands.
+The Metal procedure must require Xcode at `/Applications/Xcode.app/Contents/Developer`. When Xcode is absent, it must report the missing installation and stop before running any command. With Xcode present, it must switch the developer directory, accept the Xcode license, run first-launch tasks, download `MetalToolchain` and verify the Metal compiler. It must inspect the system developer-directory selection independently of an inherited `DEVELOPER_DIR` and explicitly use the required Xcode for Metal checks and installation, including privileged commands, without changing the caller's environment. When the selected Xcode already provides the working Metal compiler, it must report readiness without modifying the developer directory or running installation commands.
 
 ### Xcode is missing
 

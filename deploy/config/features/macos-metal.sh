@@ -12,11 +12,16 @@ _macos_metal_xcode_available() {
 
 # Reports whether the selected Xcode and its Metal compiler already work.
 _macos_metal_installed() {
-  local developer_dir
-  developer_dir="$(xcode-select -p 2>/dev/null)" || return 1
-  [[ "$developer_dir" == /Applications/Xcode.app/Contents/Developer ]] || return 1
-  xcrun -f metal >/dev/null 2>&1 || return 1
-  xcrun -sdk macosx metal --version >/dev/null 2>&1
+  (
+    local developer_dir
+    # Inspect the system selection without inheriting a per-shell override.
+    unset DEVELOPER_DIR
+    developer_dir="$(xcode-select -p 2>/dev/null)" || return 1
+    [[ "$developer_dir" == /Applications/Xcode.app/Contents/Developer ]] || return 1
+    export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+    xcrun -f metal >/dev/null 2>&1 || return 1
+    xcrun -sdk macosx metal --version >/dev/null 2>&1
+  )
 }
 
 # Validates Xcode and switches the active developer directory when needed.
@@ -45,11 +50,12 @@ action_install_macos_metal() {
     return 0
   fi
 
-  executor_run_as_root xcodebuild -license || return
-  executor_run_as_root xcodebuild -runFirstLaunch || return
-  executor_run xcodebuild -downloadComponent MetalToolchain || return
-  executor_run xcrun -f metal || return
-  executor_run xcrun -sdk macosx metal --version || return
+  local developer_dir=/Applications/Xcode.app/Contents/Developer
+  executor_run_as_root env DEVELOPER_DIR="$developer_dir" xcodebuild -license || return
+  executor_run_as_root env DEVELOPER_DIR="$developer_dir" xcodebuild -runFirstLaunch || return
+  executor_run env DEVELOPER_DIR="$developer_dir" xcodebuild -downloadComponent MetalToolchain || return
+  executor_run env DEVELOPER_DIR="$developer_dir" xcrun -f metal || return
+  executor_run env DEVELOPER_DIR="$developer_dir" xcrun -sdk macosx metal --version || return
   status_report status.macos_metal_ready
 }
 

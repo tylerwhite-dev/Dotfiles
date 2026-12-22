@@ -109,20 +109,74 @@ xcrun() { [[ "$metal_ready" == 1 ]]; }
 
 # The finish handler accepts the license, prepares Xcode, downloads and verifies Metal.
 metal_ready=0
+metal_env='env DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer'
 executor_run() { events+=("run:$*"); }
 events=()
 action_install_macos_metal macos ''
-[[ "${events[*]}" == 'root:xcodebuild -license root:xcodebuild -runFirstLaunch run:xcodebuild -downloadComponent MetalToolchain run:xcrun -f metal run:xcrun -sdk macosx metal --version status.macos_metal_ready' ]]
+[[ "${events[*]}" == "root:$metal_env xcodebuild -license root:$metal_env xcodebuild -runFirstLaunch run:$metal_env xcodebuild -downloadComponent MetalToolchain run:$metal_env xcrun -f metal run:$metal_env xcrun -sdk macosx metal --version status.macos_metal_ready" ]]
 
 # A failed download stops before verification and completion.
 executor_run() {
   events+=("run:$*")
-  [[ "$*" == 'xcodebuild -downloadComponent MetalToolchain' ]] && return 9
+  [[ "$*" == "$metal_env xcodebuild -downloadComponent MetalToolchain" ]] && return 9
   return 0
 }
 events=() actual=0
 action_install_macos_metal macos '' || actual=$?
-[[ "$actual" == 9 && "${events[*]}" == 'root:xcodebuild -license root:xcodebuild -runFirstLaunch run:xcodebuild -downloadComponent MetalToolchain' ]]
+[[ "$actual" == 9 && "${events[*]}" == "root:$metal_env xcodebuild -license root:$metal_env xcodebuild -runFirstLaunch run:$metal_env xcodebuild -downloadComponent MetalToolchain" ]]
+
+# A caller's developer-directory override must not redirect Metal or hide the
+# system selection. Real env processes also exercise the boundary after sudo.
+(
+  fixture_dir="$(mktemp -d)"
+  trap 'rm -rf -- "$fixture_dir"' EXIT
+  export METAL_FIXTURE_CALLS="${fixture_dir}/calls"
+  export METAL_FIXTURE_READY="${fixture_dir}/ready"
+  cat > "${fixture_dir}/xcodebuild" <<'MOCK'
+#!/usr/bin/env bash
+[[ "$DEVELOPER_DIR" == /Applications/Xcode.app/Contents/Developer ]] || exit 41
+printf '%s\n' "$*" >> "$METAL_FIXTURE_CALLS"
+if [[ "$1" == -downloadComponent ]]; then touch "$METAL_FIXTURE_READY"; fi
+MOCK
+  cat > "${fixture_dir}/xcrun" <<'MOCK'
+#!/usr/bin/env bash
+[[ "$DEVELOPER_DIR" == /Applications/Xcode.app/Contents/Developer ]] || exit 42
+[[ -f "$METAL_FIXTURE_READY" ]]
+MOCK
+  chmod +x "${fixture_dir}/xcodebuild" "${fixture_dir}/xcrun"
+  export PATH="${fixture_dir}:$PATH"
+  unset -f xcrun
+  xcode-select() { printf '%s\n' "${DEVELOPER_DIR:-$fixture_selection}"; }
+  executor_run() { "$@"; }
+  executor_run_as_root() {
+    if [[ "$1" == xcode-select ]]; then
+      fixture_selection="$3"
+    else
+      env -u DEVELOPER_DIR "$@"
+    fi
+  }
+  for inherited_dir in /Library/Developer/CommandLineTools \
+    /Applications/Xcode-beta.app/Contents/Developer \
+    /Applications/Xcode.app/Contents/Developer; do
+    export DEVELOPER_DIR="$inherited_dir"
+    fixture_selection=/Library/Developer/CommandLineTools
+    # Even a working compiler must not hide a different system selection.
+    touch "$METAL_FIXTURE_READY"
+    if _macos_metal_installed; then exit 1; fi
+    rm -f "$METAL_FIXTURE_READY"
+    action_prepare_macos_metal macos ''
+    [[ "$fixture_selection" == /Applications/Xcode.app/Contents/Developer ]]
+    : > "$METAL_FIXTURE_CALLS"
+    action_install_macos_metal macos ''
+    [[ "$(cat "$METAL_FIXTURE_CALLS")" == $'-license\n-runFirstLaunch\n-downloadComponent MetalToolchain' ]]
+    _macos_metal_installed
+    [[ "$DEVELOPER_DIR" == "$inherited_dir" ]]
+    : > "$METAL_FIXTURE_CALLS"
+    action_prepare_macos_metal macos ''
+    action_install_macos_metal macos ''
+    [[ ! -s "$METAL_FIXTURE_CALLS" && "$DEVELOPER_DIR" == "$inherited_dir" ]]
+  done
+)
 
 # A ready probe suppresses root preparation only when Metal is already installed.
 ui_stage() { :; }

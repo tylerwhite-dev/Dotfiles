@@ -58,7 +58,7 @@ done)
 | `layer_dependencies.sh` | Layering rules — config/UI/logic must not depend on forbidden modules. |
 | `app.sh` | Application scenarios with substituted environment, UI and actions; no installation commands run. |
 | `process.sh` | Completion statuses, parent-shell finish handlers, privilege preparation, animated stream output, timeouts and partial lines at EOF. |
-| `macos.sh` | Mocked CLT readiness/installation, Metal toolchain preparation and verification, platform filtering, preservation of unrelated preferences and current-user app restarts. No macOS installation or preference commands run. |
+| `macos.sh` | Mocked CLT readiness/installation, Metal toolchain preparation and verification with inherited developer-directory overrides and a simulated sudo environment reset, platform filtering, preservation of unrelated preferences and current-user app restarts. No macOS installation or preference commands run. |
 
 ## Manual UI tests (interactive)
 
