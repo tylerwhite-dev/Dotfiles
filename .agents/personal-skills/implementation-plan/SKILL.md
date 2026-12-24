@@ -1,38 +1,57 @@
 ---
 name: implementation-plan
-description: Write source-grounded implementation plans organized by file, explaining what changes, why, and how the changes interact. Use when the user wants to review a concrete code change plan before implementation.
+description: Write source-grounded implementation plans organized by file, explaining what changes, why, and how the changes interact. Use when the user requests a concrete technical or code change plan before implementation, or asks to revise an existing plan.
 ---
 
 # Implementation plans
 
-For code changes, produce a file-by-file plan that the user can review before edits. For other technical plans, choose a structure appropriate to the task instead of inventing source files or code changes. Write in the user's language.
+Write in the user's language. Produce a reviewable plan, not an implementation. For non-code technical tasks, use an appropriate structure instead of inventing source files.
 
-## Investigation and scope
+## 1. Establish scope
 
-Read project instructions and inspect the relevant code before proposing changes. Trace inputs through callers, state owners, transformations, and consumers, including initialization, persistence, or asynchronous boundaries when relevant. Read the bodies on both sides of the proposed change and look for existing mechanisms that can be reused. Focus on the paths needed to choose and explain the design.
+- Use explicit task descriptions, paths, and constraints first. With no arguments, use the current task. If several distinct tasks were discussed, identify those not yet implemented; clarify which pending tasks belong in the plan when scope is unclear. Treat completed changes as the current baseline, not additional planned work.
+- Establish the intended behavior, constraints, and acceptance criteria from the request and current context. Ask only about unresolved ambiguities that materially affect scope, behavior, or design. Resolve routine technical choices independently.
+- Retrieve GitLab task details only on explicit request or when the user supplies a task link. A task number alone does not authorize retrieval.
+- Respect the current repository, checkout, project instructions, and existing working-tree changes. Do not assume the committed version is the current implementation.
 
-Choose the smallest sufficient solution. Prefer the existing owner of the data or responsibility, and avoid unnecessary state, functions, types, dependencies, layers, and unrelated refactoring. Do not sacrifice correctness, clarity, or existing boundaries for fewer lines, and do not duplicate logic merely to avoid a small shared change. Explain why a new entity or mechanism is needed when existing code cannot handle the responsibility cleanly.
+## 2. Investigate the relevant architecture
 
-Distinguish inspected facts from proposals. Verify existing symbols and locations, never invent line numbers, and label new paths as proposed. Use clickable absolute file links where supported. If the source or a material fact is unavailable, state the uncertainty and what evidence would resolve it.
+Reuse current, reliable findings from the conversation. Re-read only missing, changed, or potentially stale evidence; do not repeat searches already resolved. Read applicable project instructions and relevant source before proposing changes.
 
-For a planning-only request, do not modify application code or begin implementation. Respect session and project restrictions on checks, builds, installation, deployment, and commits. If implementation is already authorized, honor any agreed review checkpoint without requesting duplicate permission. Show the plan in the conversation; save a separate file only when requested or required by the project.
+Aim for medium-depth, task-proportional architectural understanding: identify participating components, responsibility and state ownership, dependencies, inputs, transformations, consumers, and relevant lifecycle, persistence, or asynchronous boundaries. Trace the actual affected paths and read implementations on both sides of changed contracts. Find reusable mechanisms and the best integration point for new code, or localize a defect to its cause rather than merely its symptom.
 
-## Plan
+Stop when the evidence is sufficient to justify the integration point or defect localization, identify affected files and contracts, and explain consequential dependencies and behavior. Expand only to resolve a material gap; do not audit the entire repository or impose an arbitrary file count. For a small local change, a short trace may suffice.
 
-Start with a concise recommended approach and any decisions needed to understand its scope. Organize the changes by file, in implementation order when useful. For each file, identify the relevant class, function, or block and explain:
+Distinguish verified facts from hypotheses and proposals. Verify existing symbols and locations, never invent line numbers, and label new paths as proposed. Use clickable absolute file links where supported. If source or material evidence is unavailable, state the limitation and what would resolve it; do not present guesses as verified findings.
 
-- What behavior or contract will change.
-- Why the change belongs there and how it relates to the other affected code.
-- The consequential implementation choices, such as state ownership, defaults, lifecycle, error handling, or compatibility, when applicable.
+## 3. Choose the design
 
-Make each entry concrete enough to review, using actual source names. Name proposed fields, types, or method contracts when they affect behavior or integration, but leave incidental local naming and implementation details for coding. Mention unchanged callers only when that clarifies the scope.
+Choose the smallest sufficient solution. Prefer existing owners and mechanisms; avoid unnecessary state, functions, types, layers, dependencies, and unrelated refactoring. Do not sacrifice correctness, clarity, or existing boundaries for fewer lines or duplicate logic to avoid a small shared change. Justify new architectural entities.
 
-Scale detail to the task. A local change may need only a few sentences. A change across components may need contracts, data flow, and relevant failure cases. Describe changes in prose by default; include short language-tagged code excerpts when they make an algorithm, contract, ordering, or consequential decision easier to assess, or when the user requests code. Do not write full implementations merely to satisfy the format. Distinguish excerpts of existing code from proposed code.
+Avoid new dependencies by default, but propose a dependency-based option when it substantially simplifies the implementation or replaces complex custom code. Explain the benefit, compatibility, limitations, and maintenance tradeoffs; flag the dependency for user approval before adoption. Do not install it during planning.
 
-Explain the order of calls or data flow when it matters, especially for asynchronous work, initialization, persistence, or interactions across files. Inspect the actual queue or serialization mechanism before claiming ordering guarantees. Use a diagram only when requested or when it makes a complex interaction clearer.
+Recommend one approach. Discuss alternatives only when meaningful tradeoffs affect the decision. Flag consequential API changes, migrations, data-loss risks, or architectural changes for review. Report unrelated problems separately without adding fixes to the plan.
 
-Briefly describe focused verification of the resulting behavior: starting conditions, actions, and observable results where helpful. Cover the full behavior rather than repeating a test for every file. Give exact commands only when verified from the project, and distinguish proposed checks from checks actually performed. Inspection alone does not establish compilation, device behavior, persistence, or migration guarantees.
+## 4. Present the plan
 
-Resolve routine choices using the code and task context. Recommend a specific approach; discuss alternatives only when their tradeoffs matter to the decision. Ask about missing information only when it could materially change the design and cannot be resolved through inspection.
+Start with the goal, recommended approach, and material decisions. Organize code changes by file, in implementation order where useful. For each file, identify the actual or proposed class, function, or block and explain:
 
-Before presenting the plan, check that the file entries and any event sequence agree, that the design covers the requested behavior, and that each proposed addition has a concrete purpose. Remove unnecessary complexity and boilerplate while preserving important risks and uncertainty.
+- What behavior or contract changes.
+- Why the change belongs there and how it relates to other affected code.
+- Consequential choices: state ownership, defaults, lifecycle, error handling, and compatibility, where applicable.
+
+Scale detail to the task. Use actual source names and name proposed fields, types, and method contracts when they affect integration. Leave incidental local naming for coding. Mention unchanged callers only when useful.
+
+Use prose by default. Include short language-tagged excerpts to clarify complex algorithms, ordering, or contracts, and preferably show the essential architectural entities (interfaces, classes, state models, or public signatures) when they are important to reviewing the design. Omit boilerplate and full implementations. Distinguish existing code from proposed code.
+
+Explain call order and data flow when consequential, especially across asynchronous, initialization, or persistence boundaries. Inspect the actual queue or serialization mechanism before claiming ordering guarantees. Use diagrams only when requested or when they clarify complex interactions.
+
+Describe focused verification: starting conditions, actions, and observable results. Cover behavior rather than repeating checks for each file. Give exact commands only when verified from the project. Separate proposed checks from completed checks; inspection alone does not establish compilation, runtime behavior, persistence, or migration guarantees.
+
+Before presenting, check consistency across file entries and event sequences, coverage of requested behavior, and the purpose of each addition. Include only material risks, assumptions, and unresolved decisions. Show the plan in the conversation; save a separate file only when requested or required by the project.
+
+## 5. Revise or hand off
+
+When revising an existing plan, reuse verified findings and unchanged decisions. Update only affected sections and their dependent contracts, data flows, and verification steps. Recheck overall consistency without repeating unrelated investigation.
+
+Do not modify application code, run builds or tests, install dependencies, deploy, or commit as part of planning. Run builds or tests only when explicitly requested and permitted. Respect project and session restrictions. Approval of a plan alone does not authorize implementation; wait for explicit permission to implement. If implementation was already explicitly authorized, honor any agreed review checkpoint without requesting duplicate permission.
