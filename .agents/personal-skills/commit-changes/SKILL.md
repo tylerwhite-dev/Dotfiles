@@ -1,62 +1,53 @@
 ---
 name: commit-changes
-description: Suggest commit messages or prepare and execute an approved Git commit plan. Use only when explicitly requested for commit work.
+description: Suggest commit messages or prepare and execute an approved Git commit plan for current-task or explicitly selected changes. Use only when explicitly requested for commit work.
 ---
 
 # Git commit preparation
 
-Skill maintenance is not commit work. Use the user's language for explanations and repository conventions for commit messages.
+Use the user's language for explanations and repository conventions for messages. Skill maintenance is not commit work.
 
-## Mode and scope
+## Resolve scope
 
-- **Suggestions only:** Inspect the selected changes and return messages. Do not stage or commit.
-- **Commit existing changes:** A bare `$commit-changes` means prepare a plan and execute it after approval. Do not edit application code.
-- **Edit and commit:** Make the requested edits, then follow this workflow.
-
-Commit work does not independently authorize builds, tests, installation, deployment, or unrelated edits. Ordinary hooks may run within project and session restrictions; disclose a known conflict before committing. Never bypass hooks without explicit authorization.
+- Bare invocation: prepare commits for changes belonging to the current task. Use conversation context and known edits; never assume all dirty files belong to the task. If task ownership cannot be established, ask one focused question.
+- Explicit paths, hunks, or `all` override the default scope. `all` includes tracked and relevant untracked changes, subject to safety exclusions. `single` or `split` controls grouping; `staged` explicitly selects staged content. A numeric argument is a task ID, not a path.
+- Suggestions only: return messages without staging or committing. Edit and commit: perform only explicitly requested edits, then follow this workflow.
+- Ignore existing staging when choosing scope unless explicitly requested; preserve unrelated staged content throughout execution. Inspect staged and unstaged states separately when needed to detect overlapping changes.
+- Resolve task ID from explicit arguments, current task context, then unambiguous branch naming. Ask only if conflicting references remain material. Omit unknown IDs. Never read tasks from GitLab or query remote issue trackers.
 
 ## Inspect and plan
 
-1. Establish the repository, checkout, HEAD, and selected scope. Read status, complete staged and unstaged diffs, and relevant untracked files. Record unrelated changes; inspect their contents only when needed to separate them. Check nested repositories when their contents or references are involved. Stop on unresolved conflicts. Ask only about material ambiguity that inspection cannot resolve.
-2. Follow message conventions in this order: user instructions, repository rules, then recent relevant history. If none exists, use Conventional Commits. Do not invent task references. Keep subjects concise; add a body for a non-obvious reason or constraint. Validate with locally available commitlint when configured and allowed, without installing it.
-3. Group independently meaningful and revertible purposes, keeping supporting code and tests together. Honor explicit grouping. For partial-file commits, identify the included hunks and intermediate contents.
-4. Internally record enough of the reviewed content and index state to detect changes before execution, including modes, binary content, and submodule references where relevant.
-5. Show the repository and ordered commits, each with selected paths or hunks and its complete message in a separate fenced `text` block.
+1. Identify repository, worktree, branch and HEAD; inspect status and diff summaries first. Stop if no selected changes. Ask if the target repository or scope is materially ambiguous. For unusual Git states read `references/edge-cases.md`.
+2. Read complete selected staged/unstaged changes and relevant untracked contents, including modes, binaries and submodule references where applicable. Inspect unrelated contents only to separate or preserve them. Do not review the whole project or repeat semantic analysis of unchanged content.
+3. Perform the targeted safety and cleanliness check below. Resolve exclusions before approval.
+4. Follow message conventions in order: explicit user instructions, repository rules, then at most 15 recent relevant commits (normally 10–15, fewer if sufficient). Otherwise use Conventional Commits. Keep subjects concise; add a body only for meaningful reasons or constraints. Preserve user-supplied exact messages. Never invent task references.
+5. Prefer the minimum number of logically complete, independently revertible commits. Keep implementation, supporting tests, documentation and required dependencies together. Split independent purposes or tasks; honor explicit grouping. For partial files identify exact included hunks and intermediate contents.
+6. Record reviewed content and index state sufficient for later verification, using object IDs, modes, hashes or expected trees where possible. Show repository, ordered commits, selected paths/hunks, complete messages in separate fenced `text` blocks, and exclusions/warnings. Do not ask about decisions that can safely be proposed in this plan.
+
+## Targeted safety and cleanliness check
+
+Inspect selected changes and new candidate files for secrets, private keys, tokens, build outputs, logs, caches, dumps, temporary files, unexpected binaries/archives, local-only configuration, and newly enabled unsafe developer features (debug/admin panels, auth bypass, disabled certificate/security checks, test overrides, sensitive logging). Distinguish intentional tracked dependencies, generated sources and fixtures from accidental artifacts using repository conventions. Do not flag ordinary debug code solely because it exists; focus on unsafe activation or exposure.
+
+Report suspicious findings before approval with path, line when applicable, reason and consequence; never reproduce secret values. Exclude suspicious files or separable hunks from the proposed plan. Block inclusion of detected secrets. For enabled unsafe developer features, explicitly ask for a decision before including them; if safe separation is impossible, stop and explain. Do not delete files, edit code, or change ignore rules to fix findings without a separate request. This is a targeted check, not code review or a guarantee of security.
 
 ## Approve and wait
 
-Existing explicit approval covers the plan when its contents, grouping, order, and full messages were already agreed. Otherwise request approval after showing the plan, using `request_user_input_async` when available and suitable, or chat. Accept unambiguous approval through either channel.
+Request one approval for the entire ordered plan unless its exact contents, grouping, order and full messages were already explicitly approved. Use request_user_input_async when available and suitable, otherwise chat. Leave real index and history unchanged until approval. Prompt delivery, accepted tool calls, preselection and elapsed time are not consent. If waiting requires ending the turn, return the complete pending plan and resume after explicit approval. Refusal or stop cancels execution.
 
-Until approval, leave the real index and history unchanged. Prompt delivery, `accepted: true`, preselection, and elapsed time are not consent. Use a supported waiting mechanism; if the turn must end, include the complete pending plan in the final response and resume after the reply. No answer leaves the plan pending; a clear refusal or stop cancels execution.
-
-One approval covers the sequence. Changed contents, grouping, order, or message meaning require a revised plan and fresh approval. Meaning-preserving typo corrections and safe retries do not; disclose message corrections and honor requests for exact text.
+Changed contents, grouping, order or message meaning require revised approval. Meaning-preserving typo corrections and safe retries do not; disclose corrections and honor exact text requests.
 
 ## Execute and verify
 
-Before each commit, check that the checkout, expected HEAD, index, and selected content still match the reviewed state, accounting for earlier verified commits.
+Do not run builds, tests, linters, installations or deployments without a separate request. Allow ordinary hooks within project/session restrictions; disclose known conflicts before committing. Never bypass hooks without explicit authorization. Do not push, amend, reset, stash, switch branches or pull as part of this workflow.
 
-For the ordinary case without unrelated staged changes:
+Before each commit verify checkout, expected HEAD, index and selected content against the reviewed state, accounting for previous verified commits. Use hashes/object IDs where sufficient rather than rereading unchanged diffs semantically.
 
-1. Stage only the approved paths or hunks. Do not stage a whole file containing excluded changes.
-2. Read the actual staged diff and verify that it contains exactly the approved changes, including relevant modes and non-text entries.
-3. Commit using `git commit -F` or separate `-m` arguments to preserve message newlines. Allow hooks to run.
-4. Verify the resulting parent, full message, and committed changes, plus any hook effects on the index and working tree, before proceeding.
+For ordinary commits without unrelated staged changes:
+1. Stage only approved paths or hunks; never stage an entire file containing excluded changes.
+2. Verify actual staged content exactly matches approved content, including modes and non-text entries.
+3. Commit using `git commit -F` or separate `-m` arguments to preserve newlines. Allow hooks to run.
+4. Verify parent, full message, committed tree and hook effects on index and working tree before proceeding.
 
-### Unrelated staged changes or complex splits
+If unrelated staged changes or complex splits cannot be safely handled by the ordinary procedure, read `references/complex-commits.md` before writing. On errors, unexpected changes, hook modifications or partial failures, read `references/recovery.md` before retrying.
 
-Use this branch only when the ordinary procedure cannot exclude and preserve other staged work. Keep temporary indexes and recovery material outside the working tree.
-
-- Record original index entries by path, stage, mode, and object ID. Prepare exact intermediate content for shared files and expected commit trees for complex splits.
-- Use a temporary index initialized from the expected HEAD and containing only the approved commit content. Scope `GIT_INDEX_FILE` to the intended commands. Verify the temporary index before committing.
-- Before creating the commit, establish how to retain unrelated staged hunks while updating committed entries in the real index. If the composition cannot be verified, explain the specific conflict and stop.
-- After verifying the commit, recheck the real index and update only the approved affected entries to the expected state. Never replace it wholesale with the temporary index. Preserve excluded staged and working-tree changes.
-
-## Errors and result
-
-On an error, unexpected change, or hook-modified content, pause writes and inspect HEAD, index, and selected content. A failed command may still have created a commit: verify it before retrying. Read errors are not evidence of absent entries.
-
-Continue under existing approval only when the state is understood and the approved plan remains valid. Otherwise revise the plan and seek approval. Do not automatically fix hook failures, reset the index, or amend commits to recover. After a user stop, resume only on an explicit request.
-
-Finally verify status and preservation of unrelated work. Remove only this run's unnecessary scratch files; retain and identify material needed for recovery after a partial failure.
-
-For suggestions, return the messages. After execution, report verified hashes and subjects, checks performed, remaining planned commits, and unexpected or unverified state. Repeat full message bodies only on request.
+Finally verify status and preservation of unrelated work. Remove only unnecessary scratch files created by this run; retain and identify recovery material. Report verified hashes and subjects, checks performed, exclusions, remaining planned commits and unexpected or unverified state. Repeat full message bodies only on request.
