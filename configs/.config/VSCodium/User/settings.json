@@ -1,3 +1,6 @@
+/**
+code --install-extension alefragnani.project-manager
+*/
 {
   // UI
   // "window.zoomLevel": 0.3,
@@ -25,8 +28,6 @@
   "diffEditor.ignoreTrimWhitespace": false,
   "files.autoSave": "afterDelay",
   // TERMINAL
-  "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font'",
-
   // flatpak vscode fix
   "terminal.integrated.defaultProfile.linux": "Host Zsh",
   "terminal.integrated.profiles.linux": {
@@ -41,14 +42,9 @@
       ]
     }
   },
+
   // FONT
-  "editor.minimap.showSlider": "always",
   "editor.fontFamily": "'JetBrainsMono Nerd Font'",
   "editor.fontLigatures": true,
   // font is correct if you see ligatures and symbols: <=> 
-  // EXTENSIONS
-  "todo-tree.filtering.includeHiddenFiles": true,
-  "todo-tree.tree.showCountsInTree": true,
-  "todo-tree.filtering.excludeGlobs": ["**/node_modules", "**/.git"],
-  "cSpell.language": "en,ru"
 }
