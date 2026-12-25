@@ -4,7 +4,8 @@ package_group brew_cask homebrew_fonts \
   font-jetbrains-mono-nerd-font font-hack-nerd-font \
   font-zed-mono-nerd-font font-meslo-lg-nerd-font \
   font-adwaita-mono-nerd-font font-commit-mono-nerd-font \
-  font-fira-code-nerd-font
+  font-fira-code-nerd-font \
+  font-adwaita-sans font-inter font-roboto
 
 package_category brew_cask all_fonts "All" homebrew_fonts
 
@@ -30,8 +31,8 @@ procedure_selectable homebrew_fonts
 procedure_installed_probe homebrew_fonts homebrew_fonts_installed_packages
 procedure_packages homebrew_fonts brew_cask all_fonts
 message_define procedure.homebrew_fonts.question \
-  "Select Nerd Fonts to install using Homebrew:"
+  "Select fonts to install using Homebrew:"
 message_define procedure.homebrew_fonts.label \
-  "Install Nerd Fonts"
+  "Install Fonts"
 message_define procedure.homebrew_fonts.description \
-  "Select the Nerd Fonts to install as Homebrew casks."
+  "Select the fonts to install as Homebrew casks."

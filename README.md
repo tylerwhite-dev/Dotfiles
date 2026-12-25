@@ -23,9 +23,9 @@ Pass at most one flag per run:
 | Flag | Description | Mandatory procedures | Optional package lists |
 | --- | --- | --- | --- |
 | `--minimal` | Select the minimal preset. | Native packages, Zsh as default shell, Homebrew, core CLI tools, dotfiles | Extended Homebrew |
-| `--desktop` | Select the Linux desktop preset. | Native packages, yay on Arch, Zsh as default shell, Homebrew, core CLI tools, dotfiles | Native desktop packages, Nerd Fonts, extended Homebrew, Flatpak apps |
+| `--desktop` | Select the Linux desktop preset. | Native packages, yay on Arch, Zsh as default shell, Homebrew, core CLI tools, dotfiles | Native desktop packages, Fonts, extended Homebrew, Flatpak apps |
 | `--wsl` | Select the WSL preset. | Native packages, yay on Arch, Zsh as default shell, Homebrew, core CLI tools, dotfiles | Extended Homebrew |
-| `--mac` | Select the macOS preset. | Apple Command Line Tools, Xcode Metal toolchain, Finder preferences, Spaces order, Homebrew, core CLI tools, dotfiles | Nerd Fonts, extended Homebrew, Homebrew casks |
+| `--mac` | Select the macOS preset. | Apple Command Line Tools, Xcode Metal toolchain, Finder preferences, Spaces order, Homebrew, core CLI tools, dotfiles | Fonts, extended Homebrew, Homebrew casks |
 | `-s`, `--stow` | Apply dotfiles immediately with Stow, without the questionnaire. | — | — |
 | `-a`, `--add-optionals` | Select optional packages for the current environment. | — | Depends on the environment |
 | `-h`, `--help` | Show usage and available flags. | — | — |
