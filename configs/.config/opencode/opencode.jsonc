@@ -1,13 +1,32 @@
 {
   "$schema": "https://opencode.ai/config.json",
 
+  "experimental": {
+    "todo": true
+  },
+  
   "update": "disable",
 
   "model": "opencode/deepseek-v4.1-flash-free",
 
-  "compaction": { "auto": true },
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 16384 },
+    "buffer": "12%",
+  },
 
   "permissions": [
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "allow",
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "allow",
+    },
+    
     { "action": "shell", "resource": "*", "effect": "allow" },
 
     { "action": "shell", "resource": "rm*", "effect": "ask" },
