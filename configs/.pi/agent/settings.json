@@ -8,7 +8,7 @@
   "hideThinkingBlock": true,
   "editorPaddingX": 1,
   "packages": [
-    "git:github.com/vampaz/pi-custom-provider-lmstudio",
+    "npm:pi-local-server",
     "npm:pi-web-access",
     "npm:pi-permission-modes",
     "npm:pi-rewind",
@@ -18,5 +18,10 @@
     "npm:pi-rtk-optimizer",
     "npm:pi-context-view",
     "npm:pi-tps-meter"
-  ]
+  ],
+  "terminal": {
+    "showTerminalProgress": false,
+    "clearOnShrink": false
+  },
+  "doubleEscapeAction": "none"
 }
