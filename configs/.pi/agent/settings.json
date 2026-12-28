@@ -1,5 +1,12 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "tuiMode": "fullscreen",
+  "fullscreenExitOutput": "resume-hint",
+  "fullscreenScrollbar": "auto",
+  "theme": "dark",
+  "quietStartup": true,
+  "hideThinkingBlock": true,
+  "editorPaddingX": 1,
   "packages": [
     "git:github.com/vampaz/pi-custom-provider-lmstudio",
     "npm:pi-web-access",
@@ -8,6 +15,8 @@
     "npm:pi-question-tool",
     "npm:@capdiem/pi-todo",
     "npm:pi-lsp",
-    "npm:pi-rtk-optimizer"
+    "npm:pi-rtk-optimizer",
+    "npm:pi-context-view",
+    "npm:pi-tps-meter"
   ]
 }
