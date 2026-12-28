@@ -178,6 +178,10 @@ action_install_homebrew_fonts macos '' >/dev/null
   workflow_select_packages homebrew_extended rtk-ai/tap/rtk
   action_install_homebrew_extended macos ''
   [[ "$calls" == 'brew:tap rtk-ai/tap|brew:install rtk-ai/tap/rtk|' ]]
+  calls=''
+  workflow_select_packages homebrew_extended SurgeDM/tap/surge
+  action_install_homebrew_extended macos ''
+  [[ "$calls" == 'brew:tap SurgeDM/tap|brew:trust --tap SurgeDM/tap|brew:install SurgeDM/tap/surge|' ]]
 )
 
 # Homebrew preparation never installs formulae; the menu owns all formula choices.

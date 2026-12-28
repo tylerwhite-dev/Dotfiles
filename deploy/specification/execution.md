@@ -73,7 +73,7 @@ Setup must use the configured Homebrew executable when available. For a new Linu
 
 ## Extended Homebrew package installation
 
-The extended package installer must suppress upgrades of installed packages. It must tap and trust `sdkman/tap` before installing a selection that contains `sdkman-cli`. It must tap `rtk-ai/tap` before installing a selection that contains `rtk-ai/tap/rtk`.
+The extended package installer must suppress upgrades of installed packages. It must tap and trust `sdkman/tap` before installing a selection that contains `sdkman-cli`, and `SurgeDM/tap` before installing `SurgeDM/tap/surge`. It must tap `rtk-ai/tap` before installing a selection that contains `rtk-ai/tap/rtk`.
 
 ### Install sdkman-cli through Homebrew
 

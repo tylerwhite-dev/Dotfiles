@@ -12,7 +12,7 @@ package_group brew util_tools \
   nvtop btop macmon \
   hexyl dust duf fd ripgrep jq \
   typtea typioca \
-  rtk-ai/tap/rtk
+  rtk-ai/tap/rtk aria2 SurgeDM/tap/surge
 
 package_group brew dev_tooling \
   fresh-editor neovim lazydocker \
@@ -38,6 +38,7 @@ package_alias brew hf "hugging face"
 package_alias brew zsh-autosuggestions "zsh suggestions"
 package_alias brew zsh-syntax-highlighting "zsh syntax"
 package_alias brew rtk-ai/tap/rtk "rtk"
+package_alias brew SurgeDM/tap/surge "surge"
 
 # Supplies defaults when the earlier Zsh procedure was selected, plus the
 # larger CLI set for the WSL, desktop and macOS presets. The minimal preset
@@ -92,6 +93,10 @@ action_install_homebrew_extended() {
   fi
   if [[ " ${selected[*]} " == *" rtk-ai/tap/rtk "* ]]; then
     executor_brew tap rtk-ai/tap || return
+  fi
+  if [[ " ${selected[*]} " == *" SurgeDM/tap/surge "* ]]; then
+    executor_brew tap SurgeDM/tap || return
+    executor_brew trust --tap SurgeDM/tap || return
   fi
 
   HOMEBREW_NO_INSTALL_UPGRADE=1 \
