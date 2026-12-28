@@ -8,6 +8,10 @@ List configured remotes.
 flatpak remotes
 ```
 
+```sh
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+```
+
 See [Fedora](fedora.md#remove-the-fedora-flatpak-remote) for removing its preconfigured remote.
 
 ## Maintenance
