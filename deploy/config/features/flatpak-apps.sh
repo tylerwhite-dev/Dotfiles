@@ -2,7 +2,7 @@
 
 package_group flatpak internet \
   org.telegram.desktop org.qbittorrent.qBittorrent com.mattermost.Desktop \
-  org.mozilla.firefox com.discordapp.Discord com.google.Chrome org.gnome.Weather
+  org.mozilla.firefox com.discordapp.Discord com.google.Chrome org.gnome.Weather net.agalwood.Motrix
 package_group flatpak work_media \
   md.obsidian.Obsidian com.bitwarden.desktop org.videolan.VLC \
   io.bassi.Amberol org.gnome.Snapshot com.github.johnfactotum.Foliate \
@@ -23,6 +23,7 @@ package_alias flatpak org.mozilla.firefox "Firefox"
 package_alias flatpak com.discordapp.Discord "Discord"
 package_alias flatpak com.google.Chrome "Chrome"
 package_alias flatpak org.gnome.Weather "Weather"
+package_alias flatpak net.agalwood.Motrix "Motrix"
 package_alias flatpak md.obsidian.Obsidian "Obsidian"
 package_alias flatpak com.bitwarden.desktop "Bitwarden"
 package_alias flatpak org.videolan.VLC "VLC"

@@ -3,7 +3,7 @@
 package_group brew_cask internet \
   firefox google-chrome librewolf zen ungoogled-chromium tor-browser \
   telegram whatsapp discord slack zoom \
-  qbittorrent amneziavpn
+  qbittorrent amneziavpn motrix
 package_group brew_cask work_media \
   obsidian libreoffice \
   bitwarden veracrypt \
