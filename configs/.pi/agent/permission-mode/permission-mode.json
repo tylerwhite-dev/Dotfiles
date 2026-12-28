@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/wynainfo/pi-permission-modes/main/schemas/permission-mode.schema.json",
   "defaultMode": "build",
-  "cycleOrder": ["plan", "build", "yolo"],
+  "cycleOrder": ["plan", "build"],
   "modes": {
     "build": {
       "permission": {
