@@ -12,7 +12,7 @@ package_group brew util_tools \
   nvtop btop macmon \
   hexyl dust duf fd ripgrep jq \
   typtea typioca \
-  rtk-ai/tap/rtk aria2 SurgeDM/tap/surge
+  rtk-ai/tap/rtk
 
 package_group brew dev_tooling \
   fresh-editor neovim lazydocker \
@@ -21,7 +21,8 @@ package_group brew dev_tooling \
   mise hyperfine lazysql
 
 package_group brew media_tools \
-  yt-dlp ffmpeg ffmpeg-full imagemagick imagemagick-full
+  yt-dlp ffmpeg ffmpeg-full imagemagick imagemagick-full \
+  aria2 SurgeDM/tap/surge
 
 package_group brew cli_harness \
   opencode hermes-agent pi-coding-agent \
