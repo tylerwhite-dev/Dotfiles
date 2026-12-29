@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import stat
 import subprocess
@@ -14,6 +15,9 @@ import uuid
 
 MIB = 1024**2
 GIB = 1024**3
+SYS_BLOCK = Path("/sys/class/block")
+SYS_DEV_BLOCK = Path("/sys/dev/block")
+CMDLINE = Path("/proc/cmdline")
 
 
 def check_environment():
@@ -21,7 +25,7 @@ def check_environment():
         raise ValueError("Run as root from the Arch ISO.")
     if not Path("/sys/firmware/efi").is_dir():
         raise ValueError("Boot the Arch ISO in UEFI mode.")
-    for command in ("lsblk", "blockdev"):
+    for command in ("lsblk", "blockdev", "findmnt"):
         if shutil.which(command) is None:
             raise ValueError(f"{command} is required.")
 
@@ -31,12 +35,83 @@ def lsblk(*args):
     return json.loads(output)["blockdevices"]
 
 
+def backing_disks(devices):
+    disks = set()
+    seen = set()
+    while devices:
+        device = devices.pop().resolve(strict=True)
+        if device in seen:
+            continue
+        seen.add(device)
+
+        if (device / "partition").exists():
+            devices.append(device.parent)
+            continue
+
+        slaves = list((device / "slaves").glob("*"))
+        if slaves:
+            devices.extend(slaves)
+        elif not (device / "loop").exists() and not (device / "dm").exists():
+            disks.add(device.name)
+    return disks
+
+
+def boot_disks():
+    sources = []
+    for mountpoint in ("/run/archiso/bootmnt", "/run/archiso/img_dev"):
+        result = subprocess.run(
+            ["findmnt", "--noheadings", "--output", "MAJ:MIN", "--mountpoint", mountpoint],
+            capture_output=True, text=True, check=False,
+        )
+        if result.returncode == 1 and not result.stderr.strip():
+            continue  # The mount may have been released after copying the ISO to RAM.
+        result.check_returncode()
+        sources.extend(SYS_DEV_BLOCK / number for number in result.stdout.split())
+
+    disks = backing_disks(sources)
+    if disks:
+        return disks
+
+    # Ventoy normally appears at bootmnt as a device-mapper device. Its mapping
+    # can also identify the USB disk when the ISO mount has been released.
+    ventoy = [
+        name.parent.parent for name in SYS_BLOCK.glob("dm-*/dm/name")
+        if name.read_text().strip().casefold().startswith("ventoy")
+    ]
+    disks = backing_disks(ventoy)
+    if disks:
+        return disks
+
+    params = dict(arg.split("=", 1) for arg in shlex.split(CMDLINE.read_text()) if "=" in arg)
+    for device, label, uuid_key in (
+        ("archisodevice", "archisolabel", "archisosearchuuid"),
+        ("img_dev", "img_label", None),
+    ):
+        sources = []
+        if device in params:
+            sources.append(Path(params[device]))
+        if label in params:
+            sources.append(Path("/dev/disk/by-label", params[label]))
+        if uuid_key and uuid_key in params:
+            sources.append(Path("/dev/disk/by-uuid", params[uuid_key]))
+        disks.update(backing_disks([
+            SYS_BLOCK / source.resolve().name for source in sources if source.is_block_device()
+        ]))
+    if not disks:
+        raise ValueError("Cannot identify the Arch ISO boot device. Reboot with copytoram=n and try again.")
+    return disks
+
+
 def select_disk():
+    protected = boot_disks()
     devices = lsblk("--nodeps", "--output", "PATH,TYPE,RO,SIZE,MODEL")
-    writable_disks = [device for device in devices if device["type"] == "disk" and device["ro"] == 0]
+    writable_disks = [
+        device for device in devices
+        if device["type"] == "disk" and device["ro"] == 0 and Path(device["path"]).name not in protected
+    ]
     disks = {str(number): device for number, device in enumerate(writable_disks, 1)}
     if not disks:
-        raise ValueError("No writable disks found.")
+        raise ValueError("No writable installation disks found after excluding the boot media.")
 
     print("Available writable disks:")
     for number, device in disks.items():
@@ -52,6 +127,8 @@ def select_disk():
 def check_disk(disk):
     if not Path(disk).is_block_device():
         raise ValueError(f"Block device {disk} is unavailable.")
+    if Path(disk).resolve().name in boot_disks():
+        raise ValueError(f"{disk} is the Arch ISO boot device.")
 
     devices = lsblk("--tree", "--output", "TYPE,RO,MOUNTPOINTS", "--", disk)
     if len(devices) != 1 or devices[0]["type"] != "disk" or devices[0]["ro"] != 0:
@@ -167,11 +244,12 @@ def configure_layout(config, disk, disk_bytes, sector_size, data_percent, filesy
         ],
     }
     if data_percent:
-        packages = config.setdefault("packages", [])
+        packages = list(config.get("packages", []))
         if "exfatprogs" not in packages:
             packages.append("exfatprogs")
+        config["packages"] = packages
 
-    print(f"\nDisk:  {disk}")
+    print(f"\nPlanned layout for {disk}:")
     print(f"EFI:   {efi_size * MIB / GIB:g} GiB")
     print(f"Root:  {root_size * MIB / GIB:.2f} GiB ({filesystem})")
     if data_percent:
@@ -186,19 +264,34 @@ def main():
     with profile.open(encoding="utf-8") as file:
         config = json.load(file)
 
-    disk = select_disk()
-    check_disk(disk)
-    sequence = blockdev("--getdiskseq", disk)
-    data_percent = select_data_percent()
-    filesystem = select_filesystem()
-    disk_bytes = blockdev("--getsize64", disk)
-    sector_size = blockdev("--getss", disk)
-    configure_layout(config, disk, disk_bytes, sector_size, data_percent, filesystem)
+    while True:
+        disk = select_disk()
+        check_disk(disk)
+        sequence = blockdev("--getdiskseq", disk)
+        data_percent = select_data_percent()
+        filesystem = select_filesystem()
+        disk_bytes = blockdev("--getsize64", disk)
+        sector_size = blockdev("--getss", disk)
+
+        current = subprocess.check_output(
+            ["lsblk", "--output", "NAME,SIZE,TYPE,FSTYPE,LABEL,MOUNTPOINTS,MODEL", "--", disk],
+            text=True,
+        )
+        print(f"\nCurrent partitions:\n{current.rstrip()}")
+        candidate = config.copy()
+        configure_layout(candidate, disk, disk_bytes, sector_size, data_percent, filesystem)
+        print(f"Installation with this layout will erase all data on {disk}.")
+        answer = input("Save layout? [y]es / [r]eselect disk / [N]o: ").strip().lower()
+        if answer == "r":
+            continue
+        if answer not in ("y", "yes"):
+            return 0
+        break
 
     with tempfile.TemporaryDirectory(prefix=".archinstall-", dir=profile.parent) as temp_dir:
         temp_config = Path(temp_dir, profile.name)
         with temp_config.open("w", encoding="utf-8") as file:
-            json.dump(config, file, indent=4)
+            json.dump(candidate, file, indent=4)
             file.write("\n")
         temp_config.chmod(stat.S_IMODE(profile.stat().st_mode))
 
