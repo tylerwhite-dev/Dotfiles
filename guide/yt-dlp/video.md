@@ -13,7 +13,7 @@ When the URL points to a video inside a playlist, add `--no-playlist` to downloa
 
 ## Video or YT playlist
 ```bash
-yt-dlp -f "bestvideo[height<=1080]+bestaudio" --merge-output-format mp4 -o "%(title)s.%(ext)s" ""
+yt-dlp -f "bestvideo[height<=1080]+bestaudio" --merge-output-format mp4 -o "%(title)s.%(ext)s" "https://youtube.com/playlist?list=PLRSwFqRcpg4E-aWa2AhtsIEiROqxOEBb1&si=9fjG_GkmFjXqc32w"
 ```
 
 ## Additional flags
