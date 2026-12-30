@@ -225,6 +225,15 @@ layout {
 // Noctalia generates this file from its current theme. The colors above remain fallbacks.
 include optional=true "noctalia-focus.kdl"
 
+// Blur the actual content behind the Noctalia dock and floating panels.
+layer-rule {
+    match namespace="^noctalia-dock$"
+    match namespace="^noctalia-panel$"
+    background-effect {
+        xray false
+    }
+}
+
 // Add lines like this to spawn processes at startup.
 // Note that running niri as a session supports xdg-desktop-autostart,
 // which may be more convenient to use.

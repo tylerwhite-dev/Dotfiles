@@ -67,7 +67,7 @@ alpha = 0.55       # multiplied by each component's background opacity
 [shell.panel]
 control_center_position = "auto"
 floating_offset = 8
-transparency_mode = "solid"           # solid | soft | glass; controls floating-panel opacity and card translucency
+transparency_mode = "soft"            # solid | soft | glass; controls floating-panel opacity and card translucency
 borders = true                        # panel shell outline and in-panel section cards
 border_color = "outline_variant"      # floating panel outline color: theme role token or #RRGGBB
 border_width = 1.0                    # floating panel outline width in px, 0 hides the stroke
@@ -98,7 +98,7 @@ show_settings_button = true       # show the Settings shortcut beside search
 show_session_button = true        # show the session-actions shortcut beside search
 show_icons = true                 # show application icons in launcher results
 show_app_origin_indicator = false # show package origin indicators on application results
-compact = true                    # use smaller icons and tighter result rows
+compact = false                   # use smaller icons and tighter result rows
 app_grid = false                  # show grid-capable providers and the provider overview as icon grids
 track_usage = true                # record launcher history for Recent and usage-based sorting
 sort_by_usage = true              # boost frequently used results
@@ -471,7 +471,7 @@ capsule = false
 # capsule_border   = "outline_variant"      # uncomment for a border on all widgets
 # capsule_border_width = 1.0        # outline thickness in pixels (0-8); needs capsule_border
 
-start = ["workspaces"]
+start = ["launcher", "workspaces"]
 center = ["clock"]
 end = [
     "tray",
@@ -481,7 +481,6 @@ end = [
     "keyboard_layout",
     "network",
     "battery",
-    "control-center",
 ]
 
 # Commands for the bar margin outside widget sections (dead zone):
@@ -509,20 +508,20 @@ end = [
 colorize_icons = false                       # tint application icons with shell.app_icon_color
 enabled = true
 position = "bottom"                          # top | bottom | left | right
-icon_size = 48
+icon_size = 44
 icon_shadow = true
 main_axis_padding = 12
 cross_axis_padding = 8
 item_spacing = 8
-background_opacity = 0.75                    # semi-transparent panel, no blur
-compositor_blur = false                      # no background blur; plain translucent fill
+background_opacity = 0.50                    # semi-transparent dock background
+compositor_blur = true                       # blur content behind the dock
 border = "outline_variant"
-border_width = 1.0                           # hairline outline around the glass
-radius = 22                                  # large rounded corners
-radius_top_left = 22
-radius_top_right = 22
-radius_bottom_left = 22
-radius_bottom_right = 22
+border_width = 0.0                           # no dock outline
+radius = 18                                  # rounded corners
+radius_top_left = 18
+radius_top_right = 18
+radius_bottom_left = 18
+radius_bottom_right = 18
 concave_edge_corners = false                 # keep a floating pill; no flare into the screen edge
 margin_ends = 0
 margin_edge = 8
@@ -532,7 +531,7 @@ auto_hide = false                            # smart auto-hide below handles hid
 smart_auto_hide = true                       # visible on empty workspace, retracts while it has windows
 auto_hide_reveal_delay_ms = 0                # reveal at once when the pointer touches the bottom edge
 reserve_space = false                        # retract as an overlay instead of reserving a gap when hidden
-layer = "top"                                # top | overlay
+layer = "overlay"                            # top | overlay
 active_scale = 1.0                           # no shrink; magnification alone grows icons
 inactive_scale = 1.0
 magnification = false                        # icons keep their size on hover
@@ -542,8 +541,8 @@ inactive_opacity = 1.0
 icon_saturation = 1.0                        # 0 = grayscale, 1 = original app icon colors
 show_dots = true
 show_instance_count = false
-launcher_position = "start"                  # application-menu button on the left (Launchpad style)
-launcher_icon = "grid-dots"                  # Tabler glyph name
+launcher_position = "none"                   # application menu is on the bar
+launcher_icon = "grid-3x3"                   # Tabler glyph name
 active_monitor_only = false
 pinned = ["org.gnome.Nautilus", "Alacritty"] # Files, Terminal
 
@@ -645,9 +644,8 @@ show_visualizer = true # PipeWire audio visualizer beside the playback controls
 # battery_state_changed   = "notify-send 'Power' \"Battery: $NOCTALIA_BATTERY_STATE\""
 # battery_under_threshold = "notify-send 'Power' \"Battery at ${NOCTALIA_BATTERY_PERCENT}%\""
 # power_profile_changed   = "notify-send 'Power' \"Profile: $NOCTALIA_POWER_PROFILE\""
-# [widget.launcher]
-# custom_image = "/path/to/image.png"
-# custom_image_colorize = false
+[widget.launcher]
+glyph = "plant-2"
 
 [widget.control-center]
 glyph = "plant-2"
