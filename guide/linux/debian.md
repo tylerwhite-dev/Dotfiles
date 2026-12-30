@@ -22,7 +22,7 @@ chmod +x ~/Dotfiles/dotfiles-deploy.sh &&
 bash ~/Dotfiles/dotfiles-deploy.sh --wsl
 ```
 
-## System updates
+## Package systems
 
 ### Update system packages
 
@@ -31,6 +31,14 @@ The routine update and cleanup examples use `nala`. The release upgrade uses APT
 ```bash
 sudo nala upgrade -y && brew upgrade -y && flatpak update -y
 ```
+
+### Clean up system packages
+
+```bash
+sudo nala autoremove -y && sudo nala clean
+```
+
+See the [Homebrew](brew.md#maintenance) and [Flatpak](flatpak.md#maintenance) guides for cleanup commands.
 
 ### Upgrade to a new Debian release
 
@@ -87,13 +95,3 @@ sudo systemctl enable --now ssh
 - [Set Zsh as the default shell](system/shell.md)
 - [Troubleshoot Timeshift scheduled snapshots](system/backups.md#timeshift-scheduled-snapshots)
 - [Configure GNOME](gui/gnome.md)
-
-## Maintenance
-
-### Clean up system packages
-
-```bash
-sudo nala autoremove -y && sudo nala clean
-```
-
-See the [Homebrew](brew.md#maintenance) and [Flatpak](flatpak.md#maintenance) guides for cleanup commands.

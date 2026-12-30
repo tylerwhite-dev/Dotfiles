@@ -14,7 +14,7 @@ chmod +x ~/Dotfiles/dotfiles-deploy.sh &&
 bash ~/Dotfiles/dotfiles-deploy.sh --wsl
 ```
 
-## System updates
+## Package systems
 
 ### Update system packages
 
@@ -23,6 +23,14 @@ This command also requires Homebrew and Flatpak; omit their commands if they are
 ```bash
 sudo dnf upgrade -y && brew upgrade -y && flatpak update -y
 ```
+
+### Clean up system packages
+
+```bash
+sudo dnf autoremove -y && sudo dnf clean all
+```
+
+See the [Homebrew](brew.md#maintenance) and [Flatpak](flatpak.md#maintenance) guides for cleanup commands.
 
 ### Upgrade to a new Fedora release
 
@@ -140,13 +148,3 @@ For USB device access, add your user to `vboxusers`, then sign out and back in.
 ```bash
 sudo usermod -aG vboxusers "$USER"
 ```
-
-## Maintenance
-
-### Clean up system packages
-
-```bash
-sudo dnf autoremove -y && sudo dnf clean all
-```
-
-See the [Homebrew](brew.md#maintenance) and [Flatpak](flatpak.md#maintenance) guides for cleanup commands.

@@ -36,7 +36,7 @@ chmod +x ~/Dotfiles/dotfiles-deploy.sh
 bash ~/Dotfiles/dotfiles-deploy.sh --wsl
 ```
 
-## System updates
+## Package systems
 
 ### Update system packages
 
@@ -46,6 +46,14 @@ This command requires `yay`, Homebrew, and Flatpak. Omit the Homebrew or Flatpak
 yay -Syyu && brew upgrade -y && flatpak update -y
 ```
 
+### Clean up system packages
+
+```bash
+yay -Yc && yay -Scc
+```
+
+See the [Homebrew](brew.md#maintenance) and [Flatpak](flatpak.md#maintenance) guides for cleanup commands.
+
 ## Packages
 
 ### Pacman
@@ -53,13 +61,7 @@ yay -Syyu && brew upgrade -y && flatpak update -y
 #### Desktop applications and utilities
 
 ```text
-flatpak firefox alacritty ghostty gparted veracrypt virtualbox virtualbox-host-dkms linux-headers timeshift zed
-```
-
-#### GNOME
-
-```text
-gnome-console gnome-keyring gnome-browser-connector gnome-tweaks gcolor3
+flatpak firefox alacritty ghostty gparted veracrypt virtualbox virtualbox-host-dkms linux-headers timeshift zed gcolor3
 ```
 
 #### Development
@@ -118,12 +120,3 @@ sudo gpasswd -a $USER lp
 - [Troubleshoot Timeshift scheduled snapshots](system/backups.md#timeshift-scheduled-snapshots)
 - [Configure GNOME](gui/gnome.md)
 
-## Maintenance
-
-### Clean up system packages
-
-```bash
-yay -Yc && yay -Scc
-```
-
-See the [Homebrew](brew.md#maintenance) and [Flatpak](flatpak.md#maintenance) guides for cleanup commands.
